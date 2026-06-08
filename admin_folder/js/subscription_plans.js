@@ -318,6 +318,52 @@ function togglePostTerm() {
     // Legacy - sections are now always visible or handled by SKU presence
 }
 
+const themePresets = [
+    { id: 'aurora', label: 'Aurora', bgColor: '#4f46e5', txtColor: '#f8fafc', pattern: 'waves', opacity: 18 },
+    { id: 'sunset', label: 'Sunset', bgColor: '#fb7185', txtColor: '#ffffff', pattern: 'diagonal', opacity: 20 },
+    { id: 'teal-grid', label: 'Teal Grid', bgColor: '#0f766e', txtColor: '#d1fae5', pattern: 'dots', opacity: 22 },
+    { id: 'midnight', label: 'Midnight', bgColor: '#111827', txtColor: '#f8fafc', pattern: 'stars', opacity: 16 },
+    { id: 'mint', label: 'Mint', bgColor: '#22c55e', txtColor: '#ffffff', pattern: 'stripes', opacity: 20 },
+    { id: 'coral', label: 'Coral', bgColor: '#f97316', txtColor: '#ffffff', pattern: 'geometric', opacity: 18 }
+];
+
+function renderThemePresets() {
+    const container = document.getElementById('themePresets');
+    if (!container) return;
+    container.innerHTML = themePresets.map(preset => `
+        <button type="button" class="theme-preset" data-preset="${preset.id}" onclick="applyThemePreset('${preset.id}')">
+            <div class="theme-preset-swatch" style="background: ${preset.bgColor}; color: ${preset.txtColor};">
+                ${preset.label}
+            </div>
+            <div>
+                <span>${preset.pattern}</span>
+                <span>${preset.opacity}%</span>
+            </div>
+        </button>
+    `).join('');
+}
+
+function selectPresetButton(id) {
+    document.querySelectorAll('.theme-preset').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.preset === id);
+    });
+}
+
+window.applyThemePreset = function(id) {
+    const preset = themePresets.find(item => item.id === id);
+    if (!preset) return;
+    const setInput = (fieldId, value) => {
+        const input = document.getElementById(fieldId);
+        if (input) input.value = value;
+    };
+    setInput('themeBg', preset.bgColor);
+    setInput('themeTxt', preset.txtColor);
+    setInput('themePattern', preset.pattern);
+    setInput('themeOpacity', preset.opacity);
+    updateCardPreview();
+    selectPresetButton(id);
+};
+
 function updateCardPreview() {
     const bgColor = document.getElementById('themeBg').value;
     const txtColor = document.getElementById('themeTxt').value;
@@ -333,23 +379,39 @@ function updateCardPreview() {
     const patternOverlay = document.getElementById('cardPattern');
     const prevName = document.getElementById('prevPlanName');
 
-    card.style.backgroundColor = bgColor;
+    card.style.background = bgColor;
     card.style.color = txtColor;
     prevName.innerText = planName;
     patternOverlay.style.opacity = opacity / 100;
+    patternOverlay.style.backgroundSize = 'auto';
+    patternOverlay.style.backgroundPosition = 'center center';
+    patternOverlay.style.backgroundRepeat = 'repeat';
+    patternOverlay.style.mixBlendMode = 'overlay';
 
-    // Pattern background logic
     let bgImage = 'none';
     switch(pattern) {
         case 'waves':
-            bgImage = 'url("data:image/svg+xml,%3Csvg width=\'100%25\' height=\'100%25\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M0 100 Q 250 50 500 100 T 1000 100\' fill=\'none\' stroke=\'white\' stroke-width=\'2\' opacity=\'0.2\'/%3E%3C/svg%3E")';
+            bgImage = 'url("data:image/svg+xml,%3Csvg width=\'100%25\' height=\'100%25\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M0 120 Q 150 80 300 120 T 900 120\' fill=\'none\' stroke=\'white\' stroke-width=\'2\' opacity=\'0.25\'/%3E%3C/svg%3E")';
             break;
         case 'geometric':
-            bgImage = 'repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0px, rgba(255,255,255,0.1) 2px, transparent 2px, transparent 10px)';
+            bgImage = 'repeating-linear-gradient(45deg, rgba(255,255,255,0.14) 0px, rgba(255,255,255,0.14) 2px, transparent 2px, transparent 10px)';
             break;
         case 'dots':
-            bgImage = 'radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px)';
-            patternOverlay.style.backgroundSize = '20px 20px';
+            bgImage = 'radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px)';
+            patternOverlay.style.backgroundSize = '18px 18px';
+            break;
+        case 'stripes':
+            bgImage = 'repeating-linear-gradient(135deg, rgba(255,255,255,0.2) 0px, rgba(255,255,255,0.2) 8px, transparent 8px, transparent 16px)';
+            break;
+        case 'diagonal':
+            bgImage = 'linear-gradient(135deg, rgba(255,255,255,0.18) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.18) 75%, transparent 75%, transparent 100%)';
+            break;
+        case 'stars':
+            bgImage = 'radial-gradient(circle at 15% 20%, rgba(255,255,255,0.24) 1px, transparent 1px), radial-gradient(circle at 80% 30%, rgba(255,255,255,0.16) 1px, transparent 1px), radial-gradient(circle at 40% 80%, rgba(255,255,255,0.2) 1px, transparent 1px)';
+            patternOverlay.style.backgroundSize = '120px 120px';
+            break;
+        default:
+            bgImage = 'none';
             break;
     }
     patternOverlay.style.backgroundImage = bgImage;
@@ -402,7 +464,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Fetch dynamic ranks first
     await fetchRanks();
 
-    // Add card design listeners
+    // Render theme presets and enable live preview updates
+    renderThemePresets();
     ['themeBg', 'themeTxt', 'themePattern', 'themeOpacity', 'planName'].forEach(id => {
         document.getElementById(id)?.addEventListener('input', updateCardPreview);
     });
@@ -508,6 +571,7 @@ async function loadPlanDetails(id) {
             setBenefit('Accidental Benefit', 'amt_acc_death', 'cont_acc_death');
             setBenefit('Life Benefit', 'amt_life', 'cont_life');
             setBenefit('Burial Expense', 'amt_burial', null);
+            setBenefit('Murder/Intentional', 'amt_murder', 'cont_murder');
 
             // Requirements
             const reqList = document.getElementById('requirementsList');
@@ -526,6 +590,14 @@ async function loadPlanDetails(id) {
                 safeSet('themePattern', plan.card_theme.pattern || 'waves');
                 safeSet('themeOpacity', plan.card_theme.opacity || 15);
                 if (typeof updateCardPreview === 'function') updateCardPreview();
+
+                const matchedPreset = themePresets.find(p =>
+                    p.bgColor === plan.card_theme.bgColor &&
+                    p.txtColor === plan.card_theme.txtColor &&
+                    p.pattern === plan.card_theme.pattern &&
+                    p.opacity === plan.card_theme.opacity
+                );
+                if (matchedPreset) selectPresetButton(matchedPreset.id);
             }
 
         } else {
@@ -581,14 +653,18 @@ document.getElementById('createPlanForm')?.addEventListener('submit', async (e) 
         residual_l1: parseFloat(document.getElementById('resL1').value || 0),
         residual_l2: parseFloat(document.getElementById('resL2').value || 0),
         residual_l3: parseFloat(document.getElementById('resL3').value || 0),
-        residual_l4: parseFloat(document.getElementById('resL4').value || 0),
+        residual_l4: parseFloat(document.getElementById('resL4')?.value || 0),
 
-        card_theme: {
-            bgColor: document.getElementById('themeBg')?.value || '#6366f1',
-            txtColor: document.getElementById('themeTxt')?.value || '#ffffff',
-            pattern: document.getElementById('themePattern')?.value || 'waves',
-            opacity: parseInt(document.getElementById('themeOpacity')?.value || 15)
-        },
+        // Only include card_theme for NEW plans. For existing plans, 
+        // we preserve the advanced theme managed by the Advanced Card Designer.
+        ...(!planId ? {
+            card_theme: {
+                bgColor: document.getElementById('themeBg')?.value || '#6366f1',
+                txtColor: document.getElementById('themeTxt')?.value || '#ffffff',
+                pattern: document.getElementById('themePattern')?.value || 'waves',
+                opacity: parseInt(document.getElementById('themeOpacity')?.value || 15)
+            }
+        } : {}),
         
         position_residuals: Array.from(document.querySelectorAll('#residualsList .dynamic-row')).map(row => ({
             rank: row.querySelector('.residual-rank').value,
@@ -610,6 +686,11 @@ document.getElementById('createPlanForm')?.addEventListener('submit', async (e) 
                 name: 'Burial Expense', 
                 amount: parseFloat(document.getElementById('amt_burial').value || 0), 
                 contestability: false 
+            },
+            { 
+                name: 'Murder/Intentional', 
+                amount: parseFloat(document.getElementById('amt_murder').value || 0), 
+                contestability: document.getElementById('cont_murder').checked 
             }
         ],
         

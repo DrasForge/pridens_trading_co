@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/accounts.css">
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation">
@@ -88,6 +89,49 @@
 
             </div>
         </main>
+    </div>
+
+    <!-- Auto-Verification Modal -->
+    <div id="verify-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-card verification-card">
+            <div id="verification-processing">
+                <div class="loader-row">
+                    <div class="loader-spinner"></div>
+                    <span class="status-label">AUTO-VERIFYING IDENTITY</span>
+                </div>
+                
+                <div class="timer-container">
+                    <span id="timer-text" class="time-text">60</span>
+                    <span class="seconds-label">SECONDS REMAINING</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+                </div>
+                
+                <p class="disclaimer">
+                    Our algorithm is checking for duplicate accounts and validating KYC data for account <strong id="verify-account-id">...</strong>. Please do not close this window.
+                </p>
+            </div>
+
+            <div id="verification-success" style="display: none; text-align: center;">
+                <div class="result-icon success">
+                    <ion-icon name="checkmark-circle"></ion-icon>
+                </div>
+                <h2 class="result-title">Identity Verified!</h2>
+                <p class="result-desc">The subscriber has been successfully verified and activated. All rewards have been credited.</p>
+                <button class="btn-action btn-primary" onclick="closeVerifyModal(true)" style="width: 100%; margin-top: 24px; height: 48px;">Done</button>
+            </div>
+
+            <div id="verification-error" style="display: none; text-align: center;">
+                <div class="result-icon error">
+                    <ion-icon name="close-circle"></ion-icon>
+                </div>
+                <h2 class="result-title">Verification Failed</h2>
+                <p id="error-message" class="result-desc">An error occurred during verification.</p>
+                <button class="btn-action btn-secondary" onclick="closeVerifyModal(false)" style="width: 100%; margin-top: 24px; height: 48px;">Close</button>
+            </div>
+        </div>
     </div>
 
     <script src="js/sidebar-module.js"></script>

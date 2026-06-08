@@ -3,7 +3,7 @@
 (function() {
     const sidebarHTML = `
         <div class="sidebar-header">
-            <div class="logo-placeholder">A</div>
+            <img src="../PRLOGO.png" alt="Pridens Logo" class="brand-logo-img">
             <h2>Admin Panel</h2>
             <button class="mobile-toggle" id="close-sidebar">
                 <ion-icon name="close-outline"></ion-icon>
@@ -29,6 +29,7 @@
                     <li><a href="insurance_approvals.html" class="sub-item" data-page="insurance_approvals.html">Insurance</a></li>
                     <li><a href="subscription_plans.html" class="sub-item" data-page="subscription_plans.html">Subscription Plans</a></li>
                     <li><a href="pvoucher_ledger.html" class="sub-item" data-page="pvoucher_ledger.html">P-Voucher Ledger</a></li>
+                    <li><a href="produce_registration_form.html" class="sub-item" data-page="produce_registration_form.html">Registration Forms</a></li>
                 </ul>
             </div>
             
@@ -67,6 +68,8 @@
                     <li><a href="agent_app_forms.html" class="sub-item" data-page="agent_app_forms.html">App Forms</a></li>
                     <li><a href="agent_commissions.html" class="sub-item" data-page="agent_commissions.html">Commissions</a></li>
                     <li><a href="agent_encashments.html" class="sub-item" data-page="agent_encashments.html">Encashments</a></li>
+                    <li><a href="generate_applicationForm.html" class="sub-item" data-page="generate_applicationForm.html">Form Generator</a></li>
+                    <li><a href="generated_forms_ledger.html" class="sub-item" data-page="generated_forms_ledger.html">Generated Forms Ledger</a></li>
                 </ul>
             </div>
 
@@ -81,6 +84,19 @@
                 <ul class="sub-menu" id="merchants-submenu">
                     <li><a href="merchants.html" class="sub-item" data-page="merchants.html">All Merchants</a></li>
                     <li><a href="register_merchant.html" class="sub-item" data-page="register_merchant.html">Register Merchant</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-item nav-item-has-children" id="settings-menu-toggle">
+                    <div class="nav-item-icon-text">
+                        <ion-icon name="settings-outline"></ion-icon>
+                        <span>App Management</span>
+                    </div>
+                    <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
+                </div>
+                <ul class="sub-menu" id="settings-submenu">
+                    <li><a href="app_content.html" class="sub-item" data-page="app_content.html">App Content</a></li>
                 </ul>
             </div>
         </nav>
@@ -103,10 +119,19 @@
         const currentPath = window.location.pathname;
         const currentPage = currentPath.split('/').pop() || 'dashboard.html';
 
+        // Map child/detail pages to their parent sidebar items
+        const pageMapping = {
+            'view_subscriber.html': 'accounts.html',
+            'register_member.html': 'accounts.html',
+            'create_plan.html': 'subscription_plans.html'
+        };
+
+        const targetPage = pageMapping[currentPage] || currentPage;
+
         const allLinks = sidebar.querySelectorAll('a.nav-item, a.sub-item');
         allLinks.forEach(link => {
             const linkPage = link.getAttribute('data-page');
-            if (linkPage === currentPage) {
+            if (linkPage === targetPage) {
                 link.classList.add('active');
                 
                 // If it's a sub-item, open its parent menu and highlight parent
@@ -114,11 +139,13 @@
                     const parentMenu = link.closest('.sub-menu');
                     const parentToggle = parentMenu.previousElementSibling;
                     
-                    parentMenu.classList.add('open');
-                    if (parentToggle) {
-                        parentToggle.classList.add('active');
-                        const chevron = parentToggle.querySelector('.chevron');
-                        if (chevron) chevron.style.transform = 'rotate(180deg)';
+                    if (parentMenu) {
+                        parentMenu.classList.add('open');
+                        if (parentToggle) {
+                            parentToggle.classList.add('active');
+                            const chevron = parentToggle.querySelector('.chevron');
+                            if (chevron) chevron.style.transform = 'rotate(180deg)';
+                        }
                     }
                 }
             }

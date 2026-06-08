@@ -39,7 +39,9 @@ try {
               (SELECT SUM(stock) FROM product_models WHERE product_id = p.id) as var_total_stock,
               (SELECT MIN(price) FROM product_models WHERE product_id = p.id) as var_min_price,
               (SELECT MAX(price) FROM product_models WHERE product_id = p.id) as var_max_price,
-              COALESCE(p.image_path, (SELECT image_path FROM product_images WHERE product_id = p.id ORDER BY sort_order ASC LIMIT 1)) as display_image
+              COALESCE(p.image_path, (SELECT image_path FROM product_images WHERE product_id = p.id ORDER BY sort_order ASC LIMIT 1)) as display_image,
+              COALESCE((SELECT SUM(quantity) FROM merchant_order_items WHERE product_id = p.id), 0) as total_sold,
+              COALESCE((SELECT AVG(rating) FROM reviews WHERE product_id = p.id), 0.0) as rating_avg
               FROM merchant_products p
               LEFT JOIN merchant_custom_categories c ON p.custom_category_id = c.id
               WHERE p.merchant_id = ?";

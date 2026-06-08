@@ -11,7 +11,7 @@
 
     const sidebarHTML = `
         <div class="sidebar-header">
-            <div class="logo-placeholder" style="background:#ee4d2d;">M</div>
+            <img src="../PRLOGO.png" alt="Pridens Logo" class="brand-logo-img">
             <h2>Marketplace</h2>
             <button class="mobile-toggle" id="close-sidebar">
                 <ion-icon name="close-outline"></ion-icon>
@@ -137,11 +137,12 @@
         allLinks.forEach(link => {
             const linkPage = link.getAttribute('data-page');
             const linkPage2 = link.getAttribute('data-page2');
+            const linkPage3 = link.getAttribute('data-page3');
             const linkMode = link.getAttribute('data-mode');
             const linkCat = link.getAttribute('data-cat');
 
             let isActive = false;
-            if (linkPage === currentPage || (linkPage2 && linkPage2 === currentPage)) {
+            if (linkPage === currentPage || (linkPage2 && linkPage2 === currentPage) || (linkPage3 && linkPage3 === currentPage)) {
                 isActive = true;
                 if (linkMode && linkMode !== curMode) isActive = false;
                 if (linkCat && linkCat !== curCat) isActive = false;

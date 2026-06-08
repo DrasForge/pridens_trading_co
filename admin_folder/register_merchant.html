@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -11,7 +11,7 @@
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <style>
-        /* ── WIZARD LAYOUT ── */
+        /* â”€â”€ WIZARD LAYOUT â”€â”€ */
         .wizard-wrapper {
             max-width: 900px;
             margin: 0 auto;
@@ -30,7 +30,7 @@
         .wizard-header h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 6px; }
         .wizard-header p  { color: var(--text-dim); font-size: 0.95rem; }
 
-        /* ── STEPPER ── */
+        /* â”€â”€ STEPPER â”€â”€ */
         .stepper {
             display: flex;
             justify-content: space-between;
@@ -72,7 +72,7 @@
         .stepper-step.active .step-label,
         .stepper-step.done  .step-label { color: #fff; }
 
-        /* ── WIZARD BODY ── */
+        /* â”€â”€ WIZARD BODY â”€â”€ */
         .wizard-body { padding: 40px; }
         .step-panel { display: none; animation: fadeSlideUp 0.4s ease; }
         .step-panel.active { display: block; }
@@ -82,7 +82,7 @@
             to   { opacity:1; transform: translateY(0); }
         }
 
-        /* ── FORMS ── */
+        /* â”€â”€ FORMS â”€â”€ */
         .fg { margin-bottom: 20px; }
         .fg label { display: block; margin-bottom: 7px; font-size: 0.82rem; font-weight: 600; color: var(--text-dim); text-transform: uppercase; letter-spacing: .05em; }
         .fg input, .fg select, .fg textarea {
@@ -102,7 +102,7 @@
         .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
         .fg.full { grid-column: 1 / -1; }
 
-        /* ── BUSINESS TYPE CARDS ── */
+        /* â”€â”€ BUSINESS TYPE CARDS â”€â”€ */
         .biz-type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
         .biz-type-card {
             padding: 28px 24px; border: 2px solid var(--border-color); border-radius: 16px;
@@ -115,7 +115,7 @@
         .biz-type-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
         .biz-type-card p  { font-size: 0.82rem; color: var(--text-dim); line-height: 1.5; }
 
-        /* ── FILE UPLOAD CARDS ── */
+        /* â”€â”€ FILE UPLOAD CARDS â”€â”€ */
         .upload-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
         .upload-card {
             border: 2px dashed var(--border-color); border-radius: 12px; padding: 22px 16px;
@@ -132,20 +132,20 @@
         .upload-card .upload-fname  { font-size: 0.72rem; color: #22c55e; margin-top: 8px; word-break: break-all; }
         .upload-card .req-badge { position: absolute; top:8px; right:8px; background:rgba(239,68,68,.2); color:#f87171; font-size:.65rem; padding:1px 6px; border-radius:999px; font-weight:700; }
 
-        /* ── MAP ── */
+        /* â”€â”€ MAP â”€â”€ */
         #merchantMap { height: 280px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 16px; }
 
-        /* ── SCHEDULE ── */
+        /* â”€â”€ SCHEDULE â”€â”€ */
         .schedule-box { background: rgba(0,0,0,0.2); border:1px solid var(--border-color); border-radius:12px; padding:16px 20px; }
         .schedule-row { display: grid; grid-template-columns: 40px 120px 1fr 1fr; gap:12px; align-items:center; padding: 8px 0; border-bottom:1px solid rgba(255,255,255,.04); }
         .schedule-row:last-child { border-bottom: none; }
         .day-name { font-weight: 600; font-size: .88rem; }
 
-        /* ── STEP SECTION TITLE ── */
+        /* â”€â”€ STEP SECTION TITLE â”€â”€ */
         .section-title { font-size: 1.05rem; font-weight: 700; color: #fff; margin: 28px 0 18px; padding-bottom:10px; border-bottom:1px solid var(--border-color); display:flex; align-items:center; gap:8px; }
         .section-title ion-icon { color:#6366f1; font-size:1.1rem; }
 
-        /* ── REVIEW ── */
+        /* â”€â”€ REVIEW â”€â”€ */
         .review-block { background: rgba(255,255,255,0.04); border:1px solid var(--border-color); border-radius:12px; padding:20px; margin-bottom:16px; }
         .review-block h4 { font-size:.85rem; font-weight:700; color:#6366f1; text-transform:uppercase; letter-spacing:.07em; margin-bottom:14px; }
         .review-row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid rgba(255,255,255,.04); font-size:.88rem; }
@@ -153,7 +153,7 @@
         .review-row span:first-child { color: var(--text-dim); }
         .review-row span:last-child  { font-weight:600; text-align:right; max-width:60%; }
 
-        /* ── FOOTER ── */
+        /* â”€â”€ FOOTER â”€â”€ */
         .wizard-footer {
             display:flex; justify-content:space-between; align-items:center;
             padding:24px 40px; background:rgba(15,23,42,.8);
@@ -161,12 +161,13 @@
         }
         .step-counter { font-size:.85rem; color:var(--text-dim); }
 
-        /* ── PH LOCATION INPUT WITH LOADING ── */
+        /* â”€â”€ PH LOCATION INPUT WITH LOADING â”€â”€ */
         .ph-loc-group { position:relative; }
         .ph-loc-spinner { position:absolute; right:12px; top:50%; transform:translateY(-50%); display:none; }
         @keyframes spin { to { transform: rotate(360deg); } }
         .ph-loc-spinner.visible { display:block; animation: spin .6s linear infinite; }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
 <div class="background-animation">
@@ -478,7 +479,7 @@
                                 <input type="file" id="up_banner" name="store_banner" accept="image/*" onchange="handleUpload(this,'card-banner','fname-banner')">
                                 <ion-icon name="images-outline"></ion-icon>
                                 <div class="upload-label">Store Banner</div>
-                                <div class="upload-hint">1200×400 recommended</div>
+                                <div class="upload-hint">1200Ã—400 recommended</div>
                                 <div class="upload-fname" id="fname-banner"></div>
                             </div>
                         </div>
@@ -490,35 +491,35 @@
 
                         <div class="review-block">
                             <h4><ion-icon name="business-outline"></ion-icon> Business Info</h4>
-                            <div class="review-row"><span>Business Type</span><span id="rv-biz-type">—</span></div>
-                            <div class="review-row"><span>Business Name</span><span id="rv-biz-name">—</span></div>
-                            <div class="review-row"><span>Category</span><span id="rv-biz-cat">—</span></div>
-                            <div class="review-row"><span>Business TIN</span><span id="rv-tin">—</span></div>
-                            <div class="review-row"><span>Business Email</span><span id="rv-biz-email">—</span></div>
-                            <div class="review-row"><span>Business Contact</span><span id="rv-biz-contact">—</span></div>
+                            <div class="review-row"><span>Business Type</span><span id="rv-biz-type">â€”</span></div>
+                            <div class="review-row"><span>Business Name</span><span id="rv-biz-name">â€”</span></div>
+                            <div class="review-row"><span>Category</span><span id="rv-biz-cat">â€”</span></div>
+                            <div class="review-row"><span>Business TIN</span><span id="rv-tin">â€”</span></div>
+                            <div class="review-row"><span>Business Email</span><span id="rv-biz-email">â€”</span></div>
+                            <div class="review-row"><span>Business Contact</span><span id="rv-biz-contact">â€”</span></div>
                         </div>
 
                         <div class="review-block">
                             <h4><ion-icon name="person-outline"></ion-icon> Representative</h4>
-                            <div class="review-row"><span>Full Name</span><span id="rv-rep-name">—</span></div>
-                            <div class="review-row"><span>Contact</span><span id="rv-rep-contact">—</span></div>
-                            <div class="review-row"><span>Login Email</span><span id="rv-login-email">—</span></div>
-                            <div class="review-row"><span>Gov. ID Type</span><span id="rv-id-type">—</span></div>
+                            <div class="review-row"><span>Full Name</span><span id="rv-rep-name">â€”</span></div>
+                            <div class="review-row"><span>Contact</span><span id="rv-rep-contact">â€”</span></div>
+                            <div class="review-row"><span>Login Email</span><span id="rv-login-email">â€”</span></div>
+                            <div class="review-row"><span>Gov. ID Type</span><span id="rv-id-type">â€”</span></div>
                         </div>
 
                         <div class="review-block">
                             <h4><ion-icon name="location-outline"></ion-icon> Location</h4>
-                            <div class="review-row"><span>Province</span><span id="rv-province">—</span></div>
-                            <div class="review-row"><span>City</span><span id="rv-city">—</span></div>
-                            <div class="review-row"><span>Barangay</span><span id="rv-brgy">—</span></div>
-                            <div class="review-row"><span>Street</span><span id="rv-street">—</span></div>
+                            <div class="review-row"><span>Province</span><span id="rv-province">â€”</span></div>
+                            <div class="review-row"><span>City</span><span id="rv-city">â€”</span></div>
+                            <div class="review-row"><span>Barangay</span><span id="rv-brgy">â€”</span></div>
+                            <div class="review-row"><span>Street</span><span id="rv-street">â€”</span></div>
                         </div>
 
                         <div class="review-block">
                             <h4><ion-icon name="university-outline"></ion-icon> Bank / Payout</h4>
-                            <div class="review-row"><span>Bank</span><span id="rv-bank">—</span></div>
-                            <div class="review-row"><span>Account Name</span><span id="rv-bank-name">—</span></div>
-                            <div class="review-row"><span>Account Number</span><span id="rv-bank-num">—</span></div>
+                            <div class="review-row"><span>Bank</span><span id="rv-bank">â€”</span></div>
+                            <div class="review-row"><span>Account Name</span><span id="rv-bank-name">â€”</span></div>
+                            <div class="review-row"><span>Account Number</span><span id="rv-bank-num">â€”</span></div>
                         </div>
                     </div>
                 </div><!-- /wizard-body -->
@@ -545,23 +546,23 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="js/sidebar-module.js"></script>
 <script>
-// ── State
+// â”€â”€ State
 let currentStep = 1;
 const totalSteps = 4;
 let map, mapMarker;
 let bizTypeSelected = '';
 let emailOk = true, passOk = false;
 
-// ── Days
+// â”€â”€ Days
 const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 
-// ── Init
+// â”€â”€ Init
 document.addEventListener('DOMContentLoaded', () => {
     buildSchedule();
     loadProvinces();
 });
 
-// ── Business Type
+// â”€â”€ Business Type
 function selectBizType(type, cardId) {
     bizTypeSelected = type;
     document.getElementById('hidden_biz_type').value = type;
@@ -569,7 +570,7 @@ function selectBizType(type, cardId) {
     document.getElementById(cardId).classList.add('selected');
 }
 
-// ── Schedule Builder
+// â”€â”€ Schedule Builder
 function buildSchedule() {
     const box = document.getElementById('scheduleBox');
     box.innerHTML = DAYS.map(d => `
@@ -603,12 +604,12 @@ function buildOpeningHours() {
         const row  = document.getElementById('row-' + d);
         const open = row.querySelector('.open-time').value;
         const cls  = row.querySelector('.close-time').value;
-        parts.push(`${d.substring(0,3)}: ${open}–${cls}`);
+        parts.push(`${d.substring(0,3)}: ${open}â€“${cls}`);
     });
     return parts.join(', ');
 }
 
-// ── File Upload
+// â”€â”€ File Upload
 function triggerUpload(inputId, card) {
     document.getElementById(inputId).click();
 }
@@ -617,11 +618,11 @@ function handleUpload(input, cardId, fnameId) {
     const disp = document.getElementById(fnameId);
     if (input.files.length) {
         card.classList.add('has-file');
-        disp.textContent = '✓ ' + input.files[0].name;
+        disp.textContent = 'âœ“ ' + input.files[0].name;
     }
 }
 
-// ── PH Locations
+// â”€â”€ PH Locations
 async function loadProvinces() {
     const select = document.getElementById('loc_province');
     select.innerHTML = '<option value="">Loading provinces...</option>';
@@ -683,7 +684,7 @@ async function loadBarangays(cityName) {
     }
 }
 
-// ── Email Check
+// â”€â”€ Email Check
 async function checkEmail(email) {
     const hint = document.getElementById('email_hint');
     if (!email || !email.includes('@')) { emailOk = true; return; }
@@ -693,11 +694,11 @@ async function checkEmail(email) {
         const res  = await fetch(`../admin_API/check_merchant_email.php?email=${encodeURIComponent(email)}`);
         const data = await res.json();
         if (data.available) {
-            hint.textContent = '✓ Email is available';
+            hint.textContent = 'âœ“ Email is available';
             hint.className   = 'input-hint hint-ok';
             emailOk = true;
         } else {
-            hint.textContent = '✗ Email already registered';
+            hint.textContent = 'âœ— Email already registered';
             hint.className   = 'input-hint hint-err';
             emailOk = false;
         }
@@ -710,21 +711,21 @@ function checkPasswords() {
     const h  = document.getElementById('pass_hint');
     if (!p2) { h.textContent = ''; passOk = false; return; }
     if (p1 === p2 && p1.length >= 8) {
-        h.textContent = '✓ Passwords match';
+        h.textContent = 'âœ“ Passwords match';
         h.className   = 'input-hint hint-ok';
         passOk = true;
     } else {
-        h.textContent = p1 !== p2 ? '✗ Passwords do not match' : '✗ Minimum 8 characters';
+        h.textContent = p1 !== p2 ? 'âœ— Passwords do not match' : 'âœ— Minimum 8 characters';
         h.className   = 'input-hint hint-err';
         passOk = false;
     }
 }
 
-// ── Map (initialised when Step 3 is shown)
+// â”€â”€ Map (initialised when Step 3 is shown)
 function initMap() {
     if (map) { map.invalidateSize(); return; }
     map = L.map('merchantMap').setView([7.1907, 125.4553], 12); // Davao default
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution:'© OpenStreetMap' }).addTo(map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution:'Â© OpenStreetMap' }).addTo(map);
     map.on('click', e => {
         if (mapMarker) map.removeLayer(mapMarker);
         mapMarker = L.marker(e.latlng).addTo(map);
@@ -733,7 +734,7 @@ function initMap() {
     });
 }
 
-// ── Review Panel
+// â”€â”€ Review Panel
 function populateReview() {
     const f = {};
     const fd = new FormData(document.getElementById('onboardingForm'));
@@ -743,26 +744,26 @@ function populateReview() {
     const citySel = document.getElementById('loc_city');
     const brgySel = document.getElementById('loc_brgy');
 
-    document.getElementById('rv-biz-type').textContent    = bizTypeSelected || '—';
-    document.getElementById('rv-biz-name').textContent    = f.business_name || '—';
-    document.getElementById('rv-biz-cat').textContent     = f.business_category || '—';
-    document.getElementById('rv-tin').textContent         = f.business_tin || '—';
-    document.getElementById('rv-biz-email').textContent   = f.business_email || '—';
-    document.getElementById('rv-biz-contact').textContent = f.business_contact || '—';
+    document.getElementById('rv-biz-type').textContent    = bizTypeSelected || 'â€”';
+    document.getElementById('rv-biz-name').textContent    = f.business_name || 'â€”';
+    document.getElementById('rv-biz-cat').textContent     = f.business_category || 'â€”';
+    document.getElementById('rv-tin').textContent         = f.business_tin || 'â€”';
+    document.getElementById('rv-biz-email').textContent   = f.business_email || 'â€”';
+    document.getElementById('rv-biz-contact').textContent = f.business_contact || 'â€”';
     document.getElementById('rv-rep-name').textContent    = `${f.rep_first_name || ''} ${f.rep_middle_name || ''} ${f.rep_last_name || ''}`.trim();
-    document.getElementById('rv-rep-contact').textContent = f.representative_contact || '—';
-    document.getElementById('rv-login-email').textContent = f.email || '—';
-    document.getElementById('rv-id-type').textContent     = f.rep_id_type || '—';
-    document.getElementById('rv-province').textContent    = provSel.options[provSel.selectedIndex]?.text || '—';
-    document.getElementById('rv-city').textContent        = citySel.options[citySel.selectedIndex]?.text || '—';
-    document.getElementById('rv-brgy').textContent        = brgySel.options[brgySel.selectedIndex]?.text || '—';
-    document.getElementById('rv-street').textContent      = f.location || '—';
-    document.getElementById('rv-bank').textContent        = f.bank_name || '—';
-    document.getElementById('rv-bank-name').textContent   = f.bank_account_name || '—';
-    document.getElementById('rv-bank-num').textContent    = f.bank_account_number || '—';
+    document.getElementById('rv-rep-contact').textContent = f.representative_contact || 'â€”';
+    document.getElementById('rv-login-email').textContent = f.email || 'â€”';
+    document.getElementById('rv-id-type').textContent     = f.rep_id_type || 'â€”';
+    document.getElementById('rv-province').textContent    = provSel.options[provSel.selectedIndex]?.text || 'â€”';
+    document.getElementById('rv-city').textContent        = citySel.options[citySel.selectedIndex]?.text || 'â€”';
+    document.getElementById('rv-brgy').textContent        = brgySel.options[brgySel.selectedIndex]?.text || 'â€”';
+    document.getElementById('rv-street').textContent      = f.location || 'â€”';
+    document.getElementById('rv-bank').textContent        = f.bank_name || 'â€”';
+    document.getElementById('rv-bank-name').textContent   = f.bank_account_name || 'â€”';
+    document.getElementById('rv-bank-num').textContent    = f.bank_account_number || 'â€”';
 }
 
-// ── Validate Step
+// â”€â”€ Validate Step
 function validateStep(step) {
     if (step === 1) {
         if (!bizTypeSelected) { alert('Please select a business type.'); return false; }
@@ -783,7 +784,7 @@ function validateStep(step) {
     return true;
 }
 
-// ── Navigate
+// â”€â”€ Navigate
 function wizardNav(dir) {
     if (dir === 1 && !validateStep(currentStep)) return;
 
@@ -807,7 +808,7 @@ function wizardNav(dir) {
     window.scrollTo({ top: 0, behavior:'smooth' });
 }
 
-// ── Submit
+// â”€â”€ Submit
 async function submitForm() {
     const btn = document.getElementById('submitBtn');
     btn.disabled = true;
@@ -825,7 +826,7 @@ async function submitForm() {
         const res  = await fetch('../admin_API/register_merchant.php', { method: 'POST', body: formData });
         const data = await res.json();
         if (data.status === 'success') {
-            alert(`✓ Merchant registered successfully!\nMerchant Code: ${data.merchant_code}`);
+            alert(`âœ“ Merchant registered successfully!\nMerchant Code: ${data.merchant_code}`);
             window.location.href = 'merchants.html';
         } else {
             alert('Registration failed: ' + data.message);

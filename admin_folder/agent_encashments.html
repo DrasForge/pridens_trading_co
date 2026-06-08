@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="css/dashboard.css">
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation">
@@ -18,76 +19,7 @@
     </div>
 
     <div class="dashboard-layout">
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <div class="logo-placeholder">A</div>
-                <h2>Admin</h2>
-                <button class="mobile-toggle" id="close-sidebar"><ion-icon name="close-outline"></ion-icon></button>
-            </div>
-            <nav class="sidebar-nav">
-                <a href="dashboard.html" class="nav-item">
-                    <ion-icon name="home-outline"></ion-icon>
-                    <span>Dashboard</span>
-                </a>
-                
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children" id="subscribers-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="people-outline"></ion-icon>
-                            <span>Subscribers</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu" id="subscribers-submenu">
-                        <li><a href="accounts.html" class="sub-item">Accounts</a></li>
-                        <li><a href="insurance_approvals.html" class="sub-item">Insurance</a></li>
-                        <li><a href="subscription_plans.html" class="sub-item">Subscription Plans</a></li>
-                        <li><a href="pvoucher_ledger.html" class="sub-item">P-Voucher Ledger</a></li>
-                    </ul>
-                </div>
-
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children" id="pos-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="cart-outline"></ion-icon>
-                            <span>POS Management</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu" id="pos-submenu">
-                        <li><a href="products.html" class="sub-item">Products</a></li>
-                        <li><a href="#" class="sub-item">Inventory</a></li>
-                        <li><a href="#" class="sub-item">Transactions</a></li>
-                        <li><a href="#" class="sub-item">Reports</a></li>
-                    </ul>
-                </div>
-                
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children active" id="agents-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="briefcase-outline"></ion-icon>
-                            <span>Agents</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu open" id="agents-submenu">
-                        <li><a href="agent_accounts.html" class="sub-item">Manage Accounts</a></li>
-                        <li><a href="agent_ranks.html" class="sub-item">Ranks & Qualifications</a></li>
-                        <li><a href="agent_teams.html" class="sub-item">Manage Teams</a></li>
-                        <li><a href="agent_applications.html" class="sub-item">Applications</a></li>
-                        <li><a href="agent_app_forms.html" class="sub-item">App Forms</a></li>
-                        <li><a href="agent_commissions.html" class="sub-item">Commissions</a></li>
-                        <li><a href="agent_encashments.html" class="sub-item active">Encashments</a></li>
-                    </ul>
-                </div>
-            </nav>
-            <div class="sidebar-footer">
-                <a href="#" class="nav-item" id="logout-btn">
-                    <ion-icon name="log-out-outline"></ion-icon>
-                    <span>Logout</span>
-                </a>
-            </div>
-        </aside>
+        <aside class="sidebar" id="sidebar"></aside>
 
         <main class="main-content">
             <header class="top-header">
@@ -115,6 +47,7 @@
             </div>
         </main>
     </div>
+    <script src="js/sidebar-module.js"></script>
     <script src="js/dashboard.js"></script>
 </body>
 </html>

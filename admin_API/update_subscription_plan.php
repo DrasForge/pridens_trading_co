@@ -31,12 +31,9 @@ try {
         post_term_fee = ?,
         otc_l1 = ?, otc_l2 = ?, otc_l3 = ?, otc_l4 = ?, otc_l5 = ?,
         monthly_pvoucher = ?, monthly_merchant_handling = ?, monthly_points_rewards = ?, monthly_collection_fee = ?,
-        residual_l1 = ?, residual_l2 = ?, residual_l3 = ?, residual_l4 = ?, climbs_insurance_premium = ?,
-        card_theme = ?
-        WHERE id = ?";
+        residual_l1 = ?, residual_l2 = ?, residual_l3 = ?, residual_l4 = ?, climbs_insurance_premium = ?";
     
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([
+    $params = [
         $data['plan_name'],
         isset($data['has_insurance']) ? ($data['has_insurance'] ? 1 : 0) : 1,
         $data['insurance_coverage'],
@@ -55,10 +52,20 @@ try {
         $data['post_term_fee'] ?? 0,
         $data['otc_l1'] ?? 0, $data['otc_l2'] ?? 0, $data['otc_l3'] ?? 0, $data['otc_l4'] ?? 0, $data['otc_l5'] ?? 0,
         $data['monthly_pvoucher'] ?? 0, $data['monthly_merchant_handling'] ?? 0, $data['monthly_points_rewards'] ?? 0, $data['monthly_collection_fee'] ?? 0,
-        $data['residual_l1'] ?? 0, $data['residual_l2'] ?? 0, $data['residual_l3'] ?? 0, $data['residual_l4'] ?? 0, $data['climbs_insurance_premium'] ?? 0,
-        isset($data['card_theme']) ? json_encode($data['card_theme']) : null,
-        $plan_id
-    ]);
+        $data['residual_l1'] ?? 0, $data['residual_l2'] ?? 0, $data['residual_l3'] ?? 0, $data['residual_l4'] ?? 0, $data['climbs_insurance_premium'] ?? 0
+    ];
+
+    // Only update card_theme if it's explicitly provided
+    if (isset($data['card_theme'])) {
+        $sql .= ", card_theme = ?";
+        $params[] = json_encode($data['card_theme']);
+    }
+
+    $sql .= " WHERE id = ?";
+    $params[] = $plan_id;
+    
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
     
     // 2. Clear and Re-insert Position-Based Residuals
     $pdo->prepare("DELETE FROM plan_position_residuals WHERE plan_id = ?")->execute([$plan_id]);

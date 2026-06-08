@@ -23,7 +23,7 @@ try {
             DATE_FORMAT(a.created_at, '%m/%d/%Y') AS registered_date
         FROM agents a
         LEFT JOIN ranks r ON a.rank_id = r.id
-        WHERE 1=1
+        WHERE a.agent_position != 'Affiliator'
     ";
     $params = [];
 

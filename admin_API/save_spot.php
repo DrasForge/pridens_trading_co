@@ -39,6 +39,9 @@ try {
     $spotName = $_POST['spot_name'] ?? '';
     $spotTagline = substr($_POST['spot_tagline'] ?? '', 0, 50);
     $spotDesc = $_POST['spot_description'] ?? '';
+    $minPax = intval($_POST['min_pax'] ?? 2);
+    $maxPax = intval($_POST['max_pax'] ?? 6);
+    $paxUnit = $_POST['pax_unit'] ?? 'table';
     $barangay = $merData['address_barangay'] ?? '';
     $latitude = floatval($merData['latitude'] ?? 0);
     $longitude = floatval($merData['longitude'] ?? 0);
@@ -71,15 +74,15 @@ try {
 
     if ($spotId === 0) {
         $insStmt = $pdo->prepare("INSERT INTO merchant_spots 
-            (merchant_id, spot_name, spot_tagline, spot_description, spot_profile, spot_cover, operating_hours, amenities, barangay, latitude, longitude)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-        $insStmt->execute([$merchantId, $spotName, $spotTagline, $spotDesc, $profilePath, $coverPath, $operatingHours, $amenities, $barangay, $latitude, $longitude]);
+            (merchant_id, spot_name, spot_tagline, spot_description, min_pax, max_pax, pax_unit, spot_profile, spot_cover, operating_hours, amenities, barangay, latitude, longitude)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        $insStmt->execute([$merchantId, $spotName, $spotTagline, $spotDesc, $minPax, $maxPax, $paxUnit, $profilePath, $coverPath, $operatingHours, $amenities, $barangay, $latitude, $longitude]);
         $spotId = $pdo->lastInsertId();
     } else {
         $upStmt = $pdo->prepare("UPDATE merchant_spots SET 
-            spot_name=?, spot_tagline=?, spot_description=?, spot_profile=?, spot_cover=?, operating_hours=?, amenities=?, barangay=?, latitude=?, longitude=?
+            spot_name=?, spot_tagline=?, spot_description=?, min_pax=?, max_pax=?, pax_unit=?, spot_profile=?, spot_cover=?, operating_hours=?, amenities=?, barangay=?, latitude=?, longitude=?
             WHERE id=? AND merchant_id=?");
-        $upStmt->execute([$spotName, $spotTagline, $spotDesc, $profilePath, $coverPath, $operatingHours, $amenities, $barangay, $latitude, $longitude, $spotId, $merchantId]);
+        $upStmt->execute([$spotName, $spotTagline, $spotDesc, $minPax, $maxPax, $paxUnit, $profilePath, $coverPath, $operatingHours, $amenities, $barangay, $latitude, $longitude, $spotId, $merchantId]);
     }
 
     // Media Logic (handling slots)

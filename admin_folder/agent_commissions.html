@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -10,7 +10,7 @@
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <style>
-        /* ── FILTER BAR ── */
+        /* â”€â”€ FILTER BAR â”€â”€ */
         .filter-bar {
             display: flex;
             flex-wrap: wrap;
@@ -30,7 +30,7 @@
         .filter-group select:focus { outline:none; border-color:#6366f1; }
         .filter-group select option { background:#1e293b; }
 
-        /* ── SUMMARY CARDS ── */
+        /* â”€â”€ SUMMARY CARDS â”€â”€ */
         .summary-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; margin-bottom:24px; }
         .summary-card { background:rgba(255,255,255,0.04); border:1px solid var(--border-color); border-radius:12px; padding:16px 20px; }
         .summary-card .card-label { font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.07em; margin-bottom:6px;}
@@ -45,7 +45,7 @@
         .summary-card.paid      { border-color:rgba(34,197,94,.3); }
         .summary-card.paid .card-amount { color:#4ade80; }
 
-        /* ── TABLE ── */
+        /* â”€â”€ TABLE â”€â”€ */
         .commission-table { width:100%; border-collapse:collapse; }
         .commission-table th { text-align:left; font-size:0.72rem; color:var(--text-dim); font-weight:600; text-transform:uppercase; letter-spacing:.07em; padding:0 14px 12px; white-space:nowrap; }
         .commission-table td { padding:14px; font-size:0.88rem; border-bottom:1px solid var(--border-color); vertical-align:middle; }
@@ -66,7 +66,7 @@
 
         .amount-positive { color:#4ade80; font-weight:600; }
 
-        /* ── PAGINATION ── */
+        /* â”€â”€ PAGINATION â”€â”€ */
         .pagination { display:flex; gap:8px; justify-content:center; margin-top:24px; flex-wrap:wrap;}
         .page-btn { padding:6px 14px; border:1px solid var(--border-color); background:transparent; color:#fff; border-radius:8px; cursor:pointer; font-family:'Outfit',sans-serif; transition:all .2s; }
         .page-btn:hover { background:rgba(99,102,241,0.15); border-color:#6366f1; }
@@ -75,6 +75,7 @@
         .empty-state { text-align:center; padding:60px 20px; color:var(--text-dim); }
         .empty-state ion-icon { font-size:48px; display:block; margin:0 auto 16px; }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation">
@@ -212,11 +213,11 @@
                                 <div style="font-weight:600">${c.agent_name || c.agent_id}</div>
                                 <div style="font-size:0.78rem;color:var(--text-dim)">${c.agent_id}</div>
                             </td>
-                            <td style="color:var(--text-dim);font-size:0.85rem">${c.rank_name || '—'}</td>
+                            <td style="color:var(--text-dim);font-size:0.85rem">${c.rank_name || 'â€”'}</td>
                             <td>${typePill(c.commission_type)}</td>
-                            <td style="text-align:center;color:var(--text-dim)">${c.level ? 'L' + c.level : '—'}</td>
+                            <td style="text-align:center;color:var(--text-dim)">${c.level ? 'L' + c.level : 'â€”'}</td>
                             <td style="font-size:0.85rem;color:var(--text-dim)">${c.source_account_id}</td>
-                            <td class="amount-positive">₱${parseFloat(c.amount).toLocaleString('en-PH', {minimumFractionDigits:2})}</td>
+                            <td class="amount-positive">â‚±${parseFloat(c.amount).toLocaleString('en-PH', {minimumFractionDigits:2})}</td>
                             <td>${statusBadge(c.status)}</td>
                             <td style="font-size:0.8rem;color:var(--text-dim)">${formatDate(c.created_at)}</td>
                         </tr>
@@ -258,7 +259,7 @@
                 return `
                     <div class="summary-card ${m.cls}">
                         <div class="card-label">${m.label}</div>
-                        <div class="card-amount">₱${v.amount.toLocaleString('en-PH', {minimumFractionDigits:2})}</div>
+                        <div class="card-amount">â‚±${v.amount.toLocaleString('en-PH', {minimumFractionDigits:2})}</div>
                         <div class="card-count">${v.count} record(s)</div>
                     </div>
                 `;
@@ -298,7 +299,7 @@
         }
 
         function formatDate(dt) {
-            if (!dt) return '—';
+            if (!dt) return 'â€”';
             const d = new Date(dt);
             return d.toLocaleDateString('en-PH', { year:'numeric', month:'short', day:'numeric' })
                  + ' ' + d.toLocaleTimeString('en-PH', { hour:'2-digit', minute:'2-digit' });

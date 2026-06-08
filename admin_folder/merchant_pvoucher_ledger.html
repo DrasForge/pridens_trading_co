@@ -24,6 +24,7 @@
         .status-paid { background: rgba(74, 222, 128, 0.1); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.2); }
         .status-pending { background: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.2); }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation"><div class="orb orb-1"></div></div>
@@ -185,11 +186,11 @@
                 const res = await fetch('../admin_API/redeem_pvoucher.php', { method: 'POST', body: fd });
                 const json = await res.json();
                 if(json.status === 'success') {
-                    alert(`✅ REDEEMED SUCCESS!\n\nValue: ₱${json.data.voucher_amount}\nHandling Fee: ₱${json.data.handling_fee}\n\nPaymongo has been triggered for ₱${json.data.total_disbursed} remittance.`);
+                    alert(`âœ… REDEEMED SUCCESS!\n\nValue: ₱${json.data.voucher_amount}\nHandling Fee: ₱${json.data.handling_fee}\n\nPaymongo has been triggered for ₱${json.data.total_disbursed} remittance.`);
                     closeScanner();
                     loadLedger();
                 } else {
-                    alert('❌ Redemption Failed: ' + json.message);
+                    alert('âŒ Redemption Failed: ' + json.message);
                 }
             } catch(e) { alert('Network error'); }
         }

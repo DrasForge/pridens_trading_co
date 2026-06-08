@@ -15,8 +15,17 @@ if (!$mId) {
     exit;
 }
 
+file_put_contents('debug_upload.log', date('Y-m-d H:i:s') . " - FILES: " . print_r($_FILES, true) . " - POST: " . print_r($_POST, true) . "\n", FILE_APPEND);
 try {
     $pdo->beginTransaction();
+
+    function optimizeImage($inputPath, $outputPath, $maxWidth) {
+        $nodePath = "node"; // Assuming node is in PATH
+        $scriptPath = "c:\\pridens\\image_processor\\optimize.js";
+        $cmd = "\"$nodePath\" \"$scriptPath\" \"$inputPath\" \"$outputPath\" $maxWidth";
+        exec($cmd, $output, $returnCode);
+        return $returnCode === 0;
+    }
 
     $storeName = $_POST['store_name'] ?? '';
     $storeSlug = $_POST['store_slug'] ?? '';
@@ -64,19 +73,39 @@ try {
 
     // Media (Logo & Banner)
     if (isset($_FILES['store_logo']) && $_FILES['store_logo']['error'] === 0) {
-        $ext = pathinfo($_FILES['store_logo']['name'], PATHINFO_EXTENSION);
-        $filename = 'logo_' . time() . '.' . $ext;
-        move_uploaded_file($_FILES['store_logo']['tmp_name'], $uploadDir . $filename);
-        $path = 'uploads/merchants/' . $mId . '/' . $filename;
-        $pdo->prepare("UPDATE merchants SET store_logo = ? WHERE id = ?")->execute([$path, $mId]);
+        $tempFile = $_FILES['store_logo']['tmp_name'];
+        $filename = 'logo_' . time() . '.jpg'; // Force jpg for smaller size
+        $targetPath = $uploadDir . $filename;
+        
+        if (optimizeImage($tempFile, $targetPath, 400)) {
+            $dbPath = 'uploads/merchants/' . $mId . '/' . $filename;
+            $pdo->prepare("UPDATE merchants SET store_logo = ? WHERE id = ?")->execute([$dbPath, $mId]);
+        } else {
+            // Fallback if optimization fails
+            $ext = pathinfo($_FILES['store_logo']['name'], PATHINFO_EXTENSION);
+            $filename = 'logo_' . time() . '.' . $ext;
+            move_uploaded_file($tempFile, $uploadDir . $filename);
+            $dbPath = 'uploads/merchants/' . $mId . '/' . $filename;
+            $pdo->prepare("UPDATE merchants SET store_logo = ? WHERE id = ?")->execute([$dbPath, $mId]);
+        }
     }
 
     if (isset($_FILES['store_banner']) && $_FILES['store_banner']['error'] === 0) {
-        $ext = pathinfo($_FILES['store_banner']['name'], PATHINFO_EXTENSION);
-        $filename = 'banner_' . time() . '.' . $ext;
-        move_uploaded_file($_FILES['store_banner']['tmp_name'], $uploadDir . $filename);
-        $path = 'uploads/merchants/' . $mId . '/' . $filename;
-        $pdo->prepare("UPDATE merchants SET store_banner = ? WHERE id = ?")->execute([$path, $mId]);
+        $tempFile = $_FILES['store_banner']['tmp_name'];
+        $filename = 'banner_' . time() . '.jpg'; // Force jpg for smaller size
+        $targetPath = $uploadDir . $filename;
+
+        if (optimizeImage($tempFile, $targetPath, 1200)) {
+            $dbPath = 'uploads/merchants/' . $mId . '/' . $filename;
+            $pdo->prepare("UPDATE merchants SET store_banner = ? WHERE id = ?")->execute([$dbPath, $mId]);
+        } else {
+            // Fallback if optimization fails
+            $ext = pathinfo($_FILES['store_banner']['name'], PATHINFO_EXTENSION);
+            $filename = 'banner_' . time() . '.' . $ext;
+            move_uploaded_file($tempFile, $uploadDir . $filename);
+            $dbPath = 'uploads/merchants/' . $mId . '/' . $filename;
+            $pdo->prepare("UPDATE merchants SET store_banner = ? WHERE id = ?")->execute([$dbPath, $mId]);
+        }
     }
 
     // Documents

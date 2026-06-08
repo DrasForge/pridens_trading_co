@@ -11,6 +11,7 @@
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation">
@@ -21,76 +22,7 @@
 
     <div class="dashboard-layout">
         <!-- Sidebar Navigation -->
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <div class="logo-placeholder">A</div>
-                <h2>Admin</h2>
-                <button class="mobile-toggle" id="close-sidebar"><ion-icon name="close-outline"></ion-icon></button>
-            </div>
-            <nav class="sidebar-nav">
-                <a href="dashboard.html" class="nav-item">
-                    <ion-icon name="home-outline"></ion-icon>
-                    <span>Dashboard</span>
-                </a>
-                
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children" id="subscribers-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="people-outline"></ion-icon>
-                            <span>Subscribers</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu" id="subscribers-submenu">
-                        <li><a href="accounts.html" class="sub-item">Accounts</a></li>
-                        <li><a href="insurance_approvals.html" class="sub-item">Insurance</a></li>
-                        <li><a href="subscription_plans.html" class="sub-item">Subscription Plans</a></li>
-                        <li><a href="pvoucher_ledger.html" class="sub-item">P-Voucher Ledger</a></li>
-                    </ul>
-                </div>
-
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children" id="pos-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="cart-outline"></ion-icon>
-                            <span>POS Management</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu" id="pos-submenu">
-                        <li><a href="products.html" class="sub-item">Products</a></li>
-                        <li><a href="#" class="sub-item">Inventory</a></li>
-                        <li><a href="#" class="sub-item">Transactions</a></li>
-                        <li><a href="#" class="sub-item">Reports</a></li>
-                    </ul>
-                </div>
-                
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children active" id="agents-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="briefcase-outline"></ion-icon>
-                            <span>Agents</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu open" id="agents-submenu">
-                        <li><a href="agent_accounts.html" class="sub-item">Manage Accounts</a></li>
-                        <li><a href="agent_ranks.html" class="sub-item active">Ranks & Qualifications</a></li>
-                        <li><a href="agent_teams.html" class="sub-item">Manage Teams</a></li>
-                        <li><a href="agent_applications.html" class="sub-item">Applications</a></li>
-                        <li><a href="agent_app_forms.html" class="sub-item">App Forms</a></li>
-                        <li><a href="agent_commissions.html" class="sub-item">Commissions</a></li>
-                        <li><a href="agent_encashments.html" class="sub-item">Encashments</a></li>
-                    </ul>
-                </div>
-            </nav>
-            <div class="sidebar-footer">
-                <a href="#" class="nav-item" id="logout-btn">
-                    <ion-icon name="log-out-outline"></ion-icon>
-                    <span>Logout</span>
-                </a>
-            </div>
-        </aside>
+        <aside class="sidebar" id="sidebar"></aside>
 
         <!-- Main Content Area -->
         <main class="main-content">
@@ -150,9 +82,9 @@
             <div class="form-group-custom">
                 <label>Promotion Type</label>
                 <select id="rmType" class="input-premium">
-                    <option value="auto">Auto — Automatic when qualifications met</option>
-                    <option value="paid">Paid — Requires fee payment + qualifications</option>
-                    <option value="appointed">Appointed — Admin assigns manually</option>
+                    <option value="auto">Auto â€” Automatic when qualifications met</option>
+                    <option value="paid">Paid â€” Requires fee payment + qualifications</option>
+                    <option value="appointed">Appointed â€” Admin assigns manually</option>
                 </select>
             </div>
             <div class="checkbox-group-premium">
@@ -174,7 +106,7 @@
     <div class="modal-overlay" id="qualModal">
         <div class="modal-glass" style="width: 800px; max-height: 90vh; overflow-y: auto;">
             <div class="modal-header">
-                <h3>⚙️ Qualification Settings</h3>
+                <h3>âš™ï¸ Qualification Settings</h3>
                 <button class="close-modal" onclick="closeModal('qualModal')"><ion-icon name="close-outline"></ion-icon></button>
             </div>
             <p class="modal-subtitle">Rank: <span id="qmRankName" class="text-highlight"></span></p>
@@ -230,7 +162,7 @@
 
             <div class="modal-actions sticky-actions">
                 <button class="btn-secondary" onclick="closeModal('qualModal')">Cancel</button>
-                <button class="btn-primary" onclick="saveQualifications()">💾 Save Rules</button>
+                <button class="btn-primary" onclick="saveQualifications()">ðŸ’¾ Save Rules</button>
             </div>
         </div>
     </div>
@@ -292,8 +224,8 @@
                     <div class="id-card-live" id="cardPreview">
                         <canvas id="patternCanvas"></canvas>
                         <div class="card-header-live">
-                            <div class="card-logo">◉</div>
-                            <div class="card-status-badge">● ACTIVE</div>
+                            <div class="card-logo">â—‰</div>
+                            <div class="card-status-badge">â— ACTIVE</div>
                         </div>
                         <div class="card-body-live">
                             <div class="card-qr-placeholder">QR</div>
@@ -317,7 +249,7 @@
 
     <!-- Clusters Modal -->
     <div class="modal-overlay" id="clusterModal">
-        <div class="modal-glass" style="width: 750px; max-height: 90vh; overflow-y:auto; background: #1e2232; border: 1px solid rgba(255,255,255,0.08);">
+        <div class="modal-glass" style="width: 750px; max-height: 90vh; overflow-y:auto;">
             <div class="modal-header">
                 <h3><ion-icon name="git-network-outline" style="margin-right:8px; color: #06b6d4;"></ion-icon> <span style="color: #06b6d4;">Cluster Configuration</span></h3>
             </div>
@@ -404,9 +336,9 @@
 
                 <div class="inc-grid-header" style="display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 15px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; margin-bottom: 15px;">
                     <span style="font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase;">SUBSCRIPTION PLAN</span>
-                    <span style="font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase;">100% BRACKET (Q / ₱)</span>
-                    <span style="font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase;">50% BRACKET (Q / ₱)</span>
-                    <span style="font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase;">10% BRACKET (Q / ₱)</span>
+                    <span style="font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase;">100% BRACKET (Q / â‚±)</span>
+                    <span style="font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase;">50% BRACKET (Q / â‚±)</span>
+                    <span style="font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase;">10% BRACKET (Q / â‚±)</span>
                 </div>
                 
                 <div id="imPlanRows">
@@ -415,12 +347,14 @@
             </div>
             <div class="modal-actions">
                 <button class="btn-secondary" onclick="closeModal('incModal')">Cancel</button>
-                <button class="btn-primary" onclick="saveIncentiveConfig()">💾 Save Incentives</button>
+                <button class="btn-primary" onclick="saveIncentiveConfig()">ðŸ’¾ Save Incentives</button>
             </div>
         </div>
     </div>
 
     <script src="js/dashboard.js"></script>
     <script src="js/agent_ranks.js"></script>
+    <script src="js/sidebar-module.js"></script>
 </body>
 </html>
+

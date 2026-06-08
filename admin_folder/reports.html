@@ -20,17 +20,17 @@
             margin-bottom: 30px;
         }
         .report-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px border rgba(255, 255, 255, 0.1);
+            background: #fff;
+            border: 1px solid var(--border-color);
             border-radius: 16px;
             padding: 24px;
             display: flex;
             flex-direction: column;
             gap: 8px;
+            box-shadow: var(--shadow-sm);
         }
         .report-card .label { color: var(--text-muted); font-size: 14px; }
-        .report-card .value { font-size: 28px; font-weight: 700; color: white; }
+        .report-card .value { font-size: 28px; font-weight: 700; color: var(--text-main); }
         .report-card .trend { font-size: 12px; display: flex; align-items: center; gap: 4px; }
         .trend.up { color: #4ade80; }
         .trend.down { color: #f87171; }
@@ -46,13 +46,13 @@
         }
 
         .chart-container {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #fff;
+            border: 1px solid var(--border-color);
             border-radius: 16px;
             padding: 24px;
             height: 400px; /* Fixed height for Chart.js stability */
             position: relative;
+            box-shadow: var(--shadow-sm);
         }
         .chart-header {
             display: flex;
@@ -60,25 +60,26 @@
             align-items: center;
             margin-bottom: 20px;
         }
-        .chart-title { font-size: 18px; font-weight: 600; color: white; }
+        .chart-title { font-size: 18px; font-weight: 600; color: var(--text-main); }
 
         .top-products-table {
             width: 100%;
             border-collapse: collapse;
-            color: white;
+            color: var(--text-main);
         }
         .top-products-table th {
             text-align: left;
             padding: 12px;
             color: var(--text-muted);
             font-weight: 500;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid var(--border-color);
         }
         .top-products-table td {
             padding: 12px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid var(--border-color);
         }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation">
@@ -102,7 +103,7 @@
                     <input type="text" placeholder="Search reports...">
                 </div>
                 <div class="header-profile">
-                    <select id="report-range" class="inventory-select" style="margin-right: 15px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color:white; padding: 8px 12px; border-radius: 8px;">
+                    <select id="report-range" class="inventory-select" style="margin-right: 15px; background: #fff; border: 1px solid var(--border-color); color:var(--text-main); padding: 8px 12px; border-radius: 8px;">
                         <option value="today">Today</option>
                         <option value="7days">Last 7 Days</option>
                         <option value="30days" selected>Last 30 Days</option>

@@ -88,6 +88,10 @@ document.addEventListener('DOMContentLoaded', () => {
         tableBody.innerHTML = '';
         accounts.forEach(acc => {
             const tr = document.createElement('tr');
+            tr.dataset.accountId = acc.account_id;
+            
+            // Check if this account is currently verifying
+            const activeVer = activeVerifications[acc.account_id];
             
             // Format Status Badge
             let statusClass = 'badge-status ';
@@ -112,9 +116,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Actions Buttons based on status
             let actionsHtml = '';
-            if (acc.status === 'Pending') {
+            if (activeVer) {
+                actionsHtml = `<div class="verifying-cell"><div class="spinner-sm"></div> <span class="timer-val">${activeVer.timeLeft}s</span> Verifying...</div>`;
+            } else if (acc.status === 'Pending') {
+                const isPreReg = acc.sales_invoice_number && acc.sales_invoice_number.startsWith('PRE-REG-');
+                if (isPreReg) {
+                    actionsHtml += `
+                        <button class="btn-action bind-si" title="Bind & Verify SI" data-account-id="${acc.account_id}"><ion-icon name="link-outline"></ion-icon></button>
+                    `;
+                } else {
+                    actionsHtml += `
+                        <button class="btn-action verify" title="Auto-Verify" data-account-id="${acc.account_id}" data-si="${acc.sales_invoice_number}"><ion-icon name="shield-checkmark-outline"></ion-icon></button>
+                    `;
+                }
                 actionsHtml += `
-                    <button class="btn-action approve" title="Approve"><ion-icon name="checkmark-outline"></ion-icon></button>
+                    <button class="btn-action approve" title="Direct Approve"><ion-icon name="checkmark-outline"></ion-icon></button>
                     <button class="btn-action reject" title="Reject"><ion-icon name="close-outline"></ion-icon></button>
                 `;
             }
@@ -134,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <td>${statusHtml}</td>
                 <td>${insuranceHtml}</td>
                 <td>${acc.joined_date}</td>
-                <td class="actions-cell">${actionsHtml}</td>
+                <td class="actions-cell" id="actions-${acc.account_id}">${actionsHtml}</td>
             `;
             tableBody.appendChild(tr);
         });
@@ -154,15 +170,157 @@ document.addEventListener('DOMContentLoaded', () => {
         const accountId = idCell.innerText.trim();
 
         if (btn.classList.contains('approve')) {
-            if (confirm(`Are you sure you want to APPROVE account ${accountId}?`)) {
+            if (confirm(`Are you sure you want to DIRECTLY APPROVE account ${accountId}? This skips the 1-minute auto-verification checks.`)) {
                 await updateStatus(accountId, 'Active');
             }
+        } else if (btn.classList.contains('bind-si')) {
+            const newSI = prompt(`Enter valid Sales Invoice (SI) Number for ${accountId}:`);
+            if (newSI) {
+                await bindAndVerifySI(accountId, newSI);
+            }
+        } else if (btn.classList.contains('verify')) {
+            const siNumber = btn.dataset.si;
+            startAutoVerification(accountId, siNumber);
         } else if (btn.classList.contains('reject')) {
             if (confirm(`Are you sure you want to REJECT account ${accountId}?`)) {
                 await updateStatus(accountId, 'Rejected');
             }
         }
     });
+
+    // Tracking active verifications globally
+    const activeVerifications = {};
+
+    const bindAndVerifySI = async (accountId, siNumber) => {
+        try {
+            // 1. First verify the SI is valid
+            const res = await fetch(`${apiBaseUrl}/verify_si.php?si=${siNumber}`);
+            const data = await res.json();
+            
+            if (!data.success) {
+                alert(`SI Verification Failed: ${data.error}`);
+                return;
+            }
+            
+            // 2. Start the auto-verification algorithm
+            startAutoVerification(accountId, siNumber);
+            
+        } catch (e) {
+            alert('Error verifying SI number.');
+        }
+    };
+
+    const startAutoVerification = (accountId, siNumber) => {
+        if (activeVerifications[accountId]) return;
+
+        // Visual Feedback in row immediately
+        const actionsCell = document.getElementById(`actions-${accountId}`);
+        if (actionsCell) {
+            actionsCell.innerHTML = `<div class="verifying-cell"><div class="spinner-sm"></div> <span class="timer-val">60s</span> Verifying...</div>`;
+        }
+
+        const timerText = document.getElementById('timer-text');
+        const progressBar = document.getElementById('progress-bar');
+        const accountIdLabel = document.getElementById('verify-account-id');
+        
+        // Modal logic disabled as per request (only row countdown)
+        /*
+        document.getElementById('verification-processing').style.display = 'block';
+        document.getElementById('verification-success').style.display = 'none';
+        document.getElementById('verification-error').style.display = 'none';
+        accountIdLabel.innerText = accountId;
+        modal.style.display = 'flex';
+        */
+        
+        const activationPromise = fetch(`${apiBaseUrl}/activate_cash_subscription.php`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ account_id: accountId, si_number: siNumber })
+        }).then(res => res.json());
+
+        const verification = {
+            timeLeft: 60,
+            promise: activationPromise,
+            interval: null
+        };
+
+        activeVerifications[accountId] = verification;
+
+        verification.interval = setInterval(() => {
+            verification.timeLeft--;
+            
+            // Update Modal if open for this ID
+            if (accountIdLabel.innerText === accountId) {
+                timerText.innerText = verification.timeLeft;
+                progressBar.style.width = `${((60 - verification.timeLeft) / 60) * 100}%`;
+            }
+
+            // Update Row if visible
+            const rowTimer = document.querySelector(`#actions-${accountId} .timer-val`);
+            if (rowTimer) {
+                rowTimer.innerText = `${verification.timeLeft}s`;
+            }
+
+            if (verification.timeLeft <= 0) {
+                clearInterval(verification.interval);
+                finishVerification(accountId);
+            }
+        }, 1000);
+    };
+
+    const finishVerification = async (accountId) => {
+        const ver = activeVerifications[accountId];
+        if (!ver) return;
+
+        try {
+            const data = await ver.promise;
+            delete activeVerifications[accountId];
+
+            if (data.success) {
+                // Check if modal is open for this ID (unlikely now, but for safety)
+                const accountIdLabel = document.getElementById('verify-account-id');
+                if (accountIdLabel && accountIdLabel.innerText === accountId && document.getElementById('verify-modal').style.display === 'flex') {
+                    showVerificationResult('success');
+                } else {
+                    refreshList();
+                }
+            } else {
+                const accountIdLabel = document.getElementById('verify-account-id');
+                if (accountIdLabel && accountIdLabel.innerText === accountId && document.getElementById('verify-modal').style.display === 'flex') {
+                    showVerificationResult('error', data.message || 'Verification failed');
+                } else {
+                    alert(`Verification Failed for ${accountId}: ${data.message}`);
+                    refreshList();
+                }
+            }
+        } catch (e) {
+            delete activeVerifications[accountId];
+            refreshList();
+        }
+    };
+
+    const refreshList = () => {
+        const activeTab = document.querySelector('.tab.active');
+        fetchAccounts(activeTab ? activeTab.dataset.status : 'All');
+    };
+
+    const showVerificationResult = (status, msg = '') => {
+        document.getElementById('verification-processing').style.display = 'none';
+        if (status === 'success') {
+            document.getElementById('verification-success').style.display = 'block';
+        } else {
+            document.getElementById('verification-error').style.display = 'block';
+            document.getElementById('error-message').innerText = msg;
+        }
+    };
+
+    window.closeVerifyModal = (refresh) => {
+        document.getElementById('verify-modal').style.display = 'none';
+        if (refresh) {
+            const activeTab = document.querySelector('.tab.active');
+            fetchAccounts(activeTab ? activeTab.dataset.status : 'All');
+        }
+    };
 
     const updateStatus = async (accountId, status) => {
         try {

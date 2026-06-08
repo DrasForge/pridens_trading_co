@@ -1,0 +1,196 @@
+/* Global Variable Overrides */
+:root {
+    --text-main: #111827 !important;
+    --text-muted: #6B7280 !important;
+    --text-dim: #9CA3AF !important;
+    --main-bg: #F3F4F6 !important;
+    --card-bg: #FFFFFF !important;
+    --border-color: #E5E7EB !important;
+    
+    /* Legacy/Hardcoded Dark Variables */
+    --bg-dark: var(--main-bg) !important;
+    --bg-darker: var(--main-bg) !important;
+    --bg-card: var(--card-bg) !important;
+    --glass-bg: var(--card-bg) !important;
+    --glass-border: var(--border-color) !important;
+}
+
+/* Force Light Backgrounds on main containers and common dark elements */
+body, .dashboard-body, .app-layout, .main-content, .dashboard-content, .welcome-banner,
+.wizard-footer, .modal-header, .top-header, .card-header, .panel-header {
+    background-color: var(--main-bg) !important;
+    background: var(--main-bg) !important;
+    color: var(--text-main) !important;
+}
+
+/* Common Dark Elements turned Light */
+.list-card, .glass-panel, .glass-panel-simple, .modal-glass, .rank-row, .plan-card,
+.pos-container, .pos-cart, .pos-inventory, .pos-item-card, .cart-header, .cart-footer,
+.modal-content, .order-card, .order-header, .order-body, .order-footer,
+.shopee-search-container, .category-tabs, .cat-btn:not(.active),
+.channel-card, .qr-placeholder, .form-group-custom, .form-section, .detail-card,
+.modal-glass, .modal-content, .modal-glass *, .theme-modal-content, .wizard-wrapper,
+.review-block, .schedule-box, .upload-card, .biz-type-card, .form-control {
+    background-color: var(--card-bg) !important;
+    background: var(--card-bg) !important;
+    color: var(--text-main) !important;
+}
+
+/* Target specific hardcoded dark RGBA backgrounds */
+[style*="background:rgba(15, 23, 42"],
+[style*="background: rgba(15, 23, 42"],
+[style*="background:rgba(20, 20, 32"],
+[style*="background: rgba(20, 20, 32"],
+[style*="background:rgba(0, 0, 0, 0.2)"],
+[style*="background: rgba(0, 0, 0, 0.2)"],
+[style*="background:rgba(0, 0, 0, 0.3)"],
+[style*="background: rgba(0, 0, 0, 0.3)"] {
+    background-color: var(--card-bg) !important;
+    background: var(--card-bg) !important;
+}
+
+/* Ensure borders are visible */
+.list-card, .glass-panel, .glass-panel-simple, .modal-glass, .rank-row, .plan-card,
+.pos-container, .pos-cart, .pos-inventory, .pos-item-card, .cart-header, .cart-footer,
+.modal-content, .order-card, .order-header, .order-body, .order-footer,
+.shopee-search-container, .category-tabs, .channel-card, .qr-placeholder, 
+.form-section, .detail-card, .theme-modal-content, .wizard-wrapper, .review-block,
+.schedule-box, .upload-card, .biz-type-card, .form-control {
+    border: 1px solid var(--border-color) !important;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06) !important;
+}
+
+/* POS Specific variable overrides */
+:root {
+    --pos-bg: var(--main-bg) !important;
+    --pos-card: var(--card-bg) !important;
+    --pos-border: var(--border-color) !important;
+    --pos-accent: var(--primary-color) !important;
+}
+
+/* Target elements with hardcoded white text, excluding the sidebar */
+h1:not(.sidebar *), h2:not(.sidebar *), h3:not(.sidebar *), h4:not(.sidebar *), 
+h5:not(.sidebar *), h6:not(.sidebar *), p:not(.sidebar *), span:not(.sidebar *), 
+div:not(.sidebar *), label:not(.sidebar *), td, th, b, strong, em, 
+.channel-title, .form-group label, .item-name, .total-row, 
+.cart-item-info *, .summary-row span:last-child, .modal-header h3,
+.section-title, .day-label, .price-text {
+    color: var(--text-main) !important;
+}
+
+/* Common problematic selectors found in merchant files, excluding the sidebar */
+[style*="color:#fff"]:not(.sidebar *), 
+[style*="color: #fff"]:not(.sidebar *), 
+[style*="color:#ffffff"]:not(.sidebar *), 
+[style*="color: #ffffff"]:not(.sidebar *),
+[style*="color:white"]:not(.sidebar *),
+[style*="color: white"]:not(.sidebar *),
+[style*="color: #e2e8f0"]:not(.sidebar *),
+[style*="color:#e2e8f0"]:not(.sidebar *),
+[style*="color: #cbd5e1"]:not(.sidebar *),
+[style*="color:#cbd5e1"]:not(.sidebar *) {
+    color: var(--text-main) !important;
+}
+
+/* Exceptions for buttons/badges where white text is intentional on dark background */
+.btn-primary, .btn-primary *, 
+.btn-add, .btn-add *,
+.btn-publish, .btn-publish *,
+.btn-submit, .btn-submit *,
+.badge-success, .badge-danger, .badge-warning, .badge-info,
+.status-pill.st-active, .status-pill.st-inactive,
+.stock-badge,
+.nav-item.active, .nav-item.active *,
+.sidebar-header h2,
+.sidebar-active-text {
+    color: #ffffff !important;
+}
+
+/* Fix table headers and cells */
+.prod-table th, .data-table th {
+    background: #F9FAFB !important;
+    color: var(--text-muted) !important;
+}
+
+.prod-table td, .data-table td {
+    color: var(--text-main) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Fix Tabs */
+.tab-item {
+    color: var(--text-muted) !important;
+}
+
+.tab-item:hover {
+    color: var(--primary-color) !important;
+}
+
+.tab-item.active {
+    color: var(--primary-color) !important;
+}
+
+/* Fix Inputs that were dark-themed */
+input, select, textarea {
+    background: #FFFFFF !important;
+    color: var(--text-main) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary-color) !important;
+    background: #FFFFFF !important;
+}
+
+/* Specific fix for elements that used rgba white backgrounds */
+[style*="background:rgba(255,255,255,0.05)"],
+[style*="background: rgba(255, 255, 255, 0.05)"],
+[style*="background:rgba(255,255,255,0.02)"],
+[style*="background: rgba(255, 255, 255, 0.02)"] {
+    background: #F9FAFB !important;
+}
+
+/* Fix for icons that might be white */
+ion-icon {
+    color: inherit;
+}
+
+/* Sidebar should remain dark if intended, but the user said "everything in light mode".
+   However, sidebar is usually dark in these designs. 
+   If they meant EVERYTHING including sidebar, I should change it.
+   Let's see. If I change the sidebar to light, it might look better.
+*/
+
+/* Uncomment below if sidebar should also be light */
+/*
+.sidebar {
+    background: #FFFFFF !important;
+    border-right: 1px solid var(--border-color) !important;
+}
+.nav-item {
+    color: var(--text-muted) !important;
+}
+.nav-item ion-icon {
+    color: var(--text-muted) !important;
+}
+.nav-item:hover, .nav-item.active {
+    background: #F3F4F6 !important;
+    color: var(--primary-color) !important;
+}
+.nav-item:hover ion-icon, .nav-item.active ion-icon {
+    color: var(--primary-color) !important;
+}
+.sidebar-header h2 {
+    color: var(--text-main) !important;
+}
+*/
+
+/* Modal Overlay fix */
+.modal-overlay {
+    background: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Fix ID Card Preview in Ranks - it should probably stay dark but let's make it visible */
+.id-card-live {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+}

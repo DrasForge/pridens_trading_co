@@ -193,6 +193,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (now.getDate() >= bdayVal) {
                     nextBill.setMonth(nextBill.getMonth() + 1);
                 }
+
+                // FIX: If John joined this month, the first payment covers this month.
+                // So the next billing MUST be at least in the month AFTER joined_date.
+                const joinedDate = new Date(sub.joined_date);
+                const firstMonthlyDue = new Date(joinedDate.getFullYear(), joinedDate.getMonth() + 1, bdayVal);
+                if (nextBill < firstMonthlyDue) {
+                    nextBill = firstMonthlyDue;
+                }
+                
                 document.getElementById('valNextBilling').innerText = nextBill.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
             } else {
                 document.getElementById('valBillingDay').innerText = 'Not Set';
@@ -316,31 +325,75 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const bday = parseInt(sub.billing_day);
         const joinedDate = new Date(sub.joined_date);
-        const expectedAmount = 425; // Standard monthly amount as per screenshot
+        const expectedAmount = parseFloat(sub.plan.base_monthly_fee || 0);
         const formatter = new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' });
+
+        let monthlyTxns = (sub.payment_history || [])
+            .filter(tx => tx.txn_type === 'Monthly')
+            .map(tx => ({
+                remaining: parseFloat(tx.grand_total || 0),
+                paidDate: new Date(tx.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+                refNum: tx.receipt_number
+            }))
+            .sort((a,b) => new Date(a.created_at) - new Date(b.created_at));
 
         let html = '';
         const now = new Date();
 
         for (let i = 0; i < 12; i++) {
-            let dueDate = new Date(joinedDate.getFullYear(), joinedDate.getMonth() + i, bday);
-            
-            // Match with payment_history by Month and Year
-            const matchingTxn = (sub.payment_history || []).find(tx => {
-                const txDate = new Date(tx.created_at);
-                return txDate.getMonth() === dueDate.getMonth() && txDate.getFullYear() === dueDate.getFullYear();
-            });
+            let dueDate;
+            if (i === 0) {
+                // The first row is the registration itself
+                dueDate = new Date(joinedDate);
+            } else {
+                // Subsequent rows follow the billing day starting from the month AFTER joined_date
+                dueDate = new Date(joinedDate.getFullYear(), joinedDate.getMonth() + i, bday);
+            }
 
             let status = 'pending';
             let paidDate = '—';
             let refNum = '—';
 
-            if (matchingTxn) {
-                status = i === 0 ? 'paid-initial' : 'paid';
-                paidDate = new Date(matchingTxn.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-                refNum = matchingTxn.receipt_number;
-            } else if (now > new Date(dueDate.getTime() + 86400000)) { // Add 1 day grace
-                status = 'overdue';
+            if (i === 0) {
+                const regTxn = (sub.payment_history || []).find(tx => tx.txn_type === 'Registration');
+                if (regTxn) {
+                    status = 'paid-initial';
+                    paidDate = new Date(regTxn.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+                    refNum = regTxn.receipt_number;
+                }
+            } else {
+                let amountNeeded = expectedAmount;
+                let usedTxns = [];
+                
+                while (amountNeeded > 0.01 && monthlyTxns.length > 0) {
+                    let tx = monthlyTxns[0];
+                    if (tx.remaining > 0.01) {
+                        let amountToUse = Math.min(amountNeeded, tx.remaining);
+                        tx.remaining -= amountToUse;
+                        amountNeeded -= amountToUse;
+                        usedTxns.push(tx);
+                    }
+                    if (tx.remaining <= 0.01) {
+                        monthlyTxns.shift();
+                    }
+                }
+                
+                if (amountNeeded <= 0.01 && expectedAmount > 0) {
+                    status = 'paid';
+                    paidDate = usedTxns.map(t => t.paidDate).filter((v, idx, a) => a.indexOf(v) === idx).join(', ');
+                    refNum = usedTxns.map(t => t.refNum).filter((v, idx, a) => a.indexOf(v) === idx).join(', ');
+                } else if (expectedAmount === 0) {
+                     // Free plan logic
+                     status = 'paid';
+                     paidDate = 'N/A';
+                     refNum = 'FREE';
+                } else if (amountNeeded < expectedAmount) {
+                    status = 'pending';
+                    paidDate = 'Partial';
+                    refNum = usedTxns.map(t => t.refNum).join(', ');
+                } else if (now > new Date(dueDate.getTime() + 86400000)) { // Add 1 day grace
+                    status = 'overdue';
+                }
             }
 
             const statusClass = status.startsWith('paid') ? 'paid' : (status === 'overdue' ? 'overdue' : 'pending');

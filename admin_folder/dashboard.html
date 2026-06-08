@@ -98,11 +98,129 @@
                     </div>
 
                 </div>
+                
+                <!-- Marketplace Settings -->
+                <div class="marketplace-settings" style="margin-top: 30px; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); border: 1px solid rgba(255, 255, 255, 0.5);">
+                    <h2 style="font-family: 'Outfit', sans-serif; font-size: 20px; color: #0f172a; margin-bottom: 5px;">Subscriber App Availability</h2>
+                    <p style="color: #64748b; font-size: 14px; margin-bottom: 25px;">Toggle these switches to instantly enable or disable marketplace tabs in the subscriber app.</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                        <!-- Spots -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; background: #f8fafc; padding: 15px 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div style="background: #e0e7ff; color: #4f46e5; width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                                    <ion-icon name="location"></ion-icon>
+                                </div>
+                                <span style="font-weight: 600; color: #334155;">Spots Tab</span>
+                            </div>
+                            <label class="switch" style="position: relative; display: inline-block; width: 44px; height: 24px;">
+                                <input type="checkbox" id="toggle_spots" onchange="updateMarketplaceToggle('marketplace_spots_enabled', this.checked)" style="opacity: 0; width: 0; height: 0;">
+                                <span class="slider round" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 24px;"></span>
+                            </label>
+                        </div>
+                        
+                        <!-- Food -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; background: #f8fafc; padding: 15px 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div style="background: #fef08a; color: #ca8a04; width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                                    <ion-icon name="restaurant"></ion-icon>
+                                </div>
+                                <span style="font-weight: 600; color: #334155;">Food Tab</span>
+                            </div>
+                            <label class="switch" style="position: relative; display: inline-block; width: 44px; height: 24px;">
+                                <input type="checkbox" id="toggle_food" onchange="updateMarketplaceToggle('marketplace_food_enabled', this.checked)" style="opacity: 0; width: 0; height: 0;">
+                                <span class="slider round" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 24px;"></span>
+                            </label>
+                        </div>
+
+                        <!-- Services -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; background: #f8fafc; padding: 15px 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div style="background: #dcfce7; color: #16a34a; width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                                    <ion-icon name="build"></ion-icon>
+                                </div>
+                                <span style="font-weight: 600; color: #334155;">Services Tab</span>
+                            </div>
+                            <label class="switch" style="position: relative; display: inline-block; width: 44px; height: 24px;">
+                                <input type="checkbox" id="toggle_services" onchange="updateMarketplaceToggle('marketplace_services_enabled', this.checked)" style="opacity: 0; width: 0; height: 0;">
+                                <span class="slider round" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 24px;"></span>
+                            </label>
+                        </div>
+
+                        <!-- Products -->
+                        <div style="display: flex; align-items: center; justify-content: space-between; background: #f8fafc; padding: 15px 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <div style="background: #fce7f3; color: #db2777; width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                                    <ion-icon name="cube"></ion-icon>
+                                </div>
+                                <span style="font-weight: 600; color: #334155;">Products Tab</span>
+                            </div>
+                            <label class="switch" style="position: relative; display: inline-block; width: 44px; height: 24px;">
+                                <input type="checkbox" id="toggle_products" onchange="updateMarketplaceToggle('marketplace_products_enabled', this.checked)" style="opacity: 0; width: 0; height: 0;">
+                                <span class="slider round" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 24px;"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </main>
     </div>
 
     <script src="js/sidebar-module.js"></script>
     <script src="js/dashboard.js?v=2"></script>
+    <script>
+        // Inline styles for the modern toggle switches
+        const style = document.createElement('style');
+        style.textContent = `
+            .switch input:checked + .slider { background-color: #6366f1; }
+            .switch input:checked + .slider:before { transform: translateX(20px); }
+            .slider:before {
+                position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+                background-color: white; transition: .4s; border-radius: 50%;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Fetch toggle statuses on load
+        async function loadMarketplaceToggles() {
+            try {
+                const response = await fetch('../admin_API/get_all_app_content.php');
+                const data = await response.json();
+                if (data.success && data.settings) {
+                    document.getElementById('toggle_spots').checked = (data.settings.marketplace_spots_enabled == '1');
+                    document.getElementById('toggle_food').checked = (data.settings.marketplace_food_enabled == '1');
+                    document.getElementById('toggle_services').checked = (data.settings.marketplace_services_enabled == '1');
+                    document.getElementById('toggle_products').checked = (data.settings.marketplace_products_enabled == '1');
+                }
+            } catch (err) {
+                console.error("Failed to load toggles", err);
+            }
+        }
+
+        // Update API
+        async function updateMarketplaceToggle(key, isEnabled) {
+            try {
+                const payload = { settings: {} };
+                payload.settings[key] = isEnabled ? "1" : "0";
+                
+                const response = await fetch('../admin_API/update_app_content.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const data = await response.json();
+                if (!data.success) {
+                    alert('Failed to save toggle: ' + data.message);
+                }
+            } catch (err) {
+                alert('Error updating toggle.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadMarketplaceToggles);
+    </script>
 </body>
 </html>

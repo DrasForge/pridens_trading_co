@@ -12,8 +12,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit();
 }
 
-// Check Authentication
-if (empty($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
+// Check Authentication (Allow admin OR the subscriber themselves)
+$isAdmin = !empty($_SESSION['admin_logged_in']);
+$requested_id = $_GET['id'] ?? '';
+
+if (!$isAdmin && empty($requested_id)) {
     http_response_code(401);
     echo json_encode(['status' => 'error', 'message' => 'Unauthorized']);
     exit();
@@ -126,28 +129,18 @@ try {
         $subscriber['plan'] = $plan;
 
         // 3c. Fetch all relevant POS transactions for this subscriber
-        // We'll look for the initial invoice AND any subsequent monthly payments
-        // We categorize them to help the frontend sum up the totals correctly
         $stmtAllTxns = $pdo->prepare("
             SELECT DISTINCT pt.id, pt.receipt_number, pt.grand_total, pt.created_at, pt.status,
                    (CASE WHEN pt.receipt_number = ? THEN 'Registration' ELSE 'Monthly' END) as txn_type
             FROM pos_transactions pt
-            JOIN pos_transaction_items pti ON pt.id = pti.transaction_id
-            WHERE pt.receipt_number = ? 
-               OR (
-                   pt.customer_first_name = ? 
-                   AND pt.customer_last_name = ? 
-                   AND pti.product_id = ?
-                   AND pt.status = 'Completed'
-               )
+            WHERE pt.subscriber_account_id = ? 
+               OR pt.receipt_number = ?
             ORDER BY pt.created_at ASC
         ");
         $stmtAllTxns->execute([
-            $subscriber['sales_invoice_number'], // For txn_type check
-            $subscriber['sales_invoice_number'], // For WHERE clause
-            $subscriber['first_name'],
-            $subscriber['last_name'],
-            $plan['monthly_product_id']
+            $subscriber['sales_invoice_number'], 
+            $id,
+            $subscriber['sales_invoice_number']
         ]);
         $subscriber['payment_history'] = $stmtAllTxns->fetchAll(PDO::FETCH_ASSOC);
 

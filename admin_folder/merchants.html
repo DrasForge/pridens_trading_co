@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -10,43 +10,43 @@
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <style>
-        /* ── FILTER BAR ── */
-        .filter-bar { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:24px; background:rgba(255,255,255,.04); border:1px solid var(--border-color); border-radius:14px; padding:16px 20px; }
+        /* â”€â”€ FILTER BAR â”€â”€ */
+        .filter-bar { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin-bottom:24px; background:var(--bg-light); border:1px solid var(--border-color); border-radius:14px; padding:16px 20px; }
         .filter-group { display:flex; flex-direction:column; gap:6px; flex:1; min-width:160px; }
         .filter-group label { font-size:.75rem; color:var(--text-dim); font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
         .filter-group input,
-        .filter-group select { background:rgba(255,255,255,.06); border:1px solid var(--border-color); color:#fff; border-radius:8px; padding:9px 12px; font-size:.9rem; font-family:'Outfit',sans-serif; }
+        .filter-group select { background:#fff; border:1px solid var(--border-color); color:var(--text-main); border-radius:8px; padding:9px 12px; font-size:.9rem; font-family:'Outfit',sans-serif; }
         .filter-group input:focus,
         .filter-group select:focus { outline:none; border-color:#6366f1; }
-        .filter-group select option { background:#1e293b; }
+        .filter-group select option { background:#fff; color: var(--text-main); }
 
-        /* ── STATS STRIP ── */
+        /* â”€â”€ STATS STRIP â”€â”€ */
         .stats-strip { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; margin-bottom:24px; }
-        .stat-card { background:rgba(255,255,255,.04); border:1px solid var(--border-color); border-radius:12px; padding:16px 18px; }
+        .stat-card { background:#fff; border:1px solid var(--border-color); border-radius:12px; padding:16px 18px; box-shadow: var(--shadow-sm); }
         .stat-card .stat-label { font-size:.72rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:.07em; margin-bottom:5px; }
         .stat-card .stat-val   { font-size:1.6rem; font-weight:700; }
-        .stat-card.total  .stat-val { color:#fff; }
+        .stat-card.total  .stat-val { color:var(--text-main); }
         .stat-card.active .stat-val { color:#4ade80; }
         .stat-card.pend   .stat-val { color:#fbbf24; }
         .stat-card.sus    .stat-val { color:#f87171; }
 
-        /* ── MERCHANT CARDS GRID (PRIDENS FORMAT) ── */
+        /* â”€â”€ MERCHANT CARDS GRID (PRIDENS FORMAT) â”€â”€ */
         .merchant-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:18px; }
-        .merchant-card { background:rgba(255,255,255,.015); border:1px solid rgba(255,255,255,.05); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:14px; transition:transform .2s, border-color .2s; }
-        .merchant-card:hover { border-color:#6366f1; transform:translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,0.2); }
+        .merchant-card { background:#fff; border: 1px solid var(--border-color); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:14px; transition:transform .2s, border-color .2s; box-shadow: var(--shadow-sm); }
+        .merchant-card:hover { border-color:var(--primary-color); transform:translateY(-2px); box-shadow: var(--shadow-lg); }
 
         .mc-header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
         .mc-icon { width:48px; height:48px; border-radius:10px; background:linear-gradient(135deg,rgba(99,102,241,.15),rgba(168,85,247,.2)); display:flex; align-items:center; justify-content:center; color:#818cf8; font-size:1.4rem; flex-shrink:0; overflow:hidden;}
         .mc-icon img { width:100%; height:100%; object-fit:cover; }
         .mc-info { flex:1; min-width:0; }
-        .mc-name { font-weight:700; color:#fff; font-size:1.05rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .mc-name { font-weight:700; color:var(--text-main); font-size:1.05rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
         .mc-type { font-size:.76rem; color:var(--text-dim); margin-top:2px; text-transform:uppercase; letter-spacing:0.5px; font-weight:600;}
 
-        .mc-code { font-size:.65rem; font-weight:700; color:rgba(255,255,255,.5); background:rgba(255,255,255,.05); padding:2px 6px; border-radius:4px; margin-top:4px; display:inline-block; }
+        .mc-code { font-size:.65rem; font-weight:700; color:var(--text-dim); background:var(--bg-light); padding:2px 6px; border-radius:4px; margin-top:4px; display:inline-block; }
 
-        .mc-details { display:flex; flex-direction:column; gap:8px; font-size:.84rem; color:var(--text-dim); padding-top:10px; border-top:1px solid rgba(255,255,255,.05); }
+        .mc-details { display:flex; flex-direction:column; gap:8px; font-size:.84rem; color:var(--text-dim); padding-top:10px; border-top:1px solid var(--border-color); }
         .mc-detail { display:flex; align-items:flex-start; gap:10px; }
-        .mc-detail ion-icon { width:16px; text-align:center; color:#6366f1; font-size:1rem; margin-top:1px;}
+        .mc-detail ion-icon { width:16px; text-align:center; color:var(--primary-color); font-size:1rem; margin-top:1px;}
         .mc-detail-text { flex:1; line-height:1.4; }
 
         .status-badge { display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:6px; font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; }
@@ -55,53 +55,54 @@
         .st-Suspended { background:rgba(248,113,113,.15);color:#f87171; }
         .st-Rejected  { background:rgba(148,163,184,.15);color:#94a3b8; }
 
-        .mc-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; padding-top:12px; border-top:1px solid rgba(255,255,255,.05); }
+        .mc-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; padding-top:12px; border-top:1px solid var(--border-color); }
         .mc-actions button { flex:1; padding:8px; border-radius:6px; font-family:'Outfit',sans-serif; font-weight:600; font-size:.8rem; cursor:pointer; border:1px solid transparent; transition:all .2s; display:flex; justify-content:center; align-items:center; gap:5px; }
         .btn-approve  { background:#22c55e; color:#fff; }
         .btn-approve:hover  { background:#16a34a; }
         .btn-reject   { background:transparent; border-color:#ef4444!important; color:#ef4444; }
         .btn-reject:hover   { background:rgba(239,68,68,.1); }
         .btn-suspend  { background:transparent; border-color:var(--text-dim)!important; color:var(--text-dim); }
-        .btn-suspend:hover  { background:rgba(255,255,255,.05); color:#fff; }
-        .btn-view     { background:rgba(255,255,255,.05); color:#fff; border-color:rgba(255,255,255,.1)!important; }
-        .btn-view:hover     { background:rgba(255,255,255,.1); }
+        .btn-suspend:hover  { background:var(--bg-light); color:var(--text-main); }
+        .btn-view     { background:var(--bg-light); color:var(--text-main); border-color:var(--border-color)!important; }
+        .btn-view:hover     { background:var(--border-color); }
 
-        /* ── PAGINATION ── */
+        /* â”€â”€ PAGINATION â”€â”€ */
         .pagination { display:flex; gap:8px; justify-content:center; margin-top:28px; flex-wrap:wrap; }
-        .page-btn { padding:6px 14px; border:1px solid var(--border-color); background:transparent; color:#fff; border-radius:8px; cursor:pointer; font-family:'Outfit',sans-serif; transition:all .2s; }
-        .page-btn:hover { background:rgba(99,102,241,.15); border-color:#6366f1; }
-        .page-btn.active { background:#6366f1; border-color:#6366f1; font-weight:700; }
+        .page-btn { padding:6px 14px; border:1px solid var(--border-color); background:#fff; color:var(--text-main); border-radius:8px; cursor:pointer; font-family:'Outfit',sans-serif; transition:all .2s; }
+        .page-btn:hover { background:var(--bg-light); border-color:var(--primary-color); }
+        .page-btn.active { background:var(--primary-color); border-color:var(--primary-color); color:#fff; font-weight:700; }
 
         .empty-state { text-align:center; padding:60px 20px; color:var(--text-dim); }
         .empty-state ion-icon { font-size:56px; display:block; margin:0 auto 16px; }
-        /* ── VIEW MODAL ── */
+        /* â”€â”€ VIEW MODAL â”€â”€ */
         .view-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:9999; align-items:center; justify-content:center; backdrop-filter:blur(6px); }
-        .view-modal-content { background:#0f172a; border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:0; width:94%; max-width:900px; max-height:90vh; overflow-y:auto; position:relative; box-shadow:0 24px 64px rgba(0,0,0,0.6); }
-        .vm-header { padding:22px 32px; background:linear-gradient(to right, rgba(99,102,241,0.08), rgba(168,85,247,0.05)); border-bottom:1px solid rgba(255,255,255,0.05); display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:10; backdrop-filter:blur(10px); }
-        .vm-header h3 { margin: 0; color: #fff; font-size: 1.25rem; display:flex; align-items:center; gap:12px; }
-        .vm-close { background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); color:var(--text-dim); font-size:1.4rem; cursor:pointer; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
-        .vm-close:hover { color:#fff; background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.15); transform:scale(1.05); }
+        .view-modal-content { background:#fff; border:1px solid var(--border-color); border-radius:20px; padding:0; width:94%; max-width:900px; max-height:90vh; overflow-y:auto; position:relative; box-shadow:var(--shadow-lg); }
+        .vm-header { padding:22px 32px; background:var(--bg-light); border-bottom:1px solid var(--border-color); display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:10; backdrop-filter:blur(10px); }
+        .vm-header h3 { margin: 0; color: var(--text-main); font-size: 1.25rem; display:flex; align-items:center; gap:12px; }
+        .vm-close { background:var(--bg-light); border:1px solid var(--border-color); color:var(--text-dim); font-size:1.4rem; cursor:pointer; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all 0.2s; }
+        .vm-close:hover { color:var(--text-main); background:var(--border-color); border-color:var(--text-dim); transform:scale(1.05); }
         .vm-body-inner { padding: 32px; display:grid; gap:24px; grid-template-columns:1fr; }
         @media (min-width: 800px) { .vm-body-inner { grid-template-columns:1.2fr 1fr; } }
         
-        .vm-card { background:rgba(255,255,255,0.015); border:1px solid rgba(255,255,255,0.04); border-radius:16px; padding:24px; }
+        .vm-card { background:#fff; border:1px solid var(--border-color); border-radius:16px; padding:24px; }
         .vm-full { grid-column: 1 / -1; }
-        .vm-section-title { font-size: 0.95rem; font-weight: 700; color: #818cf8; margin-bottom: 20px; display:flex; align-items:center; gap:8px; border-bottom:1px solid rgba(255,255,255,0.03); padding-bottom:12px; }
+        .vm-section-title { font-size: 0.95rem; font-weight: 700; color: var(--primary-color); margin-bottom: 20px; display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--border-color); padding-bottom:12px; }
         .vm-section-title ion-icon { font-size: 1.25rem; }
         
         .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }
         .vm-row { display: flex; flex-direction: column; gap: 5px; }
         .vm-row.full { grid-column: 1 / -1; }
         .vm-lbl { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; font-weight:600; }
-        .vm-val { font-size: 0.95rem; color: #fff; font-weight: 500; line-height: 1.4; word-break: break-word; }
+        .vm-val { font-size: 0.95rem; color: var(--text-main); font-weight: 500; line-height: 1.4; word-break: break-word; }
         
         .vm-docs { display:flex; flex-wrap:wrap; gap:12px; }
-        .doc-link { display:inline-flex; align-items:center; gap:8px; color:#fff; text-decoration:none; background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.3); padding:8px 16px; border-radius:10px; font-size:0.85rem; font-weight:600; transition:all 0.2s; }
-        .doc-link:hover { background:#6366f1; border-color:#6366f1; transform:translateY(-2px); box-shadow:0 8px 20px rgba(99,102,241,0.3); }
-        .doc-link.green { background:rgba(34,197,94,0.1); border-color:rgba(34,197,94,0.3); }
-        .doc-link.green:hover { background:#22c55e; border-color:#22c55e; box-shadow:0 8px 20px rgba(34,197,94,0.3); }
+        .doc-link { display:inline-flex; align-items:center; gap:8px; color:var(--text-main); text-decoration:none; background:var(--bg-light); border:1px solid var(--border-color); padding:8px 16px; border-radius:10px; font-size:0.85rem; font-weight:600; transition:all 0.2s; }
+        .doc-link:hover { background:var(--primary-color); border-color:var(--primary-color); color:#fff; transform:translateY(-2px); box-shadow:var(--shadow-md); }
+        .doc-link.green { background:rgba(34,197,94,0.1); border-color:rgba(34,197,94,0.3); color:#16a34a; }
+        .doc-link.green:hover { background:#22c55e; border-color:#22c55e; color:#fff; box-shadow:0 8px 20px rgba(34,197,94,0.3); }
         @keyframes spin { to { transform: rotate(360deg); } }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
 <div class="background-animation">
@@ -132,17 +133,17 @@
 
             <!-- Stats -->
             <div class="stats-strip" id="statsStrip">
-                <div class="stat-card total"><div class="stat-label">Total</div><div class="stat-val" id="st-total">—</div></div>
-                <div class="stat-card active"><div class="stat-label">Active</div><div class="stat-val" id="st-active">—</div></div>
-                <div class="stat-card pend"><div class="stat-label">Pending</div><div class="stat-val" id="st-pending">—</div></div>
-                <div class="stat-card sus"><div class="stat-label">Suspended</div><div class="stat-val" id="st-suspended">—</div></div>
+                <div class="stat-card total"><div class="stat-label">Total</div><div class="stat-val" id="st-total">â€”</div></div>
+                <div class="stat-card active"><div class="stat-label">Active</div><div class="stat-val" id="st-active">â€”</div></div>
+                <div class="stat-card pend"><div class="stat-label">Pending</div><div class="stat-val" id="st-pending">â€”</div></div>
+                <div class="stat-card sus"><div class="stat-label">Suspended</div><div class="stat-val" id="st-suspended">â€”</div></div>
             </div>
 
             <!-- Filters -->
             <div class="filter-bar">
                 <div class="filter-group">
                     <label>Search</label>
-                    <input type="text" id="q-search" placeholder="Store name, code, email…" onkeydown="if(event.key==='Enter')loadMerchants(1)">
+                    <input type="text" id="q-search" placeholder="Store name, code, emailâ€¦" onkeydown="if(event.key==='Enter')loadMerchants(1)">
                 </div>
                 <div class="filter-group" style="max-width:160px;">
                     <label>Status</label>
@@ -168,11 +169,11 @@
 
 <!-- Reject Modal -->
 <div id="rejectModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;display:none;align-items:center;justify-content:center;">
-    <div style="background:#1e293b;border:1px solid var(--border-color);border-radius:16px;padding:28px;max-width:420px;width:90%;">
-        <h3 style="margin-bottom:12px;">Rejection Reason</h3>
-        <textarea id="reject-reason" rows="4" placeholder="Provide a reason for rejection…" style="width:100%;background:rgba(255,255,255,.06);border:1px solid var(--border-color);color:#fff;border-radius:8px;padding:10px;font-family:'Outfit',sans-serif;box-sizing:border-box;font-size:.9rem;"></textarea>
+    <div style="background:#fff;border:1px solid var(--border-color);border-radius:16px;padding:28px;max-width:420px;width:90%;box-shadow:var(--shadow-lg);">
+        <h3 style="margin-bottom:12px;color:var(--text-main);">Rejection Reason</h3>
+        <textarea id="reject-reason" rows="4" placeholder="Provide a reason for rejectionâ€¦" style="width:100%;background:var(--bg-light);border:1px solid var(--border-color);color:var(--text-main);border-radius:8px;padding:10px;font-family:'Outfit',sans-serif;box-sizing:border-box;font-size:.9rem;"></textarea>
         <div style="display:flex;gap:10px;margin-top:16px;justify-content:flex-end;">
-            <button onclick="closeRejectModal()" style="padding:9px 18px;background:#334155;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:'Outfit',sans-serif;">Cancel</button>
+            <button onclick="closeRejectModal()" style="padding:9px 18px;background:var(--bg-light);color:var(--text-main);border:1px solid var(--border-color);border-radius:8px;cursor:pointer;font-family:'Outfit',sans-serif;">Cancel</button>
             <button onclick="confirmReject()" style="padding:9px 18px;background:#ef4444;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600;font-family:'Outfit',sans-serif;">Confirm Reject</button>
         </div>
     </div>
@@ -204,7 +205,7 @@ async function loadMerchants(page) {
     if (status) params.append('status', status);
 
     const grid = document.getElementById('merchant-grid');
-    grid.innerHTML = `<div class="empty-state"><ion-icon name="hourglass-outline"></ion-icon><p>Loading…</p></div>`;
+    grid.innerHTML = `<div class="empty-state"><ion-icon name="hourglass-outline"></ion-icon><p>Loadingâ€¦</p></div>`;
 
     try {
         const res  = await fetch(`../admin_API/get_merchants.php?${params}`);
@@ -250,10 +251,10 @@ function merchantCard(m) {
 
     const location = [m.address_city, m.address_province].filter(Boolean).join(', ') || 'No location provided';
     const manager = m.owner_name || 'Unknown';
-    const email = m.business_email || '—';
+    const email = m.business_email || 'â€”';
     const type = m.store_category || 'Retail';
     const status = m.status || 'Pending';
-    const date = m.created_at ? new Date(m.created_at).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' }) : '—';
+    const date = m.created_at ? new Date(m.created_at).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' }) : 'â€”';
 
     let actionHTML = '';
     if (status === 'Pending') {
@@ -311,7 +312,7 @@ function merchantCard(m) {
             <div class="mc-detail">
                 <ion-icon name="person-circle-outline"></ion-icon>
                 <div class="mc-detail-text">
-                    <span style="display:block; font-weight:600; color:#fff;">${manager}</span>
+                    <span style="display:block; font-weight:600; color:var(--text-main);">${manager}</span>
                     <span style="font-size:0.75rem;">${email}</span>
                 </div>
             </div>
@@ -321,7 +322,7 @@ function merchantCard(m) {
             </div>
             <div class="mc-detail" style="margin-top:4px;">
                 <ion-icon name="calendar-outline"></ion-icon>
-                <span class="mc-detail-text">Registered: <strong style="color:#fff; font-weight:600;">${date}</strong></span>
+                <span class="mc-detail-text">Registered: <strong style="color:var(--text-main); font-weight:600;">${date}</strong></span>
             </div>
         </div>
         <div class="mc-actions">
@@ -424,14 +425,14 @@ async function openViewModal(id) {
                     <div class="vm-card">
                         <div class="vm-section-title"><ion-icon name="business-outline"></ion-icon> Business Information</div>
                         <div class="vm-grid">
-                            <div class="vm-row full"><span class="vm-lbl">Store Name</span><span class="vm-val" style="font-size:1.1rem;font-weight:700;color:#818cf8;">${m.store_name || '—'}</span></div>
-                            <div class="vm-row"><span class="vm-lbl">Business Name</span><span class="vm-val">${m.business_name || '—'}</span></div>
-                            <div class="vm-row"><span class="vm-lbl">Category</span><span class="vm-val">${m.store_category || '—'}</span></div>
-                            <div class="vm-row"><span class="vm-lbl">Type</span><span class="vm-val">${m.business_type || '—'}</span></div>
-                            <div class="vm-row"><span class="vm-lbl">TIN</span><span class="vm-val">${m.business_tin || '—'}</span></div>
-                            <div class="vm-row"><span class="vm-lbl">Contact</span><span class="vm-val">${m.business_contact || '—'}</span></div>
-                            <div class="vm-row"><span class="vm-lbl">Email</span><span class="vm-val">${m.business_email || '—'}</span></div>
-                            <div class="vm-row full"><span class="vm-lbl">Opening Hours</span><span class="vm-val" style="color:#cbd5e1;">${m.opening_hours || '—'}</span></div>
+                            <div class="vm-row full"><span class="vm-lbl">Store Name</span><span class="vm-val" style="font-size:1.1rem;font-weight:700;color:var(--primary-color);">${m.store_name || 'â€”'}</span></div>
+                            <div class="vm-row"><span class="vm-lbl">Business Name</span><span class="vm-val">${m.business_name || 'â€”'}</span></div>
+                            <div class="vm-row"><span class="vm-lbl">Category</span><span class="vm-val">${m.store_category || 'â€”'}</span></div>
+                            <div class="vm-row"><span class="vm-lbl">Type</span><span class="vm-val">${m.business_type || 'â€”'}</span></div>
+                            <div class="vm-row"><span class="vm-lbl">TIN</span><span class="vm-val">${m.business_tin || 'â€”'}</span></div>
+                            <div class="vm-row"><span class="vm-lbl">Contact</span><span class="vm-val">${m.business_contact || 'â€”'}</span></div>
+                            <div class="vm-row"><span class="vm-lbl">Email</span><span class="vm-val">${m.business_email || 'â€”'}</span></div>
+                            <div class="vm-row full"><span class="vm-lbl">Opening Hours</span><span class="vm-val" style="color:var(--text-main);">${m.opening_hours || 'â€”'}</span></div>
                         </div>
                     </div>
                     
@@ -449,9 +450,9 @@ async function openViewModal(id) {
                         <div class="vm-section-title"><ion-icon name="person-outline"></ion-icon> Owner & Account</div>
                         <div class="vm-grid">
                             <div class="vm-row full"><span class="vm-lbl">Full Name</span><span class="vm-val">${o.first_name || ''} ${o.middle_name || ''} ${o.last_name || ''}</span></div>
-                            <div class="vm-row full"><span class="vm-lbl">Login Email</span><span class="vm-val">${u.email || '—'}</span></div>
-                            <div class="vm-row"><span class="vm-lbl">Contact</span><span class="vm-val">${o.contact_number || '—'}</span></div>
-                            <div class="vm-row"><span class="vm-lbl">ID Type</span><span class="vm-val">${o.id_type || '—'}</span></div>
+                            <div class="vm-row full"><span class="vm-lbl">Login Email</span><span class="vm-val">${u.email || 'â€”'}</span></div>
+                            <div class="vm-row"><span class="vm-lbl">Contact</span><span class="vm-val">${o.contact_number || 'â€”'}</span></div>
+                            <div class="vm-row"><span class="vm-lbl">ID Type</span><span class="vm-val">${o.id_type || 'â€”'}</span></div>
                         </div>
                         <div class="vm-docs" style="margin-top:20px;">
                             ${o.id_front_path ? `<a href="../admin_API/${o.id_front_path}" target="_blank" class="doc-link green"><ion-icon name="id-card-outline"></ion-icon> ID Front</a>` : ''}
@@ -463,13 +464,13 @@ async function openViewModal(id) {
                         <div class="vm-section-title"><ion-icon name="location-outline"></ion-icon> Location & Bank</div>
                         <div class="vm-grid">
                             <div class="vm-row full"><span class="vm-lbl">Full Address</span><span class="vm-val">${m.address_street || ''}, ${m.address_barangay || ''}, ${m.address_city || ''}, ${m.address_province || ''}</span></div>
-                            <div class="vm-row full"><span class="vm-lbl">Coordinates</span><span class="vm-val">${m.latitude || '—'}, ${m.longitude || '—'}</span></div>
+                            <div class="vm-row full"><span class="vm-lbl">Coordinates</span><span class="vm-val">${m.latitude || 'â€”'}, ${m.longitude || 'â€”'}</span></div>
                             
-                            <div style="grid-column: 1/-1; height:1px; background:rgba(255,255,255,0.05); margin:8px 0;"></div>
+                            <div style="grid-column: 1/-1; height:1px; background:var(--border-color); margin:8px 0;"></div>
                             
-                            <div class="vm-row"><span class="vm-lbl">Payout Bank</span><span class="vm-val">${m.bank_name || '—'}</span></div>
-                            <div class="vm-row"><span class="vm-lbl">Act. Number</span><span class="vm-val">${m.bank_account_number || '—'}</span></div>
-                            <div class="vm-row full"><span class="vm-lbl">Act. Name</span><span class="vm-val">${m.bank_account_name || '—'}</span></div>
+                            <div class="vm-row"><span class="vm-lbl">Payout Bank</span><span class="vm-val">${m.bank_name || 'â€”'}</span></div>
+                            <div class="vm-row"><span class="vm-lbl">Act. Number</span><span class="vm-val">${m.bank_account_number || 'â€”'}</span></div>
+                            <div class="vm-row full"><span class="vm-lbl">Act. Name</span><span class="vm-val">${m.bank_account_name || 'â€”'}</span></div>
                         </div>
                     </div>
 

@@ -46,6 +46,7 @@
         .st-inactive { background: rgba(148, 163, 184, 0.15); color: #94a3b8; }
         @keyframes spin { to { transform: rotate(360deg); } }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation">
@@ -97,6 +98,63 @@
                     </div>
                 </div>
 
+                <!-- Shop Shipping & Payment Settings (NEW) -->
+                <div class="list-card fade-in" style="margin-bottom:24px; border:1px solid rgba(129, 140, 248, 0.2); background: linear-gradient(145deg, rgba(99, 102, 241, 0.05) 0%, rgba(0,0,0,0) 100%);">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:20px;">
+                        <div>
+                            <h2 style="font-size:1.2rem; color:#818cf8; display:flex; align-items:center; gap:8px;">
+                                <ion-icon name="bus-outline"></ion-icon> Shop Shipping & Payment Settings
+                            </h2>
+                            <p style="color:var(--text-dim); font-size:0.85rem; margin-top:4px;">Set the default shipping and payment methods for all your products.</p>
+                        </div>
+                        <button onclick="saveShopShippingPayment()" class="btn-add" style="padding:10px 20px; background:#10B981;">
+                            <ion-icon name="save-outline"></ion-icon> Save Settings
+                        </button>
+                    </div>
+                    
+                    <div class="form-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap:24px;">
+                        <!-- Shipping Options -->
+                        <div style="background:rgba(255,255,255,0.02); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.04);">
+                            <label style="font-weight:700; color:#fff; display:block; margin-bottom:12px;">SHIPPING OPTIONS</label>
+                            <div style="display:flex; flex-direction:column; gap:8px;">
+                                <label style="display:flex; align-items:center; gap:8px; color:var(--text-dim); cursor:pointer;">
+                                    <input type="checkbox" id="ship-local" checked> LOCAL DELIVERY
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; color:var(--text-dim); cursor:pointer;">
+                                    <input type="checkbox" id="ship-nationwide" checked> NATIONWIDE DELIVERY
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; color:var(--text-dim); cursor:pointer;">
+                                    <input type="checkbox" id="ship-pickup"> PICK-UP (NEARBY)
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Direct Payment -->
+                        <div style="background:rgba(255,255,255,0.02); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.04);">
+                            <label style="font-weight:700; color:#fff; display:block; margin-bottom:12px;">DIRECT PAYMENT METHODS</label>
+                            <div style="display:flex; flex-direction:column; gap:8px;">
+                                <label style="display:flex; align-items:center; gap:8px; color:var(--text-dim); cursor:pointer;">
+                                    <input type="checkbox" id="pay-direct"> ENABLE DIRECT PAYMENT
+                                </label>
+                                <p style="font-size:0.75rem; color:var(--text-dim); margin-top:4px;">When enabled, buyers can pay directly to your registered Bank/E-Wallet channels.</p>
+                            </div>
+                        </div>
+
+                        <!-- Payment Options -->
+                        <div style="background:rgba(255,255,255,0.02); padding:16px; border-radius:12px; border:1px solid rgba(255,255,255,0.04);">
+                            <label style="font-weight:700; color:#fff; display:block; margin-bottom:12px;">PAYMENT OPTIONS</label>
+                            <div style="display:flex; flex-direction:column; gap:8px;">
+                                <label style="display:flex; align-items:center; gap:8px; color:var(--text-dim); cursor:pointer;">
+                                    <input type="checkbox" id="pay-online" checked> Online payment
+                                </label>
+                                <label style="display:flex; align-items:center; gap:8px; color:var(--text-dim); cursor:pointer;">
+                                    <input type="checkbox" id="pay-cod" checked> Cash on Delivery
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="list-card fade-in">
                     <!-- Shop Categories Tabs -->
                     <div class="tabs-navigation" id="categories-tabs">
@@ -141,6 +199,7 @@
             loadMerchantInfo();
             loadCategoryTabs();
             loadExclusiveOffers();
+            loadShopShippingPayment();
             loadProducts();
         });
 
@@ -209,6 +268,60 @@
                 const json = await res.json();
                 if (json.status === 'success') {
                     alert('Exclusive offers updated successfully!');
+                } else {
+                    alert('Server Error: ' + json.message);
+                }
+            } catch(e) {
+                console.error('Update Error:', e);
+                alert('Connection Error: ' + e.message);
+            }
+        }
+
+        async function loadShopShippingPayment() {
+            try {
+                const res = await fetch(`../admin_API/get_merchant_shipping_payment.php?merchant_id=${merchantId}`);
+                const json = await res.json();
+                if (json.status === 'success' && json.data) {
+                    const data = json.data;
+                    document.getElementById('ship-local').checked = data.delivery_option.includes('LOCAL');
+                    document.getElementById('ship-nationwide').checked = data.delivery_option.includes('NATIONWIDE');
+                    document.getElementById('ship-pickup').checked = data.delivery_option.includes('PICK-UP') || data.delivery_option.includes('PICKUP');
+                    
+                    document.getElementById('pay-direct').checked = data.enable_direct_payment == 1;
+                    
+                    document.getElementById('pay-cod').checked = data.payment_method.includes('COD');
+                    document.getElementById('pay-bank').checked = data.payment_method.includes('BANK');
+                    document.getElementById('pay-ewallet').checked = data.payment_method.includes('E-WALLET') || data.payment_method.includes('GCASH') || data.payment_method.includes('MAYA');
+                }
+            } catch(e) {}
+        }
+
+        async function saveShopShippingPayment() {
+            const delivery_option = [];
+            if (document.getElementById('ship-local').checked) delivery_option.push('LOCAL DELIVERY');
+            if (document.getElementById('ship-nationwide').checked) delivery_option.push('NATIONWIDE DELIVERY');
+            if (document.getElementById('ship-pickup').checked) delivery_option.push('PICK-UP (NEARBY)');
+
+            const payment_method = [];
+            if (document.getElementById('pay-online').checked) payment_method.push('ONLINE PAYMENT');
+            if (document.getElementById('pay-cod').checked) payment_method.push('CASH ON DELIVERY');
+
+            const enable_direct_payment = document.getElementById('pay-direct').checked ? 1 : 0;
+
+            try {
+                const res = await fetch(`../admin_API/save_merchant_shipping_payment.php`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        merchant_id: merchantId,
+                        delivery_option: delivery_option.join(', '),
+                        payment_method: payment_method.join(', '),
+                        enable_direct_payment: enable_direct_payment
+                    })
+                });
+                const json = await res.json();
+                if (json.status === 'success') {
+                    alert('Shipping & Payment settings updated successfully!');
                 } else {
                     alert('Server Error: ' + json.message);
                 }

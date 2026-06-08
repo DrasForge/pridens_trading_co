@@ -18,12 +18,11 @@
             margin-top: 25px;
         }
         .detail-card {
-            background: rgba(30,34,50,0.7);
-            border: 1px solid rgba(255,255,255,0.05);
+            background: #fff;
+            border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 24px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow-sm);
         }
         .detail-card h3 {
             color: var(--primary-color);
@@ -35,14 +34,14 @@
             gap: 8px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid var(--border-color);
             padding-bottom: 12px;
         }
         .detail-row {
             display: flex;
             justify-content: space-between;
             padding: 12px 0;
-            border-bottom: 1px dashed rgba(255,255,255,0.05);
+            border-bottom: 1px dashed var(--border-color);
         }
         .detail-row:last-child {
             border-bottom: none;
@@ -52,7 +51,7 @@
             font-size: 13px;
         }
         .detail-value {
-            color: #fff;
+            color: var(--text-main);
             font-weight: 500;
             font-size: 14px;
             text-align: right;
@@ -64,7 +63,7 @@
             gap: 15px;
         }
         .beneficiary-item {
-            background: rgba(0,0,0,0.2);
+            background: var(--bg-light);
             padding: 15px;
             border-radius: 8px;
             border-left: 3px solid var(--primary-color);
@@ -72,7 +71,7 @@
         .ben-name {
             font-weight: 600;
             font-size: 15px;
-            color: #fff;
+            color: var(--text-main);
             margin-bottom: 5px;
         }
         .ben-info {
@@ -100,38 +99,39 @@
             font-weight: 700;
             box-shadow: 0 4px 15px rgba(99,102,241,0.3);
         }
-        .profile-titles h1 { font-size: 24px; color: #fff; margin-bottom: 4px; }
+        .profile-titles h1 { font-size: 24px; color: var(--text-main); margin-bottom: 4px; }
         .profile-titles p { color: var(--text-muted); font-size: 14px; margin: 0; }
         .btn-back { display:flex; align-items:center; gap:5px; color:var(--text-muted); text-decoration:none; margin-bottom: 20px; font-size:14px; transition:0.3s; }
-        .btn-back:hover { color:#fff; }
+        .btn-back:hover { color:var(--text-main); }
         
         /* Pending Insurance Styling */
         .insurance-pending {
-            opacity: 0.6;
-            filter: grayscale(0.5);
             position: relative;
         }
-        .pending-overlay {
-            position: absolute;
-            top: 10px;
-            right: 20px;
-            background: rgba(245, 158, 11, 0.2);
+        .insurance-pending #insuranceBenefitsContainer {
+            opacity: 0.5;
+            filter: grayscale(1);
+        }
+        .pending-badge {
+            background: rgba(245, 158, 11, 0.1);
             color: #fbbf24;
-            padding: 4px 12px;
-            border-radius: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
             font-size: 11px;
             font-weight: 700;
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            z-index: 2;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         /* Payment Schedule Table */
         .table-scroll-container {
             max-height: 400px;
             overflow-y: auto;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
             border-radius: 8px;
-            background: rgba(0, 0, 0, 0.1);
+            background: #fff;
         }
         .schedule-table {
             width: 100%;
@@ -140,21 +140,21 @@
         }
         .schedule-table th {
             padding: 15px 20px;
-            background: rgba(15, 23, 42, 0.4);
-            color: var(--text-muted);
+            background: var(--bg-light);
+            color: var(--text-dim);
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
             z-index: 1;
         }
         .schedule-table td {
             padding: 15px 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid var(--border-color);
             font-size: 14px;
-            color: #fff;
+            color: var(--text-main);
             vertical-align: middle;
         }
         .schedule-table tr:hover td {
@@ -171,6 +171,7 @@
         .status-pill.overdue { background: rgba(239, 68, 68, 0.1); color: #f87171; }
         .status-pill.pending { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation">
@@ -181,80 +182,7 @@
 
     <div class="dashboard-layout">
         <!-- Sidebar Navigation -->
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <div class="logo-placeholder">A</div>
-                <h2>Admin Panel</h2>
-                <button class="mobile-toggle" id="close-sidebar">
-                    <ion-icon name="close-outline"></ion-icon>
-                </button>
-            </div>
-            
-            <nav class="sidebar-nav">
-                <a href="dashboard.html" class="nav-item">
-                    <ion-icon name="home-outline"></ion-icon>
-                    <span>Dashboard</span>
-                </a>
-                
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children active" id="subscribers-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="people-outline"></ion-icon>
-                            <span>Subscribers</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu open" id="subscribers-submenu">
-                        <li><a href="accounts.html" class="sub-item active">Accounts</a></li>
-                        <li><a href="insurance_approvals.html" class="sub-item">Insurance</a></li>
-                        <li><a href="subscription_plans.html" class="sub-item">Subscription Plans</a></li>
-                        <li><a href="pvoucher_ledger.html" class="sub-item">P-Voucher Ledger</a></li>
-                    </ul>
-                </div>
-
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children" id="pos-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="cart-outline"></ion-icon>
-                            <span>POS Management</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu" id="pos-submenu">
-                        <li><a href="products.html" class="sub-item">Products</a></li>
-                        <li><a href="#" class="sub-item">Inventory</a></li>
-                        <li><a href="#" class="sub-item">Transactions</a></li>
-                        <li><a href="#" class="sub-item">Reports</a></li>
-                    </ul>
-                </div>
-                
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children" id="agents-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="briefcase-outline"></ion-icon>
-                            <span>Agents</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu" id="agents-submenu">
-                        <li><a href="agent_accounts.html" class="sub-item">Manage Accounts</a></li>
-                        <li><a href="agent_ranks.html" class="sub-item">Ranks & Qualifications</a></li>
-                        <li><a href="agent_teams.html" class="sub-item">Manage Teams</a></li>
-                        <li><a href="agent_applications.html" class="sub-item">Applications</a></li>
-                        <li><a href="agent_app_forms.html" class="sub-item">App Forms</a></li>
-                        <li><a href="agent_commissions.html" class="sub-item">Commissions</a></li>
-                        <li><a href="agent_encashments.html" class="sub-item">Encashments</a></li>
-                    </ul>
-                </div>
-            </nav>
-
-            <div class="sidebar-footer">
-                <a href="#" class="nav-item" id="logout-btn">
-                    <ion-icon name="log-out-outline"></ion-icon>
-                    <span>Logout</span>
-                </a>
-            </div>
-        </aside>
+        <aside class="sidebar" id="sidebar"></aside>
 
         <!-- Main Content Area -->
         <main class="main-content">
@@ -285,7 +213,7 @@
                         <div class="profile-avatar" id="avatarInitials">--</div>
                         <div class="profile-titles">
                             <h1 id="fullName">Loading...</h1>
-                            <p><span id="accountId">--</span> • <span id="statusBadge" class="status-badge">--</span></p>
+                            <p><span id="accountId">--</span> &bull; <span id="statusBadge" class="status-badge">--</span></p>
                         </div>
                     </div>
                 </div>
@@ -401,7 +329,7 @@
                         <h3><ion-icon name="ribbon-outline"></ion-icon> Active Subscription Plan</h3>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
                             <div>
-                                <h4 style="color:var(--text-muted); font-size:12px; text-transform:uppercase; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:5px;">General Details</h4>
+                                <h4 style="color:var(--text-muted); font-size:12px; text-transform:uppercase; margin-bottom:10px; border-bottom:1px solid var(--border-color); padding-bottom:5px;">General Details</h4>
                                 <div class="detail-row"><span class="detail-label">Plan Name</span><span class="detail-value" id="valPlanName" style="color: #facc15;">--</span></div>
                                 <div class="detail-row"><span class="detail-label">Payment Terms</span><span class="detail-value" id="valPlanTerms">--</span></div>
                                 <div class="detail-row"><span class="detail-label">Subscription Term</span><span class="detail-value" id="valPlanSubTerm">--</span></div>
@@ -413,14 +341,14 @@
                                 <div class="detail-row"><span class="detail-label">Next Billing Date</span><span class="detail-value" id="valNextBilling" style="color: #6366f1; font-weight: 700;">--</span></div>
                             </div>
                             <div>
-                                <h4 style="color:var(--text-muted); font-size:12px; text-transform:uppercase; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:5px;">Subscription Plan Financials</h4>
+                                <h4 style="color:var(--text-muted); font-size:12px; text-transform:uppercase; margin-bottom:10px; border-bottom:1px solid var(--border-color); padding-bottom:5px;">Subscription Plan Financials</h4>
                                 <div class="detail-row"><span class="detail-label">One-time Fee</span><span class="detail-value" id="valPlanOTCFee">--</span></div>
                                 <div class="detail-row"><span class="detail-label">Monthly Subscription Fee</span><span class="detail-value" id="valPlanMonthlyFee">--</span></div>
                                 <div class="detail-row"><span class="detail-label">Post-term subscription fee</span><span class="detail-value" id="valPlanPostTerm">--</span></div>
                                 <div class="detail-row"><span class="detail-label">monthly P-voucher</span><span class="detail-value" id="valPlanPVoucher" style="color: #4ade80;">--</span></div>
                                 <div class="detail-row"><span class="detail-label">monthly points</span><span class="detail-value" id="valPlanPoints" style="color: #38bdf8;">--</span></div>
 
-                                <h4 style="color:var(--text-muted); font-size:12px; text-transform:uppercase; margin-top:20px; margin-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:5px;">Subscription Report</h4>
+                                <h4 style="color:var(--text-muted); font-size:12px; text-transform:uppercase; margin-top:20px; margin-bottom:10px; border-bottom:1px solid var(--border-color); padding-bottom:5px;">Subscription Report</h4>
                                 <div class="detail-row"><span class="detail-label">Total Subscription Payable</span><span class="detail-value" id="valReportTotalPayable">--</span></div>
                                 <div class="detail-row"><span class="detail-label">Total Paid monthly fee</span><span class="detail-value" id="valReportTotalPaid">--</span></div>
                                 <div class="detail-row"><span class="detail-label">total monthly not yet paid</span><span class="detail-value" id="valReportNotPaid">--</span></div>
@@ -429,12 +357,16 @@
                             </div>
                         </div>
 
-                        <div style="margin-top: 20px; position: relative;" id="insuranceBenefitsSection">
-                            <div id="pendingInsuranceInfo" class="pending-overlay" style="display: none;"><ion-icon name="time-outline" style="vertical-align: middle;"></ion-icon> PENDING APPROVAL</div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 5px;">
-                                <h4 style="color:var(--text-muted); font-size:12px; text-transform:uppercase; margin-bottom:0;">Insurance Benefits</h4>
-                                <button id="btnApproveInsurance" class="btn-action" style="background: var(--primary-color); padding: 4px 12px; font-size: 11px; display: none;">
-                                    <ion-icon name="checkmark-circle-outline"></ion-icon> Approve Insurance
+                        <div style="margin-top: 20px;" id="insuranceBenefitsSection">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
+                                <div style="display: flex; align-items: center; gap: 12px;">
+                                    <h4 style="color:var(--text-muted); font-size:12px; text-transform:uppercase; margin-bottom:0;">Insurance Benefits</h4>
+                                    <div id="pendingInsuranceInfo" class="pending-badge" style="display: none;">
+                                        <ion-icon name="time-outline" style="font-size: 14px;"></ion-icon> PENDING APPROVAL
+                                    </div>
+                                </div>
+                                <button id="btnApproveInsurance" class="btn-primary" style="padding: 6px 14px; font-size: 12px; display: none; height: 32px; margin-top: 0;">
+                                    <ion-icon name="checkmark-circle-outline" style="margin-right: 4px; font-size: 16px;"></ion-icon> Approve Insurance
                                 </button>
                             </div>
                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;" id="insuranceBenefitsContainer">
@@ -484,6 +416,7 @@
         </main>
     </div>
 
+    <script src="js/sidebar-module.js"></script>
     <script src="js/view_subscriber.js"></script>
 </body>
 </html>

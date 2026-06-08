@@ -65,8 +65,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (step === 1) {
             const si = document.getElementById('si_number').value.trim();
             const plan = document.getElementById('plan_type').value.trim();
+            const agentCode = document.getElementById('agent_code').value.trim();
+            const agentName = document.getElementById('agent_name').style.display !== 'none';
             const feedback = document.getElementById('si-feedback');
-            // If SI was typed but not verified yet, block
+            const agentFeedback = document.getElementById('agent-feedback');
+
+            // 1. If SI is provided, it MUST be verified
             if (si && !plan) {
                 feedback.style.display = 'block';
                 feedback.className = 'field-feedback error';
@@ -74,11 +78,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('si_number').style.borderColor = '#ef4444';
                 valid = false;
             }
-            // If no SI at all, warn but allow (pre-registration)
-            if (!si && !plan) {
-                if (!confirm('No Sales Invoice verified. Continue as pre-registration?')) {
+
+            // 2. If NO SI is provided, Agent Code is REQUIRED and MUST be verified
+            if (!si) {
+                if (!agentCode || !agentName) {
+                    agentFeedback.style.display = 'block';
+                    agentFeedback.className = 'field-feedback error';
+                    agentFeedback.innerText = '✗ Agent Referral Code is required for Pre-Registration.';
+                    document.getElementById('agent_code').style.borderColor = '#ef4444';
                     valid = false;
                 }
+            }
+        }
+
+        // 3. Email Availability Check (Step 3)
+        if (step === 3) {
+            const email = document.getElementById('email').value.trim();
+            const emailFeedback = document.getElementById('email-feedback');
+            if (email && emailFeedback.classList.contains('error')) {
+                valid = false;
             }
         }
 
@@ -188,6 +206,39 @@ document.addEventListener('DOMContentLoaded', () => {
             feedback.innerText = 'Connection error. Please try again.';
         }
     }
+
+    // --- EMAIL AVAILABILITY CHECK ---
+    const emailInput = document.getElementById('email');
+    emailInput.addEventListener('blur', async () => {
+        const email = emailInput.value.trim();
+        const feedback = document.getElementById('email-feedback');
+        if (!email || !email.includes('@')) return;
+
+        feedback.style.display = 'block';
+        feedback.className = 'field-feedback';
+        feedback.innerText = 'Checking availability...';
+
+        try {
+            const res = await fetch(`../admin_API/check_email.php`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email })
+            });
+            const r = await res.json();
+            
+            if (r.exists) {
+                feedback.className = 'field-feedback error';
+                feedback.innerText = '✗ ' + r.message;
+                emailInput.style.borderColor = '#ef4444';
+            } else {
+                feedback.className = 'field-feedback success';
+                feedback.innerText = '✓ ' + r.message;
+                emailInput.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            }
+        } catch (e) {
+            feedback.style.display = 'none';
+        }
+    });
 
     // --- CASCADING LOCATIONS ---
     const provinceSelect = document.getElementById('province');

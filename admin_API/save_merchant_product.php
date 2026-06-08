@@ -3,11 +3,15 @@
 session_start();
 require_once 'db.php';
 header('Content-Type: application/json');
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
 
 if (!isset($_SESSION['admin_id'])) { 
     echo json_encode(['status'=>'error','message'=>'Unauthorized']); 
     exit; 
 }
+
+define('PHYSICAL_UPLOAD_BASE', __DIR__ . '/');
 
 /**
  * Shopee-Style Product Saver with Dual-SKU, Rich Content & Inclusions Support
@@ -18,8 +22,19 @@ function generatePridensSKU($prefix = 'PRD') {
     return $prefix . '-' . strtoupper(substr(md5(uniqid(mt_rand(), true)), 0, 8));
 }
 
+$allowDirect    = 0;
+$prepTime       = 0;
+
 try {
     $pdo->beginTransaction();
+
+    function optimizeImage($inputPath, $outputPath, $maxWidth) {
+        $nodePath = "node";
+        $scriptPath = "c:\\pridens\\image_processor\\optimize.js";
+        $cmd = "\"$nodePath\" \"$scriptPath\" \"$inputPath\" \"$outputPath\" $maxWidth";
+        exec($cmd, $output, $returnCode);
+        return $returnCode === 0;
+    }
 
     // 1. Basic Information
     $id             = intval($_POST['id'] ?? 0);
@@ -49,6 +64,8 @@ try {
     $allowCod        = isset($_POST['allow_cod']) ? 1 : 0;
     $allowBank       = isset($_POST['allow_bank']) ? 1 : 0;
     $allowEwallet    = isset($_POST['allow_ewallet']) ? 1 : 0;
+    $allowDirect     = isset($_POST['allow_direct_payment']) ? 1 : 0;
+    $prepTime        = intval($_POST['prep_time_mins'] ?? 0);
 
     // Variations Flag
     $hasVariations  = isset($_POST['has_variations']) && ($_POST['has_variations'] == '1' || $_POST['has_variations'] == 'true') ? 1 : 0;
@@ -74,25 +91,41 @@ try {
 
     // Handle Main Image Upload
     $imagePath = $_POST['existing_image'] ?? null;
+    if ($imagePath && strpos($imagePath, 'admin_API/') === 0) {
+        $imagePath = substr($imagePath, 10);
+    }
     if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
         $uploadDir = 'uploads/products/';
-        if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
-        $fileName = time() . '_main_' . basename($_FILES['image']['name']);
-        $targetFile = $uploadDir . $fileName;
-        if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFile)) {
-            $imagePath = $targetFile;
+        $physDir = PHYSICAL_UPLOAD_BASE . $uploadDir;
+        if (!is_dir($physDir)) mkdir($physDir, 0777, true);
+        $tempFile = $_FILES['image']['tmp_name'];
+        $fileName = time() . '_main.jpg';
+        $targetFile = $physDir . $fileName;
+
+        if (optimizeImage($tempFile, $targetFile, 800)) {
+            $imagePath = $uploadDir . $fileName;
+        } else {
+            // Fallback
+            $ext = pathinfo($_FILES['image']['name'], PATHINFO_EXTENSION);
+            $fileName = time() . '_main.' . $ext;
+            move_uploaded_file($tempFile, $physDir . $fileName);
+            $imagePath = $uploadDir . $fileName;
         }
     }
 
     // Handle Dedicated Product Video Upload
     $videoPath = $_POST['existing_video'] ?? null;
+    if ($videoPath && strpos($videoPath, 'admin_API/') === 0) {
+        $videoPath = substr($videoPath, 10);
+    }
     if (isset($_FILES['video']) && $_FILES['video']['error'] === UPLOAD_ERR_OK) {
         $uploadDir = 'uploads/products/videos/';
-        if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
+        $physDir = PHYSICAL_UPLOAD_BASE . $uploadDir;
+        if (!is_dir($physDir)) mkdir($physDir, 0777, true);
         $fileName = time() . '_vid_' . basename($_FILES['video']['name']);
-        $targetFile = $uploadDir . $fileName;
+        $targetFile = $physDir . $fileName;
         if (move_uploaded_file($_FILES['video']['tmp_name'], $targetFile)) {
-            $videoPath = $targetFile;
+            $videoPath = $uploadDir . $fileName;
         }
     }
 
@@ -163,15 +196,26 @@ try {
                 if (isset($tier['options']) && is_array($tier['options'])) {
                     foreach ($tier['options'] as $oIdx => $opt) {
                         $optImgPath = $opt['existing_image'] ?? null;
+                        if ($optImgPath && strpos($optImgPath, 'admin_API/') === 0) {
+                            $optImgPath = substr($optImgPath, 10);
+                        }
                         
                         $fileKey = "option_image_" . $idx . "_" . $oIdx;
                         if (isset($_FILES[$fileKey]) && $_FILES[$fileKey]['error'] === UPLOAD_ERR_OK) {
                             $uploadDir = 'uploads/products/';
-                            if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
-                            $fileName = time() . '_opt_' . $idx . '_' . $oIdx . '_' . basename($_FILES[$fileKey]['name']);
-                            $targetFile = $uploadDir . $fileName;
-                            if (move_uploaded_file($_FILES[$fileKey]['tmp_name'], $targetFile)) {
-                                $optImgPath = $targetFile;
+                            $physDir = PHYSICAL_UPLOAD_BASE . $uploadDir;
+                            if (!is_dir($physDir)) mkdir($physDir, 0777, true);
+                            $tempFile = $_FILES[$fileKey]['tmp_name'];
+                            $fileName = time() . '_opt_' . $idx . '_' . $oIdx . '.jpg';
+                            $targetFile = $physDir . $fileName;
+                            
+                            if (optimizeImage($tempFile, $targetFile, 400)) {
+                                $optImgPath = $uploadDir . $fileName;
+                            } else {
+                                $ext = pathinfo($_FILES[$fileKey]['name'], PATHINFO_EXTENSION);
+                                $fileName = time() . '_opt_' . $idx . '_' . $oIdx . '.' . $ext;
+                                move_uploaded_file($tempFile, $physDir . $fileName);
+                                $optImgPath = $uploadDir . $fileName;
                             }
                         }
 
@@ -184,7 +228,7 @@ try {
 
         if ($models && is_array($models)) {
             foreach ($models as $idx => $model) {
-                $vPridensSku = $model['pridens_sku'] ?: ($pridensSku . '-V' . ($idx + 1));
+                $vPridensSku = !empty($model['pridens_sku']) ? $model['pridens_sku'] : ($pridensSku . '-V' . ($idx + 1));
                 
                 $stmt = $pdo->prepare("INSERT INTO product_models (product_id, pridens_sku, seller_sku, name, variation_key, price, stock) VALUES (?, ?, ?, ?, ?, ?, ?)");
                 $stmt->execute([
@@ -219,7 +263,7 @@ try {
     if (!empty($removedIds)) {
         foreach ($removedIds as $imgId) {
             $stmt = $pdo->prepare("SELECT image_path FROM product_images WHERE id = ?");
-            $stmt->execute([imgId]);
+            $stmt->execute([$imgId]);
             $path = $stmt->fetchColumn();
             if ($path && file_exists($path)) { unlink($path); }
             $pdo->prepare("DELETE FROM product_images WHERE id = ?")->execute([$imgId]);
@@ -228,14 +272,23 @@ try {
 
     if (isset($_FILES['gallery']) && is_array($_FILES['gallery']['name'])) {
         $uploadDir = 'uploads/products/';
-        if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
+        $physDir = PHYSICAL_UPLOAD_BASE . $uploadDir;
+        if (!is_dir($physDir)) mkdir($physDir, 0777, true);
         for ($i = 0; $i < count($_FILES['gallery']['name']); $i++) {
             if ($_FILES['gallery']['error'][$i] === UPLOAD_ERR_OK) {
-                $fileName = time() . '_gal_' . $i . '_' . basename($_FILES['gallery']['name'][$i]);
-                $targetFile = $uploadDir . $fileName;
-                if (move_uploaded_file($_FILES['gallery']['tmp_name'][$i], $targetFile)) {
+                $tempFile = $_FILES['gallery']['tmp_name'][$i];
+                $fileName = time() . '_gal_' . $i . '.jpg';
+                $targetFile = $physDir . $fileName;
+                
+                if (optimizeImage($tempFile, $targetFile, 800)) {
                     $stmt = $pdo->prepare("INSERT INTO product_images (product_id, image_path, sort_order) VALUES (?, ?, ?)");
-                    $stmt->execute([$productId, $targetFile, $i + 1]);
+                    $stmt->execute([$productId, $uploadDir . $fileName, $i + 1]);
+                } else {
+                    $ext = pathinfo($_FILES['gallery']['name'][$i], PATHINFO_EXTENSION);
+                    $fileName = time() . '_gal_' . $i . '.' . $ext;
+                    move_uploaded_file($tempFile, $physDir . $fileName);
+                    $stmt = $pdo->prepare("INSERT INTO product_images (product_id, image_path, sort_order) VALUES (?, ?, ?)");
+                    $stmt->execute([$productId, $uploadDir . $fileName, $i + 1]);
                 }
             }
         }
@@ -244,7 +297,7 @@ try {
     // 5. Handle PH Standard KYC
     $kycRegType = $_POST['kyc_reg_type'] ?? 'None';
     $kycLicense = $_POST['kyc_license_number'] ?? null;
-    $kycExpiry = $_POST['kyc_expiry_date'] ?: null;
+    $kycExpiry = !empty($_POST['kyc_expiry_date']) ? $_POST['kyc_expiry_date'] : null;
     $kycOrigin = $_POST['kyc_origin'] ?? 'Local-PH';
     $kycWarnings = $_POST['kyc_warnings'] ?? '';
 
@@ -271,7 +324,7 @@ try {
                 $group['name'], 
                 $group['min_sel'] ?? 0, 
                 $group['max_sel'] ?? 1, 
-                ($group['is_required'] ? 1 : 0), 
+                (!empty($group['is_required']) ? 1 : 0), 
                 $idx
             ]);
             $groupId = $pdo->lastInsertId();

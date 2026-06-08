@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Forms - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="css/lightmode.css">
+    <style>
+        .page-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+        @media(min-width: 1024px) {
+            .page-grid {
+                grid-template-columns: 380px 1fr;
+            }
+        }
+        .upload-zone {
+            border: 2px dashed rgba(99, 102, 241, 0.4);
+            border-radius: 16px;
+            padding: 30px 20px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-top: 15px;
+            position: relative;
+        }
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.05);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+        }
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+        }
+        .upload-zone:hover .upload-icon {
+            transform: translateY(-4px);
+        }
+        .upload-zone p {
+            margin: 4px 0;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        .upload-zone strong {
+            color: #0f172a;
+        }
+        .upload-file-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .placeholder-list {
+            margin-top: 20px;
+            background: rgba(248, 250, 252, 0.6);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+        }
+        .placeholder-list h4 {
+            font-size: 0.95rem;
+            color: #0f172a;
+            margin-bottom: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+        }
+        .placeholder-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .tag-pill {
+            font-size: 0.78rem;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            border: 1px solid #cbd5e1;
+        }
+        .glass-panel-simple {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .search-container {
+            position: relative;
+            margin-bottom: 16px;
+        }
+        .search-container ion-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            font-size: 1.2rem;
+        }
+        .search-container input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+        .search-container input:focus {
+            border-color: var(--primary-color);
+            background: #ffffff;
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.15);
+        }
+        .subscriber-table-wrapper {
+            max-height: 280px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            background: #ffffff;
+        }
+        .subscriber-table-wrapper table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .subscriber-table-wrapper th, .subscriber-table-wrapper td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.92rem;
+        }
+        .subscriber-table-wrapper th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .subscriber-table-wrapper tr:last-child td {
+            border-bottom: none;
+        }
+        .btn-produce {
+            background: linear-gradient(135deg, var(--primary-color), #4f46e5);
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-produce:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        .btn-download-series {
+            background: #ecfdf5;
+            color: #059669;
+            border: 1px solid #a7f3d0;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .btn-download-series:hover {
+            background: #d1fae5;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+        .history-table-container {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.01);
+        }
+        .history-table-container table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .history-table-container th, .history-table-container td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .history-table-container th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .series-badge {
+            background: rgba(99, 102, 241, 0.08);
+            color: var(--primary-color);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid rgba(99, 102, 241, 0.15);
+        }
+        .notification-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 9999;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .notification-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+    <div class="background-animation">
+        <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+    </div>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar placeholder -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <button class="menu-btn" id="open-sidebar"><ion-icon name="menu-outline"></ion-icon></button>
+                <div class="header-profile">
+                    <div class="avatar"><img src="https://ui-avatars.com/api/?name=Admin&background=6366f1&color=fff" alt="Admin"></div>
+                </div>
+            </header>
+
+            <div class="dashboard-content">
+                <div class="welcome-banner" style="margin-bottom: 24px;">
+                    <h1>Produce Registration Form</h1>
+                    <p>Configure Word templates, generate blank sheets in regulated series bulk sets, or produce complete subscriber documents.</p>
+                </div>
+
+                <div class="page-grid">
+                    <!-- Left Column: Configurations & Bulk Generation -->
+                    <div style="display: flex; flex-direction: column; gap: 24px;">
+                        <div class="glass-panel-simple" style="display: flex; flex-direction: column; gap: 16px;">
+                            <div>
+                                <h3 style="font-family: 'Outfit', sans-serif; font-weight: 600; color: #0f172a; font-size: 1.15rem;">Registration Docx Template</h3>
+                                <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Upload the official Word Document (.docx) template with registration form placeholders.</p>
+                            </div>
+
+                            <div class="upload-zone" id="upload-dropzone">
+                                <ion-icon name="cloud-upload-outline" class="upload-icon" id="upload-status-icon"></ion-icon>
+                                <p><strong>Click to upload</strong> or drag and drop</p>
+                                <p>DOCX format template only</p>
+                                <input type="file" class="upload-file-input" id="template-file-input" accept=".docx">
+                            </div>
+
+                            <div class="placeholder-list">
+                                <h4>Supported Placeholders</h4>
+                                <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 12px;">Add these exact tags in your document layout to print subscriber values:</p>
+                                <div class="placeholder-tags">
+                                    <span class="tag-pill">{{SERIES_NUMBER}}</span>
+                                    <span class="tag-pill">{{SUBSCRIBER_ID}}</span>
+                                    <span class="tag-pill">{{FULL_NAME}}</span>
+                                    <span class="tag-pill">{{EMAIL}}</span>
+                                    <span class="tag-pill">{{PHONE}}</span>
+                                    <span class="tag-pill">{{ADDRESS}}</span>
+                                    <span class="tag-pill">{{GENDER}}</span>
+                                    <span class="tag-pill">{{CIVIL_STATUS}}</span>
+                                    <span class="tag-pill">{{NATIONALITY}}</span>
+                                    <span class="tag-pill">{{OCCUPATION}}</span>
+                                    <span class="tag-pill">{{MONTHLY_INCOME}}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bulk Print Blank Forms -->
+                        <div class="glass-panel-simple" style="display: flex; flex-direction: column; gap: 16px;">
+                            <div>
+                                <h3 style="font-family: 'Outfit', sans-serif; font-weight: 600; color: #0f172a; font-size: 1.15rem;">Bulk Print Blank Forms</h3>
+                                <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Generate blank registration sheets pre-printed with sequential regulated series numbers for agents.</p>
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                <label style="font-size: 0.85rem; font-weight: 500; color: #475569;">Quantity to Generate:</label>
+                                <input type="number" id="bulk-quantity-input" value="25" min="1" max="100" style="padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; font-family: 'Outfit'; font-size: 1rem; width: 100%; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--primary-color)'" onblur="this.style.borderColor='#e2e8f0'">
+                            </div>
+
+                            <button class="btn-primary" onclick="generateBulkBlankForms()" style="width: 100%; border: none; padding: 14px; border-radius: 12px; font-family: 'Outfit'; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 1rem; background: linear-gradient(135deg, var(--primary-color), #4f46e5); color: white; transition: all 0.2s;">
+                                <ion-icon name="copy-outline" style="font-size: 1.2rem;"></ion-icon> Generate Bulk Forms ZIP
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Search Subscribers & Produce Sequence forms -->
+                    <div style="display: flex; flex-direction: column; gap: 24px;">
+                        <div class="glass-panel-simple">
+                            <h3 style="font-family: 'Outfit', sans-serif; font-weight: 600; color: #0f172a; font-size: 1.15rem; margin-bottom: 16px;">Select Subscriber to Generate Form</h3>
+                            
+                            <div class="search-container">
+                                <ion-icon name="search-outline"></ion-icon>
+                                <input type="text" id="subscriber-search-input" placeholder="Search by subscriber name or account ID...">
+                            </div>
+
+                            <div class="subscriber-table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>SUBSCRIBER NAME</th>
+                                            <th>ACCOUNT ID</th>
+                                            <th>DATE REGISTERED</th>
+                                            <th style="text-align: right;">ACTION</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="subscriber-list-body">
+                                        <tr>
+                                            <td colspan="4" style="text-align: center; color: #64748b; padding: 24px;">Type in search box to look up subscribers...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Regulated Sequential Forms Log -->
+                        <div class="glass-panel-simple">
+                            <h3 style="font-family: 'Outfit', sans-serif; font-weight: 600; color: #0f172a; font-size: 1.15rem; margin-bottom: 16px;">Regulated Form Series History</h3>
+                            
+                            <div class="history-table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>SERIES NO.</th>
+                                            <th>SUBSCRIBER</th>
+                                            <th>SUBSCRIBER ID</th>
+                                            <th>STATUS</th>
+                                            <th>GENERATED ON</th>
+                                            <th style="text-align: right;">DOCUMENT</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="history-list-body">
+                                        <tr>
+                                            <td colspan="6" style="text-align: center; color: #64748b; padding: 32px;">No registration forms generated yet.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="notification-toast" id="toast">
+        <ion-icon name="information-circle-outline" style="font-size: 1.4rem; color: #cbd5e1;" id="toast-icon"></ion-icon>
+        <span id="toast-message">Notification details here...</span>
+    </div>
+
+    <script src="js/sidebar-module.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('subscriber-search-input');
+            const fileInput = document.getElementById('template-file-input');
+            const dropzone = document.getElementById('upload-dropzone');
+            
+            // Search Input Trigger
+            searchInput.addEventListener('input', debounce(() => {
+                const query = searchInput.value.trim();
+                fetchSubscribers(query);
+            }, 300));
+
+            // Setup File Upload
+            fileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) uploadDocxTemplate(file);
+            });
+
+            // Drag & Drop
+            dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropzone.classList.add('dragover');
+            });
+            dropzone.addEventListener('dragleave', () => {
+                dropzone.classList.remove('dragover');
+            });
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('dragover');
+                const file = e.dataTransfer.files[0];
+                if (file) uploadDocxTemplate(file);
+            });
+
+            // Load initial history logs
+            checkActiveTemplate();
+            fetchHistory();
+            fetchSubscribers(''); // Load initial subscribers list
+        });
+
+        // Check if template exists on load
+        async function checkActiveTemplate() {
+            try {
+                const res = await fetch('../admin_API/check_template.php');
+                const result = await res.json();
+                if (result.status === 'success' && result.exists) {
+                    const statusIcon = document.getElementById('upload-status-icon');
+                    statusIcon.name = 'checkmark-done-circle-outline';
+                    statusIcon.style.color = '#10b981';
+                }
+            } catch (err) {
+                console.error('Failed to verify template status', err);
+            }
+        }
+
+        // Debounce Function
+        function debounce(func, delay) {
+            let timer;
+            return function(...args) {
+                clearTimeout(timer);
+                timer = setTimeout(() => func.apply(this, args), delay);
+            };
+        }
+
+        // Show Toast Notification
+        function showNotification(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+            
+            toastMessage.textContent = message;
+            
+            if (type === 'error') {
+                toast.style.borderLeft = '4px solid #ef4444';
+                toastIcon.name = 'alert-circle-outline';
+                toastIcon.style.color = '#ef4444';
+            } else if (type === 'info') {
+                toast.style.borderLeft = '4px solid #3b82f6';
+                toastIcon.name = 'information-circle-outline';
+                toastIcon.style.color = '#3b82f6';
+            } else {
+                toast.style.borderLeft = '4px solid #10b981';
+                toastIcon.name = 'checkmark-circle-outline';
+                toastIcon.style.color = '#10b981';
+            }
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // Upload Template AJAX
+        async function uploadDocxTemplate(file) {
+            const formData = new FormData();
+            formData.append('template_file', file);
+
+            const statusIcon = document.getElementById('upload-status-icon');
+            statusIcon.name = 'sync-outline';
+            statusIcon.style.animation = 'spin 2s linear infinite';
+            
+            // Add spin animation in stylesheet on-the-fly
+            if (!document.getElementById('spin-style')) {
+                const style = document.createElement('style');
+                style.id = 'spin-style';
+                style.innerHTML = `@keyframes spin { 100% { transform: rotate(360deg); } }`;
+                document.head.appendChild(style);
+            }
+
+            try {
+                const res = await fetch('../admin_API/upload_template.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await res.json();
+                
+                statusIcon.style.animation = 'none';
+                if (result.status === 'success') {
+                    statusIcon.name = 'checkmark-done-circle-outline';
+                    statusIcon.style.color = '#10b981';
+                    showNotification(result.message, 'success');
+                } else {
+                    statusIcon.name = 'alert-circle-outline';
+                    statusIcon.style.color = '#ef4444';
+                    showNotification(result.message, 'error');
+                }
+            } catch (err) {
+                statusIcon.style.animation = 'none';
+                statusIcon.name = 'alert-circle-outline';
+                statusIcon.style.color = '#ef4444';
+                showNotification('Connection failed. Unable to upload template.', 'error');
+            }
+        }
+
+        // Fetch Subscribers AJAX
+        async function fetchSubscribers(query) {
+            const listBody = document.getElementById('subscriber-list-body');
+            listBody.innerHTML = `<tr><td colspan="4" style="text-align: center; padding: 20px;"><div class="loader" style="margin:0 auto; border-top-color:var(--primary-color);"></div></td></tr>`;
+            
+            try {
+                const res = await fetch(`../admin_API/search_subscribers.php?search=${encodeURIComponent(query)}`);
+                const result = await res.json();
+                
+                if (result.status === 'success' && result.data.length > 0) {
+                    listBody.innerHTML = '';
+                    result.data.forEach(sub => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><strong>${sub.full_name}</strong></td>
+                            <td><span style="font-family: monospace; font-size: 0.85rem; color: #475569;">${sub.account_id}</span></td>
+                            <td>${formatDate(sub.joined_date)}</td>
+                            <td style="text-align: right;">
+                                <button class="btn-produce" onclick="produceForm('${sub.account_id}')">
+                                    <ion-icon name="document-text-outline"></ion-icon> Produce Form
+                                </button>
+                            </td>
+                        `;
+                        listBody.appendChild(tr);
+                    });
+                } else {
+                    listBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #64748b; padding: 24px;">No subscribers found matching search filter.</td></tr>`;
+                }
+            } catch (err) {
+                listBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #ef4444; padding: 24px;">Failed to fetch subscribers list.</td></tr>`;
+            }
+        }
+
+        // Produce Registration Form AJAX
+        async function produceForm(subscriberId) {
+            showNotification('Generating registration form sequential series...', 'info');
+            
+            try {
+                const formData = new URLSearchParams();
+                formData.append('subscriber_id', subscriberId);
+                
+                const res = await fetch('../admin_API/produce_registration_form.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData
+                });
+                const result = await res.json();
+                
+                if (result.status === 'success') {
+                    showNotification(result.message, 'success');
+                    fetchHistory(); // Refresh history log grid
+                    
+                    // Trigger download directly!
+                    setTimeout(() => {
+                        window.location.href = '../' + result.download_url;
+                    }, 1000);
+                } else {
+                    showNotification(result.message, 'error');
+                }
+            } catch (err) {
+                showNotification('An error occurred during form production.', 'error');
+            }
+        }
+
+        // Generate Bulk Blank Forms ZIP AJAX
+        async function generateBulkBlankForms() {
+            const quantityInput = document.getElementById('bulk-quantity-input');
+            const qty = parseInt(quantityInput.value);
+            
+            if (isNaN(qty) || qty < 1 || qty > 100) {
+                showNotification('Please enter a valid quantity between 1 and 100.', 'error');
+                return;
+            }
+
+            showNotification(`Generating bulk of ${qty} blank forms in sequence...`, 'info');
+
+            try {
+                const formData = new URLSearchParams();
+                formData.append('bulk', '1');
+                formData.append('quantity', qty.toString());
+
+                const res = await fetch('../admin_API/produce_registration_form.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData
+                });
+                const result = await res.json();
+
+                if (result.status === 'success') {
+                    showNotification(result.message, 'success');
+                    fetchHistory(); // Refresh history log grid
+                    
+                    // Trigger ZIP download
+                    setTimeout(() => {
+                        window.location.href = '../' + result.download_url;
+                    }, 1000);
+                } else {
+                    showNotification(result.message, 'error');
+                }
+            } catch (err) {
+                showNotification('An error occurred during bulk blank forms generation.', 'error');
+            }
+        }
+
+        // Fetch Forms Series Generation History AJAX
+        async function fetchHistory() {
+            const historyBody = document.getElementById('history-list-body');
+            
+            try {
+                const res = await fetch('../admin_API/get_registration_history.php');
+                const result = await res.json();
+                
+                if (result.status === 'success' && result.data.length > 0) {
+                    historyBody.innerHTML = '';
+                    result.data.forEach(row => {
+                        const statusBadge = row.status === 'Used' 
+                            ? `<span style="background: #ecfdf5; color: #059669; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 500; border: 1px solid #a7f3d0;">Used</span>`
+                            : `<span style="background: #fef3c7; color: #d97706; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 500; border: 1px solid #fde68a;">Unused</span>`;
+
+                        const subIdDisplay = row.subscriber_id === 'Unlinked'
+                            ? `<span style="color: #94a3b8; font-style: italic;">Unlinked</span>`
+                            : `<span style="font-family: monospace; font-size: 0.85rem; color: #475569;">${row.subscriber_id}</span>`;
+
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><span class="series-badge">REG-${row.series_number}</span></td>
+                            <td><strong>${row.full_name}</strong></td>
+                            <td>${subIdDisplay}</td>
+                            <td>${statusBadge}</td>
+                            <td>${formatDateTime(row.created_at)}</td>
+                            <td style="text-align: right;">
+                                <a href="../${row.download_url}" class="btn-download-series">
+                                    <ion-icon name="download-outline"></ion-icon> Download
+                                </a>
+                            </td>
+                        `;
+                        historyBody.appendChild(tr);
+                    });
+                } else {
+                    historyBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #64748b; padding: 32px;">No registration forms generated yet.</td></tr>`;
+                }
+            } catch (err) {
+                historyBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #ef4444; padding: 32px;">Failed to load forms generation history log.</td></tr>`;
+            }
+        }
+
+        // Helper Date Formatter
+        function formatDate(dateStr) {
+            if (!dateStr) return 'N/A';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('en-US', { month: '2-digit', day: '2-digit', year: 'numeric' });
+        }
+
+        function formatDateTime(dateTimeStr) {
+            if (!dateTimeStr) return 'N/A';
+            const date = new Date(dateTimeStr);
+            return date.toLocaleDateString('en-US', { 
+                month: '2-digit', 
+                day: '2-digit', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            });
+        }
+    </script>
+</body>
+</html>

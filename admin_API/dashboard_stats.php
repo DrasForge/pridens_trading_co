@@ -36,8 +36,8 @@ try {
         $stats['total_active_subscribers'] = (int)$stmtSubscribers->fetch()['count'];
     }
 
-    // Query 2: Total Active Agents
-    $stmtAgents = $pdo->query("SELECT COUNT(*) as count FROM agents WHERE status = 'Active'");
+    // Query 2: Total Active Agents (Excluding Affiliators)
+    $stmtAgents = $pdo->query("SELECT COUNT(*) as count FROM agents WHERE status = 'Active' AND agent_position != 'Affiliator'");
     if ($stmtAgents) {
         $stats['total_active_agents'] = (int)$stmtAgents->fetch()['count'];
     }

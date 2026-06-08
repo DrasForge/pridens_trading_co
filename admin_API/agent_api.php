@@ -288,9 +288,22 @@ switch ($action) {
             $rankId = $data['rank_id'] ?? '';
             $themeData = json_encode($data['theme_data'] ?? []);
             
+            if (!$rankId) throw new Exception("Missing rank ID");
+
+            file_put_contents(__DIR__ . '/api_debug.log', date('[Y-m-d H:i:s] ') . "Save Card Theme: RankID=$rankId, Theme=$themeData\n", FILE_APPEND);
+
             $stmt = $pdo->prepare("UPDATE ranks SET card_theme = ? WHERE id = ?");
             $stmt->execute([$themeData, $rankId]);
             
+            if ($stmt->rowCount() === 0) {
+                // Check if it exists at all
+                $check = $pdo->prepare("SELECT id FROM ranks WHERE id = ?");
+                $check->execute([$rankId]);
+                if (!$check->fetch()) {
+                    throw new Exception("Rank with ID $rankId not found in database");
+                }
+            }
+
             echo json_encode(['status' => 'success', 'message' => 'Card theme saved']);
         } catch (Exception $e) {
             echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);

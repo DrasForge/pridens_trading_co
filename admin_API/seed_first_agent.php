@@ -19,17 +19,11 @@ try {
         die("This subscriber is already registered as an agent.");
     }
 
-    // 3. Generate Agent ID
-    $year = date('Y');
-    $agent_id = '';
-    $exists = true;
-    while ($exists) {
-        $rand = str_pad(mt_rand(1, 99999), 5, '0', STR_PAD_LEFT);
-        $agent_id = "AG-{$year}-{$rand}";
-        $check = $pdo->prepare("SELECT agent_id FROM agents WHERE agent_id = ?");
-        $check->execute([$agent_id]);
-        if (!$check->fetch()) $exists = false;
-    }
+    // 3. Generate Agent ID (Sequential AG-0000001 format)
+    $stmtMax = $pdo->query("SELECT MAX(CAST(SUBSTRING(agent_id, 4) AS UNSIGNED)) FROM agents WHERE agent_id LIKE 'AG-%'");
+    $maxNum = $stmtMax->fetchColumn() ?: 0;
+    $nextNum = $maxNum + 1;
+    $agent_id = "AG-" . str_pad($nextNum, 7, '0', STR_PAD_LEFT);
 
     // 4. Generate temp password
     $temp_password = substr(str_shuffle('ABCDEFGHJKLMNPQRSTUVWXYZ23456789'), 0, 8);

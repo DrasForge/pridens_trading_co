@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Form Generator</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Ionicons for beautiful icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <link rel="stylesheet" href="css/lightmode.css">
+    <style>
+        .form-container {
+            max-width: 600px;
+        }
+
+        .form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-header {
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .form-header ion-icon {
+            font-size: 32px;
+            color: var(--primary-color);
+        }
+
+        .form-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .form-header p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 4px 0 0 0;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            border-radius: 8px;
+            background: #FFFFFF;
+            overflow: hidden;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--text-main);
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #9CA3AF;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 174, 239, 0.1);
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .info-box {
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            line-height: 1.5;
+            display: none;
+            animation: slideIn 0.2s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-box.error {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+            border: 1px solid var(--danger-text);
+        }
+
+        .info-box.success {
+            background: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid var(--success-text);
+        }
+
+        .info-box strong {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn-primary {
+            flex: 1;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-hover);
+            box-shadow: 0 4px 12px rgba(0, 174, 239, 0.3);
+        }
+
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .btn-primary:disabled {
+            background: #D1D5DB;
+            color: #9CA3AF;
+            cursor: not-allowed;
+        }
+
+        .loader {
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn-text {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 24px;
+            }
+
+            .form-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .form-header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="dashboard-body">
+    <!-- Dynamic Background -->
+    <div class="background-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Sidebar Layout -->
+    <div class="dashboard-layout">
+        
+        <!-- Sidebar Navigation (Modular) -->
+        <aside class="sidebar" id="sidebar"></aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <button class="menu-btn" id="open-sidebar">
+                    <ion-icon name="menu-outline"></ion-icon>
+                </button>
+                <div class="header-search">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" placeholder="Search anything...">
+                </div>
+                <div class="header-profile">
+                    <div class="notification-bell">
+                        <ion-icon name="notifications-outline"></ion-icon>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="avatar">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=6366f1&color=fff" alt="Admin">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <div class="welcome-banner" style="margin-bottom: 32px;">
+                    <h1>Application Form Generator</h1>
+                    <p>Generate bulk subscriber application forms for your agents.</p>
+                </div>
+
+                <!-- Form Card -->
+                <div class="form-container">
+                    <div class="form-card">
+                        <div class="form-header">
+                            <ion-icon name="document-outline"></ion-icon>
+                            <div>
+                                <h1 style="font-size: 20px;">Generate Forms</h1>
+                                <p>Create and download PTCF application forms</p>
+                            </div>
+                        </div>
+
+                        <form id="pdfForm">
+                            <!-- Agent Status Message -->
+                            <div id="agentStatus" class="info-box"></div>
+
+                            <!-- Agent ID Field -->
+                            <div class="form-group">
+                                <label for="agentId">
+                                    <ion-icon name="person-outline" style="font-size: 16px; vertical-align: middle;"></ion-icon>
+                                    Agent ID
+                                </label>
+                                <div class="input-wrapper">
+                                    <input 
+                                        type="text" 
+                                        id="agentId" 
+                                        placeholder="e.g. AG-0000001" 
+                                        autocomplete="off" 
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Quantity Field -->
+                            <div class="form-group">
+                                <label for="quantity">
+                                    <ion-icon name="layers-outline" style="font-size: 16px; vertical-align: middle;"></ion-icon>
+                                    Quantity (Max 10)
+                                </label>
+                                <div class="input-wrapper">
+                                    <input 
+                                        type="number" 
+                                        id="quantity" 
+                                        value="1" 
+                                        min="1" 
+                                        max="10" 
+                                        required
+                                    >
+                                </div>
+                                <div class="helper-text">
+                                    <ion-icon name="information-circle-outline"></ion-icon>
+                                    Series: PTCF-01-XXXX (Auto-incremental)
+                                </div>
+                            </div>
+
+                            <!-- Form Actions -->
+                            <div class="form-actions">
+                                <button type="submit" id="submitBtn" class="btn-primary" disabled>
+                                    <span class="btn-text">
+                                        <ion-icon name="checkmark-done-outline"></ion-icon>
+                                        Check Agent First
+                                    </span>
+                                    <div class="loader"></div>
+                                </button>
+                            </div>
+
+                            <!-- Generation Status -->
+                            <div id="genStatus" class="info-box success" style="display: none; text-align: center; margin-top: 16px;">
+                                <ion-icon name="cloud-download-outline" style="font-size: 24px; display: block; margin-bottom: 8px;"></ion-icon>
+                                Generating and downloading... Page will reload shortly.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/sidebar-module.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const agentInput = document.getElementById('agentId');
+            const agentStatus = document.getElementById('agentStatus');
+            const submitBtn = document.getElementById('submitBtn');
+            const quantityInput = document.getElementById('quantity');
+            const genStatus = document.getElementById('genStatus');
+            const pdfForm = document.getElementById('pdfForm');
+            const btnText = submitBtn.querySelector('.btn-text');
+            const loader = submitBtn.querySelector('.loader');
+
+            let csrfToken = '';
+
+            // Fetch CSRF Token on load
+            const fetchCsrfToken = async () => {
+                try {
+                    const response = await fetch('../admin_API/csrf.php', {
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+                    const data = await response.json();
+                    if (data.status === 'success') {
+                        csrfToken = data.csrf_token;
+                    }
+                } catch (error) {
+                    console.error('Failed to fetch CSRF token:', error);
+                }
+            };
+
+            fetchCsrfToken();
+
+            // Real-time Agent Eligibility Verification
+            let timeout = null;
+            agentInput.addEventListener('input', () => {
+                clearTimeout(timeout);
+                const agentId = agentInput.value.trim();
+                
+                if (agentId.length < 3) {
+                    agentStatus.style.display = 'none';
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span class="btn-text"><ion-icon name="checkmark-done-outline"></ion-icon>Check Agent First</span><div class="loader"></div>';
+                    return;
+                }
+
+                agentStatus.className = 'info-box';
+                agentStatus.style.display = 'block';
+                agentStatus.innerHTML = '<ion-icon name="hourglass-outline"></ion-icon> Verifying agent eligibility...';
+
+                timeout = setTimeout(async () => {
+                    try {
+                        const response = await fetch('../admin_API/generate_applicationForm.php?check_agent=' + encodeURIComponent(agentId));
+                        const data = await response.json();
+
+                        if (data.status === 'success') {
+                            agentStatus.classList.add('success');
+                            agentStatus.classList.remove('error');
+                            agentStatus.innerHTML = `<strong><ion-icon name="checkmark-circle-outline"></ion-icon> Agent: ${data.name}</strong>${data.message}`;
+                            submitBtn.disabled = false;
+                            updateButtonText();
+                        } else {
+                            agentStatus.classList.add('error');
+                            agentStatus.classList.remove('success');
+                            agentStatus.innerHTML = `<strong><ion-icon name="close-circle-outline"></ion-icon> Access Denied</strong>${data.message}`;
+                            submitBtn.disabled = true;
+                        }
+                    } catch (e) {
+                        agentStatus.classList.add('error');
+                        agentStatus.classList.remove('success');
+                        agentStatus.innerHTML = '<strong>Connection Error</strong>Could not reach the API. Please try again.';
+                    }
+                }, 500);
+            });
+
+            function updateButtonText() {
+                if(!submitBtn.disabled) {
+                    btnText.innerHTML = `<ion-icon name="document-download-outline"></ion-icon>Generate ${quantityInput.value} Form(s)`;
+                }
+            }
+
+            quantityInput.addEventListener('change', updateButtonText);
+
+            // Form Submission
+            pdfForm.onsubmit = async (e) => {
+                e.preventDefault();
+                
+                if (!csrfToken) {
+                    agentStatus.classList.add('error');
+                    agentStatus.classList.remove('success');
+                    agentStatus.style.display = 'block';
+                    agentStatus.innerHTML = '<strong>Security Error</strong>CSRF token missing. Please refresh the page.';
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                genStatus.style.display = 'block';
+                btnText.innerHTML = '<ion-icon name="reload-outline" style="animation: spin 1s linear infinite;"></ion-icon>Processing...';
+
+                const formData = new FormData();
+                formData.append('agentId', agentInput.value.trim());
+                formData.append('quantity', quantityInput.value);
+                formData.append('csrf_token', csrfToken);
+
+                try {
+                    const response = await fetch('../admin_API/generate_applicationForm.php', {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRF-TOKEN': csrfToken
+                        },
+                        body: formData
+                    });
+
+                    if (response.ok) {
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `PTCF_Forms_${agentInput.value.trim()}_${new Date().getTime()}.pdf`;
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+
+                        // Success 
+                        genStatus.classList.add('success');
+                        genStatus.classList.remove('error');
+                        genStatus.innerHTML = '<ion-icon name="checkmark-circle-outline" style="font-size: 24px; display: block; margin-bottom: 8px;"></ion-icon><strong>Forms Generated Successfully!</strong>Your download will begin shortly. Page will reload in a moment.';
+
+                        setTimeout(() => {
+                            window.location.reload();
+                        }, 2500);
+                    } else {
+                        const errData = await response.json();
+                        agentStatus.classList.add('error');
+                        agentStatus.classList.remove('success');
+                        agentStatus.style.display = 'block';
+                        agentStatus.innerHTML = `<strong>Generation Error</strong>${errData.message || 'An error occurred during form generation.'}`;
+                        submitBtn.disabled = false;
+                        genStatus.style.display = 'none';
+                        btnText.innerHTML = `<ion-icon name="document-download-outline"></ion-icon>Generate ${quantityInput.value} Form(s)`;
+                    }
+                } catch (error) {
+                    console.error('Form generation error:', error);
+                    agentStatus.classList.add('error');
+                    agentStatus.classList.remove('success');
+                    agentStatus.style.display = 'block';
+                    agentStatus.innerHTML = '<strong>System Error</strong>A critical error occurred. Please try again later.';
+                    submitBtn.disabled = false;
+                    genStatus.style.display = 'none';
+                    btnText.innerHTML = `<ion-icon name="document-download-outline"></ion-icon>Generate ${quantityInput.value} Form(s)`;
+                }
+            };
+        });
+    </script>
+</body>
+</html>

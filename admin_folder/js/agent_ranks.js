@@ -376,8 +376,14 @@ async function saveCardTheme() {
             body: JSON.stringify({ rank_id: rankId, theme_data: theme })
         });
         const json = await res.json();
-        if (json.status === 'success') closeModal('cardThemeModal');
-        else alert(json.message);
+        console.log('[AdminPanel] Save Card Theme Response:', json);
+        
+        if (json.status === 'success') {
+            alert('Card theme saved successfully!');
+            closeModal('cardThemeModal');
+        } else {
+            alert('Error: ' + (json.message || 'Unknown error occurred'));
+        }
     } catch (e) { alert(e.message); }
 }
 

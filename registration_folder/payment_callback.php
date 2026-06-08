@@ -10,31 +10,57 @@ $icon = '';
 $color = '';
 
 if ($status === 'success') {
-    // Upfront Payment Flow
-    // We arrive here after successful payment.
-    // We need to allow the user to proceed to form.php.
+    $tempTrxId = $_GET['trx'] ?? $_SESSION['temp_trx_id'] ?? '';
     
-    // We don't have a database record yet (unlike the previous flow).
-    // So we just set the session and redirect.
-    
-    // Retrieve the Temp ID we set before leaving
-    $trxId = $_SESSION['temp_trx_id'] ?? 'OL-UNKNOWN-' . time();
-    
-    // Since we can't easily retrieve the Checkout Session ID from the URL (unless we add logic), 
-    // we'll rely on the user landing here as proof for now (MVP). 
-    // Ideally, we'd verify the session ID from PayMongo API via `retrievePayMongoCheckout`.
-    // Let's assume for now.
-    
-    $_SESSION['registration_access'] = true;
-    $_SESSION['trx_id'] = $trxId;
-    $_SESSION['app_type'] = 'new_agent'; // We set this in initiate
-    $_SESSION['payment_status'] = 'paid';
-    $_SESSION['payment_ref'] = 'PAYMONGO-VERIFIED'; // Or get real ID if possible
-    
-    // Redirect to Form
-    header("Location: form.php");
-    exit();
+    if (!$tempTrxId) {
+        $message = "Transaction ID missing.";
+        $icon = "❓";
+        $color = "#f39c12";
+    } else {
+        // Check if the webhook has already created the POS transaction
+        $stmt = $pdo->prepare("SELECT receipt_number FROM pos_transactions WHERE xendit_external_id = ? LIMIT 1");
+        $stmt->execute([$tempTrxId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
+        if ($row) {
+            // ... (keep existing success logic)
+            $_SESSION['registration_access'] = true;
+            $_SESSION['trx_id'] = $row['receipt_number'];
+            $_SESSION['app_type'] = strpos($tempTrxId, 'PROM-') === 0 ? 'promotion' : 'new_agent';
+            $_SESSION['payment_status'] = 'paid';
+            $_SESSION['payment_ref'] = 'XENDIT-' . $tempTrxId;
+            
+            header("Location: form.php");
+            exit();
+        } else {
+            // Webhook hasn't arrived (common on localhost). Let's check Xendit API directly.
+            require_once 'xendit_config.php';
+            
+            // Note: Xendit Get Invoice by External ID requires a different endpoint or searching.
+            // But usually, we can just wait. For LOCALHOST, we will provide a "Simulate Payment" button if in debug mode
+            // OR we can try to fetch the invoice by external_id using Xendit's List Invoices.
+            
+            $ch = curl_init('https://api.xendit.co/v2/invoices?external_id=' . $tempTrxId);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_USERPWD, XENDIT_SECRET_KEY . ':');
+            $response = curl_exec($ch);
+            $result = json_decode($response, true);
+            curl_close($ch);
+
+            // If found and PAID, we manually trigger the webhook logic locally
+            if (isset($result[0]['status']) && $result[0]['status'] === 'PAID') {
+                // Redirect to a local processor that acts like the webhook
+                $_SESSION['pending_xendit_payload'] = $result[0];
+                header("Location: api/process_local_payment.php");
+                exit();
+            }
+
+            $message = "Verifying your payment... please wait.";
+            $icon = "⏳";
+            $color = "#3498db";
+            echo "<meta http-equiv='refresh' content='5'>";
+        }
+    }
 } else {
     $message = "Payment Cancelled or Failed.";
     $icon = "❌";

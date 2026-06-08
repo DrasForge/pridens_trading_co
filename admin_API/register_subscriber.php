@@ -21,7 +21,7 @@ try {
 
     // 1. Generate unique Account ID: PR-XXXXXXX
     // We get the max current one or just use a random/sequential approach
-    $stmtId = $pdo->query("SELECT account_id FROM subscribers ORDER BY account_id DESC LIMIT 1");
+    $stmtId = $pdo->query("SELECT account_id FROM subscribers WHERE account_id REGEXP '^PR-[0-9]+$' ORDER BY CAST(SUBSTRING(account_id, 4) AS UNSIGNED) DESC LIMIT 1");
     $lastId = $stmtId->fetchColumn();
     $nextNum = 1;
     if ($lastId && preg_match('/PR-(\d+)/', $lastId, $matches)) {
@@ -136,6 +136,12 @@ try {
                 $ben['contact_number'] ?: ''
             ]);
         }
+    }
+
+    // 5. Link Subscriber ID to the original POS Transaction (Sales Invoice)
+    if (!empty($si_number) && strpos($si_number, 'PRE-REG-') === false) {
+        $stmtUpdatePos = $pdo->prepare("UPDATE pos_transactions SET subscriber_account_id = ? WHERE receipt_number = ?");
+        $stmtUpdatePos->execute([$newAccountId, $si_number]);
     }
 
     $pdo->commit();

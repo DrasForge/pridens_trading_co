@@ -1,0 +1,8 @@
+body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; margin: 0; display: flex; }
+.sidebar { width: 250px; background: #2c3e50; color: white; height: 100vh; padding: 20px; }
+.main-content { flex: 1; padding: 40px; }
+.card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+.btn-primary { background: #27ae60; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; }
+.badge { padding: 5px 10px; border-radius: 12px; font-size: 12px; background: #e8f5e9; color: #2e7d32; }

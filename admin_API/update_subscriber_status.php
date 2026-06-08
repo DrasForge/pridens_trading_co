@@ -75,6 +75,18 @@ try {
                     VALUES (?, ?, 'Credit', 'Initial Approval Reward')
                 ");
                 $stmtLedger->execute([$accountId, $pvoucherAmount]);
+
+                // 4. Generate actual Voucher Record for the App
+                $voucherCode = 'PV-' . strtoupper(substr(uniqid(), -8));
+                $stmtVoucher = $pdo->prepare("
+                    INSERT INTO p_vouchers (voucher_code, account_id, amount, status, expires_at)
+                    VALUES (?, ?, ?, 'Active', DATE_ADD(NOW(), INTERVAL 1 YEAR))
+                ");
+                $stmtVoucher->execute([$voucherCode, $accountId, $pvoucherAmount]);
+
+                // 5. Update Balance in subscribers table
+                $stmtBalance = $pdo->prepare("UPDATE subscribers SET p_vouchers = p_vouchers + ? WHERE account_id = ?");
+                $stmtBalance->execute([$pvoucherAmount, $accountId]);
             }
         }
 
@@ -145,6 +157,14 @@ try {
                     $subData['civil_status'],
                     $subData['occupation']
                 ]);
+
+                // NEW: Also insert into agent_users for login capability
+                $stmtCheckAgentUser = $pdo->prepare("SELECT COUNT(*) FROM agent_users WHERE agent_id = ?");
+                $stmtCheckAgentUser->execute([$tempAgentCode]);
+                if ($stmtCheckAgentUser->fetchColumn() == 0) {
+                    $stmtInsertAgentUser = $pdo->prepare("INSERT INTO agent_users (agent_id, email, password_hash) VALUES (?, ?, ?)");
+                    $stmtInsertAgentUser->execute([$tempAgentCode, $subData['email'], $pwdHash]);
+                }
             }
         }
         // ==========================================
@@ -158,8 +178,13 @@ try {
             $engine->distributeOneTime($accountId, $subData['plan_id'], $subData['referral_code']);
         }
         // ==========================================
-        
-    }
+        // 4. LINK ORIGINAL POS TRANSACTION
+        // ==========================================
+        if (!empty($subData['sales_invoice_number']) && strpos($subData['sales_invoice_number'], 'PRE-REG-') === false) {
+            $stmtUpdatePos = $pdo->prepare("UPDATE pos_transactions SET subscriber_account_id = ? WHERE receipt_number = ?");
+            $stmtUpdatePos->execute([$accountId, $subData['sales_invoice_number']]);
+        }
+        // ==========================================
 
     $pdo->commit();
     echo json_encode(['status' => 'success', 'message' => 'Subscriber updated and P-voucher awarded']);

@@ -24,7 +24,7 @@ require_once 'db.php';
 try {
     $status_filter = $_GET['status'] ?? 'All';
 
-    $query = "SELECT s.account_id, s.email, s.first_name, s.last_name, s.subscription_status as status, s.insurance_status, s.avatar_initials, 
+    $query = "SELECT s.account_id, s.email, s.first_name, s.last_name, s.subscription_status as status, s.insurance_status, s.avatar_initials, s.sales_invoice_number, 
                      DATE_FORMAT(s.joined_date, '%m/%d/%Y') as joined_date,
                      TRIM(CONCAT(adm1.first_name, ' ', adm1.last_name)) as approved_by_name,
                      DATE_FORMAT(s.approved_at, '%m/%d/%Y %h:%i %p') as approved_at_formatted,

@@ -58,6 +58,7 @@
         .sticky-footer { position: sticky; bottom: 0; background: #0f172a; padding: 20px 32px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; gap: 16px; align-items: center; justify-content: flex-end; z-index: 100; box-shadow: 0 -10px 30px rgba(0,0,0,0.3); }
         .btn-publish { background: #6366f1; color: #fff; padding: 14px 40px; border-radius: 12px; font-weight: 700; border: none; cursor: pointer; transition: 0.2s; }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="dashboard-layout">
@@ -101,6 +102,10 @@
                         <div class="gallery-grid">
                             <div id="video-slot" class="image-slot video-slot" onclick="document.getElementById('video-input').click()"><ion-icon name="play-circle-outline" style="font-size:2rem;"></ion-icon><span style="font-size:0.7rem;">ADD VIDEO</span></div>
                             <div id="gallery-container" style="display:contents;"></div>
+                            <div id="gallery-add-slot" class="image-slot" onclick="document.getElementById('gallery-input').click()">
+                                <ion-icon name="image-outline" style="font-size:2rem;"></ion-icon>
+                                <span style="font-size:0.7rem;">ADD PHOTO</span>
+                            </div>
                         </div>
                         <input type="file" id="video-input" name="video" accept="video/*" style="display:none;" onchange="handleNewVideo(this)">
                         <input type="file" id="gallery-input" accept="image/*" multiple style="display:none;" onchange="handleNewFiles(this)">
@@ -268,23 +273,23 @@
                                 </div>
                                 <div class="form-group">
                                     <label>Serving Size / Type</label>
-                                    <input type="text" name="brand" id="f-serving-size" placeholder="e.g. Per Piece, Platter, Good for 2">
+                                    <input type="text" name="serving_size" id="f-serving-size" placeholder="e.g. Per Piece, Platter, Good for 2">
                                 </div>
                                 <div class="form-group">
                                     <label>Spiciness Level</label>
                                     <select name="spicy_level" id="f-spicy">
                                         <option value="0">Not Spicy</option>
-                                        <option value="1">Mildly Spicy (🌶️)</option>
-                                        <option value="2">Spicy (🌶️🌶️)</option>
-                                        <option value="3">Extra Hot (🌶️🌶️🌶️)</option>
+                                        <option value="1">Mildly Spicy (ðŸŒ¶ï¸)</option>
+                                        <option value="2">Spicy (ðŸŒ¶ï¸ðŸŒ¶ï¸)</option>
+                                        <option value="3">Extra Hot (ðŸŒ¶ï¸ðŸŒ¶ï¸ðŸŒ¶ï¸)</option>
                                     </select>
                                 </div>
                             </div>
                             <div style="margin-top:15px; display:flex; gap:20px; flex-wrap:wrap;">
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" name="is_best_seller" id="f-is-best"> <span>Best Seller ⭐</span></label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" name="is_new" id="f-is-new"> <span>New Dish ✨</span></label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" name="is_vegan" id="f-is-vegan"> <span>Vegan 🌱</span></label>
-                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" name="is_halal" id="f-is-halal"> <span>Halal ☪️</span></label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" name="is_best_seller" id="f-is-best"> <span>Best Seller â­</span></label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" name="is_new" id="f-is-new"> <span>New Dish âœ¨</span></label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" name="is_vegan" id="f-is-vegan"> <span>Vegan ðŸŒ±</span></label>
+                                <label style="display:flex; align-items:center; gap:8px; cursor:pointer;"><input type="checkbox" name="is_halal" id="f-is-halal"> <span>Halal â˜ªï¸</span></label>
                             </div>
                         </div>
                         <div style="margin-top:24px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.05);">
@@ -295,49 +300,7 @@
                         </div>
                     </div>
 
-                    <!-- Shipping & Payments -->
-                    <div class="seller-card">
-                        <div class="section-header"><ion-icon name="card-outline"></ion-icon><h2>Shipping & Payments</h2></div>
-                        <div class="form-grid">
-                            <div class="form-group">
-                                <label>Shipping Options</label>
-                                <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
-                                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.9rem;">
-                                        <input type="checkbox" name="allow_local_deliv" id="p-allow-local" value="1" checked> Local Delivery
-                                    </label>
-                                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.9rem;">
-                                        <input type="checkbox" name="allow_nationwide_deliv" id="p-allow-nationwide" value="1" checked> Nationwide Delivery
-                                    </label>
-                                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.9rem;">
-                                        <input type="checkbox" name="allow_pickup" id="p-allow-pickup" value="1"> Pick-up (Nearby)
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label>Direct Payment Methods</label>
-                                <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
-                                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.9rem; color:#818cf8; font-weight:700;">
-                                        <input type="checkbox" name="allow_direct_payment" id="p-allow-direct" value="1"> Enable Direct Payment
-                                    </label>
-                                    <p style="font-size:0.75rem; color:var(--text-dim);">When enabled, buyers can pay directly to your registered Bank/E-Wallet channels (set in Shop Settings).</p>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label>Payment Options</label>
-                                <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
-                                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.9rem;">
-                                        <input type="checkbox" name="allow_cod" id="p-allow-cod" value="1" checked> Cash on Delivery (COD)
-                                    </label>
-                                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.9rem;">
-                                        <input type="checkbox" name="allow_bank" id="p-allow-bank" value="1" checked> Bank Transfer
-                                    </label>
-                                    <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.9rem;">
-                                        <input type="checkbox" name="allow_ewallet" id="p-allow-ewallet" value="1" checked> E-Wallet (GCash/Maya)
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
 
                     <div class="sticky-footer">
                         <button type="button" onclick="goBack()" style="background:transparent; color:#fff; border:none; cursor:pointer;">Discard</button>
@@ -351,11 +314,25 @@
     <!-- Hidden helper for option pics -->
     <input type="file" id="opt-img-input" accept="image/*" style="display:none;" onchange="handleOptionImage(this)">
     <input type="file" id="mod-img-input" accept="image/*" style="display:none;" onchange="handleModImage(this)">
+    <input type="file" id="quill-video-input" accept="video/*" style="display:none;" onchange="handleQuillVideo(this)">
+
+    <!-- Video Upload Progress Overlay -->
+    <div id="video-upload-progress" style="display:none; position:fixed; top:20px; right:20px; background:rgba(0,0,0,0.85); color:white; padding:15px; border-radius:8px; z-index:10000; width:250px; box-shadow: 0 4px 6px rgba(0,0,0,0.3);">
+        <div style="font-size:12px; font-weight:bold; margin-bottom:8px;">Uploading Video...</div>
+        <div style="width:100%; height:8px; background:#444; border-radius:4px; overflow:hidden;">
+            <div id="video-progress-bar" style="width:0%; height:100%; background:#818cf8; transition: width 0.2s;"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:5px;">
+            <span style="font-size:10px; color:#aaa;">Please don't close this page</span>
+            <span id="video-progress-text" style="font-size:10px; font-weight:bold;">0%</span>
+        </div>
+    </div>
 
     <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
     <script src="js/marketplace-sidebar.js"></script>
     <script>
         const quill = new Quill('#p-desc-editor', { theme: 'snow', modules: { toolbar: [['bold', 'italic'], [{ 'list': 'ordered'}, { 'list': 'bullet' }], ['image', 'clean']] } });
+
         const urlParams = new URLSearchParams(window.location.search);
         const merchantId = urlParams.get('merchant_id') || urlParams.get('id');
         const productId = urlParams.get('p_id');
@@ -363,6 +340,7 @@
 
         document.getElementById('p-category').addEventListener('change', (e) => {
             toggleCategoryUI(e.target.value);
+            loadShopCategories(e.target.value);
         });
 
         function toggleCategoryUI(cat) {
@@ -496,17 +474,28 @@
             if (!merchantId) { window.location.href='merchants.html'; return; }
             document.getElementById('p-merchant-id').value = merchantId;
             document.getElementById('back-link').href = `merchant_products.html?id=${merchantId}`;
-            loadShopCategories();
-            if (productId && productId !== 'null' && productId !== 'undefined') loadListingDetails(productId); else renderGallery();
+            loadShopCategories(document.getElementById('p-category').value);
+            renderGallery();
+            if (productId && productId !== 'null' && productId !== 'undefined') loadListingDetails(productId);
             initVariationToggles();
         });
 
-        async function loadShopCategories() {
+        async function loadShopCategories(type) {
             try {
-                const api = preCategory === 'Foods' ? 'get_merchant_food_categories.php' : 'get_merchant_categories.php';
-                const res = await fetch(`../admin_API/${api}?merchant_id=${merchantId}`);
+                const select = document.getElementById('p-custom-category');
+                const currentVal = select.value;
+                select.innerHTML = '<option value="">-- None --</option>';
+                
+                // Switch API based on type
+                const api = type === 'Foods' ? 'get_merchant_food_categories.php' : 'get_merchant_categories.php';
+                const res = await fetch(`../admin_API/${api}?merchant_id=${merchantId}&type=${type || ''}`);
                 const json = await res.json();
-                if (json.status === 'success') json.data.forEach(cat => { document.getElementById('p-custom-category').add(new Option(cat.name, cat.id)); });
+                if (json.status === 'success') {
+                    json.data.forEach(cat => { 
+                        select.add(new Option(cat.name, cat.id)); 
+                    });
+                    if (currentVal) select.value = currentVal;
+                }
             } catch(e) {}
         }
 
@@ -532,14 +521,7 @@
                     document.getElementById('p-width').value = p.width_cm;
                     document.getElementById('p-height').value = p.height_cm;
                     
-                    // Shipping/Payments Settings
-                    document.getElementById('p-allow-local').checked = p.allow_local_deliv == 1;
-                    document.getElementById('p-allow-nationwide').checked = p.allow_nationwide_deliv == 1;
-                    document.getElementById('p-allow-pickup').checked = p.allow_pickup == 1;
-                    document.getElementById('p-allow-direct').checked = p.allow_direct_payment == 1;
-                    document.getElementById('p-allow-cod').checked = p.allow_cod == 1;
-                    document.getElementById('p-allow-bank').checked = p.allow_bank == 1;
-                    document.getElementById('p-allow-ewallet').checked = p.allow_ewallet == 1;
+
 
                     document.getElementById('p-is-available').checked = p.is_available == 1;
                     document.getElementById('p-is-preorder').checked = p.is_preorder == 1;
@@ -615,7 +597,11 @@
                         renderModifierGroups(); 
                     }
                 }
-            } catch(e) {}
+            } catch(e) {
+                console.error('Failed to load product details:', e);
+            } finally {
+                renderGallery();
+            }
         }
 
         // Variation Logic
@@ -744,23 +730,34 @@
         function handleNewVideo(i) { if (i.files[0]) { newVideo = i.files[0]; renderVideoPreview(URL.createObjectURL(newVideo), true); } }
         function removeVideo(e) { e.stopPropagation(); newVideo = null; document.getElementById('existing-video').value = ''; document.getElementById('video-slot').innerHTML = '<ion-icon name="play-circle-outline" style="font-size:2rem;"></ion-icon><span style="font-size:0.7rem;">ADD VIDEO</span>'; }
 
+        function galleryMediaUrl(path) {
+            if (!path) return '';
+            if (/^https?:\/\//i.test(path)) return path;
+            return `../admin_API/${String(path).replace(/^\//, '')}`;
+        }
+
         function renderGallery() {
-            const cont = document.getElementById('gallery-container'); cont.innerHTML = '';
+            const cont = document.getElementById('gallery-container');
+            const addSlot = document.getElementById('gallery-add-slot');
+            if (!cont) return;
+            cont.innerHTML = '';
+
             existingGallery.forEach((img, idx) => {
-                const div = document.createElement('div'); div.className='image-slot';
-                div.innerHTML = `<div class="slot-remove" onclick="removeExisting(${idx}, event)">&times;</div><img src="../admin_API/${img.path}">`;
+                const div = document.createElement('div');
+                div.className = 'image-slot';
+                div.innerHTML = `<div class="slot-remove" onclick="removeExisting(${idx}, event)">&times;</div><img src="${galleryMediaUrl(img.path)}" alt="Product photo">`;
                 cont.appendChild(div);
             });
+
             newFiles.forEach((f, idx) => {
-                const div = document.createElement('div'); div.className='image-slot';
-                div.innerHTML = `<div class="slot-remove" onclick="removeNew(${idx}, event)">&times;</div><img src="${URL.createObjectURL(f)}">`;
+                const div = document.createElement('div');
+                div.className = 'image-slot';
+                div.innerHTML = `<div class="slot-remove" onclick="removeNew(${idx}, event)">&times;</div><img src="${URL.createObjectURL(f)}" alt="New product photo">`;
                 cont.appendChild(div);
             });
-            if (existingGallery.length + newFiles.length < 9) {
-                const add = document.createElement('div'); add.className='image-slot';
-                add.innerHTML = '<ion-icon name="add-outline"></ion-icon><span>IMAGE</span>';
-                add.onclick = () => document.getElementById('gallery-input').click();
-                cont.appendChild(add);
+
+            if (addSlot) {
+                addSlot.style.display = (existingGallery.length + newFiles.length < 9) ? 'flex' : 'none';
             }
         }
         function handleNewFiles(i) { const rem = 9-(existingGallery.length+newFiles.length); for(let j=0; j<Math.min(i.files.length, rem); j++) newFiles.push(i.files[j]); renderGallery(); }
@@ -824,8 +821,12 @@
                 const api = preCategory === 'Foods' ? 'save_merchant_dish.php' : 'save_merchant_product.php';
                 const res = await fetch(`../admin_API/${api}`, { method: 'POST', body: fd });
                 const json = await res.json();
-                if (json.status === 'success') goBack(); else alert(json.message);
-            } catch(ex) { console.error(ex); }
+                if (json.status === 'success') { alert('Success! Your changes have been synchronized and optimized for storage.'); goBack(); } else alert(json.message);
+            } catch(ex) { 
+                console.error(ex); 
+                alert('Save Failed: ' + ex.message);
+            }
+
         };
     </script>
 </body>

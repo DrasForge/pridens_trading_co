@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -12,28 +12,28 @@
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
     <style>
         :root {
-            --bg-dark: #0f172a;
-            --bg-card: #1e293b;
-            --accent-blue: #0ea5e9;
-            --text-main: #f8fafc;
-            --text-dim: #94a3b8;
-            --border-color: rgba(255, 255, 255, 0.1);
-            --input-bg: rgba(15, 23, 42, 0.5);
-            --warning-yellow: #eab308;
+            --bg-dark: #F3F4F6;
+            --bg-card: #FFFFFF;
+            --accent-blue: #00AEEF;
+            --text-main: #111827;
+            --text-dim: #6B7280;
+            --border-color: #E5E7EB;
+            --input-bg: #F9FAFB;
+            --warning-yellow: #F59E0B;
         }
 
         .wizard-glass {
-            background: var(--bg-card);
+            background: #fff;
             border: 1px solid var(--border-color);
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            box-shadow: var(--shadow-lg);
         }
 
         /* Wizard Tabs Header */
         .wizard-tabs {
             display: flex;
-            background: #111827;
+            background: var(--bg-light);
             border-bottom: 1px solid var(--border-color);
             overflow-x: auto;
             scrollbar-width: none;
@@ -72,7 +72,7 @@
             border: 1px solid var(--border-color);
             border-radius: 8px;
             padding: 10px 14px;
-            color: white;
+            color: var(--text-main);
             font-size: 14px;
             outline: none;
         }
@@ -90,11 +90,11 @@
             margin-top: 10px;
         }
         .quota-box .icon { color: var(--warning-yellow); font-size: 20px; }
-        .quota-box input { width: 80px; text-align: center; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); color: white; padding: 8px; border-radius: 6px; }
+        .quota-box input { width: 80px; text-align: center; background: #fff; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px; border-radius: 6px; }
 
         /* Radio Group */
         .radio-group { display: flex; gap: 24px; margin-top: 10px; }
-        .radio-item { display: flex; align-items: center; gap: 10px; cursor: pointer; color: white; font-size: 14px; }
+        .radio-item { display: flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text-main); font-size: 14px; }
         .radio-item input[type="radio"] { width: 18px; height: 18px; accent-color: var(--accent-blue); }
 
         /* SKU Sections */
@@ -127,12 +127,12 @@
         }
 
         .currency-input { position: relative; }
-        .currency-input::before { content: "₱"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 14px; }
+        .currency-input::before { content: "â‚±"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 14px; }
         .currency-input input { padding-left: 30px !important; }
 
-        .wizard-footer { padding: 20px 24px; background: #111827; display: flex; justify-content: space-between; border-top: 1px solid var(--border-color); }
-        .btn-prev { background: hsla(0,0%,100%,.05); color: #fff; border: 1px solid var(--border-color); }
-        .btn-next { background: #0ea5e9; color: #fff; }
+        .wizard-footer { padding: 20px 24px; background: var(--bg-light); display: flex; justify-content: space-between; border-top: 1px solid var(--border-color); }
+        .btn-prev { background: #fff; color: var(--text-main); border: 1px solid var(--border-color); }
+        .btn-next { background: var(--primary-color); color: #fff; }
         .btn-cancel { background: transparent; color: var(--text-dim); border: 1px solid var(--border-color); }
         
         .wizard-step { display: none; padding-bottom: 30px; }
@@ -162,13 +162,13 @@
         }
 
         .btn-submit {
-            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+            background: var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0, 174, 239, 0.3);
             border: none;
         }
 
         .btn-submit:hover {
-            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            background: var(--primary-hover);
         }
 
         .benefit-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
@@ -193,7 +193,7 @@
             position: relative;
             transition: all 0.3s ease;
         }
-        .bracket-card:hover { border-color: rgba(255, 255, 255, 0.2); background: rgba(15, 23, 42, 0.4); }
+        .bracket-card:hover { border-color: var(--primary-color); background: var(--bg-light); }
         .bracket-card .btn-remove { 
             position: absolute; right: 15px; top: 50%; transform: translateY(-50%);
             background: none; border: none; color: #475569; font-size: 20px; cursor: pointer;
@@ -211,6 +211,7 @@
         }
         .bracket-counter { font-size: 13px; color: #64748b; }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation">
@@ -222,81 +223,7 @@
     <div class="dashboard-layout">
         <!-- Sidebar and top-header would ideally be in a shared component, but copying for now -->
         <!-- Sidebar Navigation -->
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <div class="logo-placeholder">A</div>
-                <h2>Admin Panel</h2>
-                <button class="mobile-toggle" id="close-sidebar">
-                    <ion-icon name="close-outline"></ion-icon>
-                </button>
-            </div>
-            
-            <nav class="sidebar-nav">
-                <a href="dashboard.html" class="nav-item">
-                    <ion-icon name="home-outline"></ion-icon>
-                    <span>Dashboard</span>
-                </a>
-                
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children active" id="subscribers-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="people-outline"></ion-icon>
-                            <span>Subscribers</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu open" id="subscribers-submenu">
-                        <li><a href="accounts.html" class="sub-item">Accounts</a></li>
-                        <li><a href="insurance_approvals.html" class="sub-item">Insurance</a></li>
-                        <li><a href="subscription_plans.html" class="sub-item active">Subscription Plans</a></li>
-                        <li><a href="pvoucher_ledger.html" class="sub-item">P-Voucher Ledger</a></li>
-                    </ul>
-                </div>
-
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children" id="pos-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="cart-outline"></ion-icon>
-                            <span>POS Management</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu" id="pos-submenu">
-                        <li><a href="../point_of_sale_folder/index.html" class="sub-item" target="_blank">POS Terminal</a></li>
-                        <li><a href="products.html" class="sub-item">Products</a></li>
-                        <li><a href="#" class="sub-item">Inventory</a></li>
-                        <li><a href="#" class="sub-item">Transactions</a></li>
-                        <li><a href="#" class="sub-item">Reports</a></li>
-                    </ul>
-                </div>
-                
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children" id="agents-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="briefcase-outline"></ion-icon>
-                            <span>Agents</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu" id="agents-submenu">
-                        <li><a href="agent_accounts.html" class="sub-item">Manage Accounts</a></li>
-                        <li><a href="agent_ranks.html" class="sub-item">Ranks & Qualifications</a></li>
-                        <li><a href="agent_teams.html" class="sub-item">Manage Teams</a></li>
-                        <li><a href="agent_applications.html" class="sub-item">Applications</a></li>
-                        <li><a href="agent_app_forms.html" class="sub-item">App Forms</a></li>
-                        <li><a href="agent_commissions.html" class="sub-item">Commissions</a></li>
-                        <li><a href="agent_encashments.html" class="sub-item">Encashments</a></li>
-                    </ul>
-                </div>
-            </nav>
-
-            <div class="sidebar-footer">
-                <a href="#" class="nav-item" id="logout-btn">
-                    <ion-icon name="log-out-outline"></ion-icon>
-                    <span>Logout</span>
-                </a>
-            </div>
-        </aside>
+        <aside class="sidebar" id="sidebar"></aside>
 
         <main class="main-content">
             <header class="top-header">
@@ -399,7 +326,11 @@
                                 <div class="form-group full-width" style="border-top: 1px solid var(--border-color); padding-top: 20px;">
                                     <div style="display: flex; gap: 30px; align-items: flex-start;">
                                         <div style="flex: 1;">
-                                            <label style="font-weight: 700; color: white; margin-bottom: 20px; display: block;">Card Theme Customization</label>
+                                            <label style="font-weight: 700; color: var(--text-main); margin-bottom: 20px; display: block;">Card Theme Customization</label>
+                                            <div class="theme-presets">
+                                                <label style="font-size:13px; font-weight:600; color:var(--text-dim); margin-bottom:10px; display:block;">Pick a preset design or customize your own.</label>
+                                                <div class="theme-preset-grid" id="themePresets"></div>
+                                            </div>
                                             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
                                                 <div class="form-group">
                                                     <label>Background Color</label>
@@ -421,6 +352,9 @@
                                                         <option value="waves">Waves</option>
                                                         <option value="dots">Dots</option>
                                                         <option value="geometric">Geometric</option>
+                                                        <option value="stripes">Stripes</option>
+                                                        <option value="diagonal">Diagonal</option>
+                                                        <option value="stars">Stars</option>
                                                         <option value="none">None</option>
                                                     </select>
                                                 </div>
@@ -433,7 +367,7 @@
                                         
                                         <!-- Real-time Preview Card -->
                                         <div style="width: 320px; flex-shrink: 0; position: sticky; top: 0;">
-                                            <label style="font-weight: 700; color: white; margin-bottom: 20px; display: block;">Live Preview</label>
+                                            <label style="font-weight: 700; color: var(--text-main); margin-bottom: 20px; display: block;">Live Preview</label>
                                             <div id="cardPreview" style="width: 100%; height: 180px; border-radius: 16px; position: relative; overflow: hidden; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: all 0.3s ease;">
                                                 <div id="cardPattern" style="position: absolute; inset: 0; pointer-events: none; transition: all 0.3s ease;"></div>
                                                 <div style="position: relative; z-index: 1;">
@@ -473,7 +407,7 @@
                                             <input type="text" id="onboardingName" placeholder="Auto-filled" readonly>
                                         </div>
                                         <div class="form-group">
-                                            <label>One-Time Fee (₱)</label>
+                                            <label>One-Time Fee (â‚±)</label>
                                             <input type="text" id="onboardingPrice" placeholder="0.00" readonly>
                                         </div>
                                     </div>
@@ -495,7 +429,7 @@
                                             <input type="text" id="monthlyName" placeholder="Auto-filled" readonly>
                                         </div>
                                         <div class="form-group">
-                                            <label>Monthly Fee (₱)</label>
+                                            <label>Monthly Fee (â‚±)</label>
                                             <input type="text" id="monthlyPrice" placeholder="0.00" readonly>
                                         </div>
                                     </div>
@@ -518,7 +452,7 @@
                                             <input type="text" id="postTermName" placeholder="Auto-filled" readonly>
                                         </div>
                                         <div class="form-group">
-                                            <label>Post-Term Fee (₱)</label>
+                                            <label>Post-Term Fee (â‚±)</label>
                                             <input type="text" id="postTermPrice" placeholder="0.00" readonly>
                                         </div>
                                         <div class="form-group full-width">
@@ -590,7 +524,7 @@
 
                                 <div style="margin-top:30px; margin-bottom:15px; display:flex; align-items:center; gap:8px;">
                                     <ion-icon name="ribbon-outline" style="color:#f59e0b;"></ion-icon>
-                                    <h5 style="font-size:14px; font-weight:700; color:white; margin:0;">Position-Based Residuals</h5>
+                                    <h5 style="font-size:14px; font-weight:700; color:var(--text-main); margin:0;">Position-Based Residuals</h5>
                                 </div>
                                 <p style="font-size:11px; color:var(--text-dim); margin-bottom:15px;">Select a rank/position and set the residual amount for subscribers under that rank's downline.</p>
                                 <div id="residualsList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:15px;"></div>
@@ -600,7 +534,7 @@
 
                                 <div style="margin-top:30px; margin-bottom:15px; display:flex; align-items:center; gap:8px;">
                                     <ion-icon name="layers-outline" style="color:#0ea5e9;"></ion-icon>
-                                    <h5 style="font-size:14px; font-weight:700; color:white; margin:0;">Level-Based Residuals</h5>
+                                    <h5 style="font-size:14px; font-weight:700; color:var(--text-main); margin:0;">Level-Based Residuals</h5>
                                 </div>
                                 <p style="font-size:11px; color:var(--text-dim); margin-bottom:15px;">Distributed up the referral chain from the subscriber.</p>
                                 <div class="form-grid" style="padding:0; gap:12px;">
@@ -654,6 +588,15 @@
                                     <label style="font-size:13px; font-weight:700; display:block; margin-bottom:12px;">Burial Expense</label>
                                     <div class="currency-input" style="width:50%;"><input type="number" id="amt_burial" class="ben-amount" value="0"></div>
                                 </div>
+                                <div class="benefit-card">
+                                    <label style="font-size:13px; font-weight:700; display:block; margin-bottom:12px;">Murder/Intentional</label>
+                                    <div style="display:flex; align-items:center; gap:20px;">
+                                        <div class="currency-input" style="flex:1;"><input type="number" id="amt_murder" class="ben-amount" value="0"></div>
+                                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">
+                                            <input type="checkbox" id="cont_murder" style="width:18px; height:18px; accent-color:var(--accent-blue);"> Requires Contestability Period
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -661,7 +604,7 @@
                         <div class="wizard-step" id="step6">
                             <div style="padding: 24px;">
                                 <div style="margin-bottom:30px;">
-                                    <h5 style="font-size:14px; font-weight:700; color:white; margin-bottom:15px; display:flex; align-items:center; gap:8px;">
+                                    <h5 style="font-size:14px; font-weight:700; color:var(--text-main); margin-bottom:15px; display:flex; align-items:center; gap:8px;">
                                         <ion-icon name="document-attach-outline"></ion-icon> Dynamic Claim Requirements
                                     </h5>
                                     <div id="requirementsList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:15px;"></div>
@@ -676,7 +619,7 @@
                         <div class="wizard-step" id="step7">
                             <div style="padding: 24px;">
                                 <p style="font-size:14px; color:var(--text-dim); margin-bottom:15px; line-height:1.6;">
-                                    Define 2–4 date brackets. When a subscriber is approved, their monthly billing day is automatically assigned based on which bracket their approval date falls into.
+                                    Define 2â€“4 date brackets. When a subscriber is approved, their monthly billing day is automatically assigned based on which bracket their approval date falls into.
                                 </p>
                                 
                                 <div class="info-box">
@@ -718,5 +661,7 @@
 
     <script src="js/dashboard.js"></script>
     <script src="js/subscription_plans.js"></script>
+    <script src="js/sidebar-module.js"></script>
 </body>
 </html>
+

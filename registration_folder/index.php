@@ -168,10 +168,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     </div>
 
                     <div style="text-align: center; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #eee;">
-                        <span style="font-size: 0.85rem; color: var(--text-muted);">Don't have a transaction ID?</span><br>
-                        <a href="initiate_online_pay.php" class="btn btn-outline" style="margin-top: 10px; display: inline-block; width: 100%; text-align: center;">
-                            <i class="fas fa-credit-card" style="margin-right: 8px;"></i> Pay Online Registration
-                        </a>
+                        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 15px;">
+                            <a href="initiate_online_pay.php?type=registration" class="btn btn-outline" style="text-align: center; display: block;">
+                                <i class="fas fa-user-plus" style="margin-right: 8px;"></i> Pay New Agent Fee (₱100)
+                            </a>
+                            <a href="initiate_online_pay.php?type=promotion" class="btn btn-outline" style="text-align: center; display: block;">
+                                <i class="fas fa-arrow-up" style="margin-right: 8px;"></i> Pay Promotion Fee (₱150)
+                            </a>
+                        </div>
                     </div>
                 </form>
             </div>

@@ -19,26 +19,51 @@ if (!$orderId || !$newStatus) {
 }
 
 try {
+    $pdo->beginTransaction();
     $now = date('Y-m-d H:i:s');
-    $sql = "UPDATE merchant_orders SET status = ?, updated_at = NOW()";
-    $params = [$newStatus, $orderId];
 
-    if ($newStatus === 'Shipping') {
+    // Fetch old status to ensure points are only credited once
+    $stmtOld = $pdo->prepare("SELECT status, subscriber_id, points_earned, order_sn FROM merchant_orders WHERE id = ? FOR UPDATE");
+    $stmtOld->execute([$orderId]);
+    $oldOrder = $stmtOld->fetch(PDO::FETCH_ASSOC);
+
+    if (!$oldOrder) {
+        $pdo->rollBack();
+        echo json_encode(['status'=>'error', 'message'=>'Order not found']);
+        exit;
+    }
+
+    $sql = "UPDATE merchant_orders SET status = ?, updated_at = NOW()";
+    $params = [$newStatus];
+
+    if ($newStatus === 'Shipping' && $oldOrder['status'] !== 'Shipping') {
         $sql .= ", shipped_at = ?";
-        $params = [$newStatus, $now, $orderId];
-    } elseif ($newStatus === 'Completed') {
+        $params[] = $now;
+    } elseif ($newStatus === 'Completed' && $oldOrder['status'] !== 'Completed') {
         $sql .= ", completed_at = ?";
-        $params = [$newStatus, $now, $orderId];
+        $params[] = $now;
     }
 
     $sql .= " WHERE id = ?";
+    $params[] = $orderId;
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);
 
+    // Credit points if completed
+    // If the order has points_earned and it's the first time being marked Completed
+    if ($oldOrder['points_earned'] > 0 && $oldOrder['status'] !== 'Completed' && $newStatus === 'Completed') {
+        $stmtPts = $pdo->prepare("UPDATE subscribers SET points = points + ? WHERE account_id = ?");
+        $stmtPts->execute([$oldOrder['points_earned'], $oldOrder['subscriber_id']]);
+    }
+
+    $pdo->commit();
     echo json_encode(['status'=>'success', 'message'=>'Order status updated to ' . $newStatus]);
 
 } catch (PDOException $e) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
     echo json_encode(['status'=>'error', 'message'=>$e->getMessage()]);
 }
 ?>

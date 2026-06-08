@@ -80,6 +80,7 @@
 
         @keyframes spin { to { transform: rotate(360deg); } }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation">
@@ -273,7 +274,7 @@
                                 </div>
                                 <div style="text-align:right;">
                                     <div style="color:var(--text-dim); font-size:0.8rem;">Order Total:</div>
-                                    <div style="font-size:1.4rem; color:var(--primary); font-weight:800; margin-top:4px;">₱${parseFloat(order.total_amount).toLocaleString()}</div>
+                                    <div style="font-size:1.4rem; color:var(--primary); font-weight:800; margin-top:4px;">â‚±${parseFloat(order.total_amount).toLocaleString()}</div>
                                 </div>
                             </div>
                         </div>
@@ -317,7 +318,7 @@
             const itemsHtml = order.items.map(item => `
                 <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.9rem;">
                     <span style="color:var(--text-dim);">${item.name_snapshot || item.name} x${item.quantity}</span>
-                    <span style="color:#fff; font-weight:600;">₱${parseFloat(item.price * item.quantity).toLocaleString()}</span>
+                    <span style="color:#fff; font-weight:600;">â‚±${parseFloat(item.price * item.quantity).toLocaleString()}</span>
                 </div>
             `).join('');
 
@@ -338,23 +339,23 @@
                         <div style="border-top:1px solid rgba(255,255,255,0.05); margin:12px 0;"></div>
                         <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
                             <span style="color:var(--text-dim);">SRP Subtotal:</span>
-                            <span style="color:#fff;">₱${parseFloat(order.srp_total || order.total_amount).toLocaleString()}</span>
+                            <span style="color:#fff;">â‚±${parseFloat(order.srp_total || order.total_amount).toLocaleString()}</span>
                         </div>
                         <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
                             <span style="color:#818cf8;">Exclusive Plan Discount:</span>
-                            <span style="color:#818cf8;">-₱${parseFloat(order.exclusive_discount_amount || 0).toLocaleString()}</span>
+                            <span style="color:#818cf8;">-â‚±${parseFloat(order.exclusive_discount_amount || 0).toLocaleString()}</span>
                         </div>
                         <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
                             <span style="color:#a855f7;">Merchant Voucher:</span>
-                            <span style="color:#a855f7;">-₱${parseFloat(order.voucher_discount_amount || 0).toLocaleString()}</span>
+                            <span style="color:#a855f7;">-â‚±${parseFloat(order.voucher_discount_amount || 0).toLocaleString()}</span>
                         </div>
                         <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem;">
                             <span style="color:var(--text-dim);">System/Logistics Fee:</span>
-                            <span style="color:#fff;">₱${parseFloat(order.pridens_profit_amount || 0).toLocaleString()}</span>
+                            <span style="color:#fff;">â‚±${parseFloat(order.pridens_profit_amount || 0).toLocaleString()}</span>
                         </div>
                         <div style="border-top:2px solid rgba(99,102,241,0.2); margin:12px 0; padding-top:12px; display:flex; justify-content:space-between; align-items:center;">
                             <span style="font-weight:700; color:#fff;">Total Amount Due:</span>
-                            <span style="font-size:1.4rem; font-weight:800; color:#6366f1;">₱${parseFloat(order.total_amount).toLocaleString()}</span>
+                            <span style="font-size:1.4rem; font-weight:800; color:#6366f1;">â‚±${parseFloat(order.total_amount).toLocaleString()}</span>
                         </div>
                         <div style="text-align:right; color:#10b981; font-size:0.75rem;">
                             <ion-icon name="sparkles-outline"></ion-icon> Points Earned: ${parseFloat(order.points_earned || 0).toFixed(2)} Pts

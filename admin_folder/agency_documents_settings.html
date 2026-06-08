@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -17,6 +17,7 @@
         .help-text { font-size: 0.85rem; color: #94a3b8; margin-top: 10px; margin-bottom: 20px; }
         .help-text code { background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px; color: #fbbf24; }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation">
@@ -27,7 +28,7 @@
         <!-- Sidebar placeholder or include via JS -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <div class="logo-placeholder">A</div>
+                <img src="../PRLOGO.png" alt="Pridens Logo" class="brand-logo-img">
                 <h2>Admin</h2>
                 <button class="mobile-toggle" id="close-sidebar"><ion-icon name="close-outline"></ion-icon></button>
             </div>
@@ -45,6 +46,15 @@
                         <li><a href="agent_teams.html" class="sub-item">Manage Teams</a></li>
                         <li><a href="agent_applications.html" class="sub-item">Applications</a></li>
                         <li><a href="agency_documents_settings.html" class="sub-item active">Agency Documents</a></li>
+                    </ul>
+                </div>
+                <div class="nav-group">
+                    <div class="nav-item nav-item-has-children" id="subscribers-menu-toggle">
+                        <div class="nav-item-icon-text"><ion-icon name="person-outline"></ion-icon><span>Subscribers</span></div>
+                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
+                    </div>
+                    <ul class="sub-menu" id="subscribers-submenu">
+                        <li><a href="produce_registration_form.html" class="sub-item">Produce Registration Form</a></li>
                     </ul>
                 </div>
             </nav>

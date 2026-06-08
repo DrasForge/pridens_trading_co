@@ -56,7 +56,9 @@ function checkSubscriber($pdo, $data) {
             'address_line' => $sub['address_house_street'],
             'email' => $sub['email'],
             'contact' => $sub['contact_number'],
-            'referral_code' => $sub['referred_by'] ?? ''
+            'occupation' => $sub['occupation'] ?? '',
+            'source_of_income' => $sub['source_of_income'] ?? '',
+            'referral_code' => $sub['referral_code'] ?? ''
         ]
     ]);
 }
@@ -94,16 +96,11 @@ function registerAgentFromSub($pdo, $data) {
     $sub = $stmt->fetch(PDO::FETCH_ASSOC);
     if (!$sub) throw new Exception('Subscriber not found.');
 
-    // 3. Credentials
-    $year = date('Y');
-    $agent_id = ''; $exists = true;
-    while ($exists) {
-        $rand = str_pad(mt_rand(1, 99999), 5, '0', STR_PAD_LEFT);
-        $agent_id = "AG-{$year}-{$rand}";
-        $stmt = $pdo->prepare("SELECT agent_id FROM agents WHERE agent_id = ?");
-        $stmt->execute([$agent_id]);
-        if (!$stmt->fetch()) $exists = false;
-    }
+    // 3. Credentials (Sequential AG-0000001 format)
+    $stmtMax = $pdo->query("SELECT MAX(CAST(SUBSTRING(agent_id, 4) AS UNSIGNED)) FROM agents WHERE agent_id LIKE 'AG-%'");
+    $maxNum = $stmtMax->fetchColumn() ?: 0;
+    $nextNum = $maxNum + 1;
+    $agent_id = "AG-" . str_pad($nextNum, 7, '0', STR_PAD_LEFT);
 
     $temp_password = substr(str_shuffle('ABCDEFGHJKLMNPQRSTUVWXYZ23456789'), 0, 8);
     $password_hash = password_hash($temp_password, PASSWORD_DEFAULT);
@@ -118,12 +115,12 @@ function registerAgentFromSub($pdo, $data) {
             agent_id, first_name, last_name, email, password_hash, status, 
             account_id, transaction_number, middle_name, suffix, birthdate, 
             gender, marital_status, occupation, source_of_income, phone, 
-            address, province, city, barangay, agent_position, rank_id
+            address, province, city, barangay, agent_position, rank_id, referral_code
         ) VALUES (
             ?, ?, ?, ?, ?, 'Active', 
             ?, ?, ?, ?, ?, 
             ?, ?, ?, ?, ?, 
-            ?, ?, ?, ?, 'Sales Agent', ?
+            ?, ?, ?, ?, 'Sales Agent', ?, ?
         )
     ");
 
@@ -133,7 +130,7 @@ function registerAgentFromSub($pdo, $data) {
         $agent_id, $sub['first_name'], $sub['last_name'], $sub['email'], $password_hash,
         $sub['account_id'], $receipt, $sub['middle_name'], $sub['suffix'], $sub['date_of_birth'],
         $sub['gender'], $sub['civil_status'], $data['occupation'] ?? $sub['occupation'], $data['source_of_income'] ?? $sub['source_of_income'], $sub['contact_number'],
-        $address_full, $sub['address_region'], $sub['address_city'], $sub['address_barangay'], $rank_id
+        $address_full, $sub['address_region'], $sub['address_city'], $sub['address_barangay'], $rank_id, $data['referral_code'] ?? null
     ]);
 
     // 6. Mark Transaction

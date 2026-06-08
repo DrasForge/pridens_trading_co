@@ -7,9 +7,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
-    <link rel="stylesheet" href="css/subscription_plans.css">
+    <link rel="stylesheet" href="css/card_designer.css">
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation">
@@ -20,81 +21,7 @@
 
     <div class="dashboard-layout">
         <!-- Sidebar Navigation -->
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <div class="logo-placeholder">A</div>
-                <h2>Admin Panel</h2>
-                <button class="mobile-toggle" id="close-sidebar">
-                    <ion-icon name="close-outline"></ion-icon>
-                </button>
-            </div>
-            
-            <nav class="sidebar-nav">
-                <a href="dashboard.html" class="nav-item">
-                    <ion-icon name="home-outline"></ion-icon>
-                    <span>Dashboard</span>
-                </a>
-                
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children active" id="subscribers-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="people-outline"></ion-icon>
-                            <span>Subscribers</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu open" id="subscribers-submenu">
-                        <li><a href="accounts.html" class="sub-item">Accounts</a></li>
-                        <li><a href="insurance_approvals.html" class="sub-item">Insurance</a></li>
-                        <li><a href="subscription_plans.html" class="sub-item active">Subscription Plans</a></li>
-                        <li><a href="pvoucher_ledger.html" class="sub-item">P-Voucher Ledger</a></li>
-                    </ul>
-                </div>
-
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children" id="pos-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="cart-outline"></ion-icon>
-                            <span>POS Management</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu" id="pos-submenu">
-                        <li><a href="../point_of_sale_folder/index.html" class="sub-item" target="_blank">POS Terminal</a></li>
-                        <li><a href="products.html" class="sub-item">Products</a></li>
-                        <li><a href="#" class="sub-item">Inventory</a></li>
-                        <li><a href="#" class="sub-item">Transactions</a></li>
-                        <li><a href="#" class="sub-item">Reports</a></li>
-                    </ul>
-                </div>
-                
-                <div class="nav-group">
-                    <div class="nav-item nav-item-has-children" id="agents-menu-toggle">
-                        <div class="nav-item-icon-text">
-                            <ion-icon name="briefcase-outline"></ion-icon>
-                            <span>Agents</span>
-                        </div>
-                        <ion-icon name="chevron-down-outline" class="chevron"></ion-icon>
-                    </div>
-                    <ul class="sub-menu" id="agents-submenu">
-                        <li><a href="agent_accounts.html" class="sub-item">Manage Accounts</a></li>
-                        <li><a href="agent_ranks.html" class="sub-item">Ranks & Qualifications</a></li>
-                        <li><a href="agent_teams.html" class="sub-item">Manage Teams</a></li>
-                        <li><a href="agent_applications.html" class="sub-item">Applications</a></li>
-                        <li><a href="agent_app_forms.html" class="sub-item">App Forms</a></li>
-                        <li><a href="agent_commissions.html" class="sub-item">Commissions</a></li>
-                        <li><a href="agent_encashments.html" class="sub-item">Encashments</a></li>
-                    </ul>
-                </div>
-            </nav>
-
-            <div class="sidebar-footer">
-                <a href="#" class="nav-item" id="logout-btn">
-                    <ion-icon name="log-out-outline"></ion-icon>
-                    <span>Logout</span>
-                </a>
-            </div>
-        </aside>
+        <aside class="sidebar" id="sidebar"></aside>
 
         <!-- Main Content Area -->
         <main class="main-content">
@@ -133,8 +60,11 @@
     </div>
 
     <script src="js/dashboard.js"></script>
+    <script src="js/card_designer.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', loadPlans);
+
+        let globalPlans = [];
 
         async function loadPlans() {
             const grid = document.getElementById('plansGrid');
@@ -143,6 +73,7 @@
                 const data = await response.json();
                 
                 if (data.success) {
+                    globalPlans = data.plans;
                     if (data.plans.length === 0) {
                         grid.innerHTML = `
                             <div style="grid-column: 1/-1; text-align: center; padding: 80px; background: var(--glass-bg); border-radius: 24px; border: 1px dashed var(--glass-border);">
@@ -154,46 +85,47 @@
                     }
 
                     grid.innerHTML = data.plans.map(plan => {
-                        const theme = plan.card_theme || {};
-                        const bgColor = theme.bgColor || 'var(--primary-color)';
-                        const txtColor = theme.txtColor || '#fff';
-                        const opacity = (theme.opacity || 15) / 100;
+                        const theme = plan.card_theme ? (typeof plan.card_theme === 'string' ? JSON.parse(plan.card_theme) : plan.card_theme) : {};
                         
+                        const isGradient = theme.bgType === 'gradient';
+                        const isImage = theme.bgType === 'image';
+                        let bgStyle = '';
+                        
+                        if (isGradient) {
+                            const angle = theme.bgGradient?.angle || 135;
+                            const colors = theme.bgGradient?.colors || ['#6366f1', '#8b5cf6'];
+                            bgStyle = `background: linear-gradient(${angle}deg, ${colors[0]}, ${colors[1]});`;
+                        } else if (isImage && theme.bgImage) {
+                            const resolvedUrl = theme.bgImage.startsWith('http') ? theme.bgImage : '../' + theme.bgImage;
+                            bgStyle = `background-image: url("${resolvedUrl}"); background-size: cover; background-position: center;`;
+                        } else {
+                            bgStyle = `background: ${theme.bgColor || '#6366f1'};`;
+                        }
+
                         return `
-                        <div class="plan-card" style="border-top: 4px solid ${bgColor}">
-                            <div class="plan-header">
+                        <div class="plan-card" style="${bgStyle} color: ${theme.txtColor || '#ffffff'}; width: 340px; height: 214px; padding: 20px; border-radius: 20px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 20px rgba(0,0,0,0.15);">
+                            <div class="plan-header" style="margin-bottom: 0;">
                                 <div style="display:flex; align-items:center; gap:10px;">
-                                    <div class="theme-mini-preview" style="width:12px; height:12px; border-radius:3px; background:${bgColor}; box-shadow: 0 0 10px ${bgColor}44;"></div>
-                                    <div class="plan-title">${plan.plan_name}</div>
+                                    <div class="plan-title" style="font-size: 18px; font-weight: 700;">${plan.plan_name}</div>
                                 </div>
-                                <span class="plan-badge">${plan.status}</span>
+                                <span class="plan-badge" style="font-size: 9px; padding: 2px 8px; background: rgba(255,255,255,0.2); color: inherit;">${plan.status}</span>
                             </div>
-                            <div class="plan-info-row">
-                                <span><ion-icon name="shield-checkmark-outline"></ion-icon> ${plan.insurance_coverage}</span>
-                                <span><ion-icon name="calendar-outline"></ion-icon> ${plan.payment_terms}</span>
-                            </div>
-                            <div class="plan-stats-grid">
+                            
+                            <div class="plan-stats-grid" style="background: rgba(255,255,255,0.1); padding: 10px; gap: 10px; margin: 10px 0;">
                                 <div class="stat-item">
-                                    <span>Plan Term</span>
-                                    <span>${plan.subscription_term_months} Mo</span>
+                                    <span style="font-size: 9px;">Term</span>
+                                    <span style="font-size: 13px; color: inherit;">${plan.subscription_term_months} Mo</span>
                                 </div>
                                 <div class="stat-item">
-                                    <span>Quota</span>
-                                    <span>${plan.quota_weight}x</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span>Commission</span>
-                                    <span>₱${Math.floor(plan.otc_l1).toLocaleString()}</span>
-                                </div>
-                                <div class="stat-item">
-                                    <span>Monthly</span>
-                                    <span>₱${Math.floor(plan.monthly_pvoucher).toLocaleString()}</span>
+                                    <span style="font-size: 9px;">Monthly</span>
+                                    <span style="font-size: 13px; color: inherit;">₱${Math.floor(plan.monthly_pvoucher).toLocaleString()}</span>
                                 </div>
                             </div>
-                            <div class="plan-actions">
-                                <a href="create_plan.html?id=${plan.id}" class="btn-action" title="Edit"><ion-icon name="create-outline"></ion-icon></a>
-                                <button class="btn-action" title="View Details"><ion-icon name="eye-outline"></ion-icon></button>
-                                <button class="btn-action" style="margin-left:auto; color: #ef4444;" title="Archive"><ion-icon name="archive-outline"></ion-icon></button>
+
+                            <div class="plan-actions" style="margin-top: 0; gap: 8px;">
+                                <a href="create_plan.html?id=${plan.id}" class="btn-action" style="width: 32px; height: 32px; font-size: 14px;" title="Edit"><ion-icon name="create-outline"></ion-icon></a>
+                                <button class="btn-action" onclick="openDesigner(${plan.id})" style="width: 32px; height: 32px; font-size: 14px;" title="Customize Card"><ion-icon name="brush-outline"></ion-icon></button>
+                                <button class="btn-action" style="width: 32px; height: 32px; font-size: 14px; margin-left:auto; color: #ef4444;" title="Archive"><ion-icon name="archive-outline"></ion-icon></button>
                             </div>
                         </div>
                         `;
@@ -203,6 +135,18 @@
                 grid.innerHTML = '<p style="color: var(--error-color); text-align: center; grid-column: 1/-1;">Error loading plans. Please check connection.</p>';
             }
         }
+
+        window.openDesigner = function(planId) {
+            const plan = globalPlans.find(p => p.id == planId);
+            if (!plan) return;
+            const theme = plan.card_theme ? (typeof plan.card_theme === 'string' ? JSON.parse(plan.card_theme) : plan.card_theme) : null;
+            window.cardDesigner.open(planId, theme, plan.plan_name);
+        };
     </script>
+    <script src="js/sidebar-module.js"></script>
 </body>
 </html>
+    <script src="js/sidebar-module.js"></script>
+</body>
+</html>
+

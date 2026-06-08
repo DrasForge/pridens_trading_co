@@ -7,8 +7,8 @@
 }
 
 .rank-row {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #fff;
+    border: 1px solid var(--border-color);
     border-radius: 16px;
     padding: 16px 24px;
     display: flex;
@@ -18,6 +18,7 @@
     cursor: grab;
     position: relative;
     overflow: hidden;
+    box-shadow: var(--shadow-sm);
 }
 
 .rank-row:active {
@@ -34,15 +35,15 @@
 .rank-order-badge {
     width: 36px;
     height: 36px;
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--bg-light);
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    color: var(--text-muted);
+    color: var(--text-dim);
     font-size: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border-color);
 }
 
 .rank-info-main {
@@ -58,7 +59,7 @@
 .rank-title-group h4 {
     font-size: 17px;
     font-weight: 600;
-    color: white;
+    color: var(--text-main);
 }
 
 .rank-type-tag {
@@ -97,9 +98,9 @@
     width: 40px;
     height: 40px;
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: var(--text-muted);
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
+    color: var(--text-dim);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -109,9 +110,9 @@
 }
 
 .btn-icon-advanced:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: white;
-    border-color: rgba(255, 255, 255, 0.2);
+    background: var(--bg-light);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
     transform: translateY(-2px);
 }
 
@@ -134,11 +135,11 @@
 }
 
 .modal-glass {
-    background: rgba(30, 41, 59, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #fff;
+    border: 1px solid var(--border-color);
     border-radius: 24px;
     padding: 32px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-lg);
     position: relative;
     max-width: 100%;
 }
@@ -164,7 +165,7 @@
     transition: color 0.2s;
 }
 
-.close-modal:hover { color: white; }
+.close-modal:hover { color: var(--primary-color); }
 
 .modal-subtitle {
     margin-top: -20px;
@@ -189,11 +190,11 @@
 
 .input-premium {
     width: 100%;
-    background: rgba(15, 23, 42, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 12px 16px;
-    color: white;
+    color: var(--text-main);
     font-family: inherit;
     font-size: 15px;
     outline: none;
@@ -204,10 +205,10 @@
 
 .checkbox-group-premium {
     margin-top: 10px;
-    background: rgba(15, 23, 42, 0.3);
+    background: var(--bg-light);
     padding: 16px;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
 }
 
 .checkbox-hint {
@@ -292,8 +293,8 @@
 
 /* Qual Section Styles */
 .qual-section-premium {
-    background: rgba(15, 23, 42, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: var(--bg-light);
+    border: 1px solid var(--border-color);
     border-radius: 16px;
     padding: 20px;
     margin-bottom: 20px;
@@ -317,8 +318,8 @@
 }
 
 .qual-item-premium {
-    background: rgba(15, 23, 42, 0.4);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: #fff;
+    border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 12px 16px;
     display: flex;
@@ -327,10 +328,10 @@
 }
 
 .qual-badge-mini { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
-.qual-name-text { flex: 1; font-size: 14px; color: white; }
+.qual-name-text { flex: 1; font-size: 14px; color: var(--text-main); }
 
 .qual-input-wrap { display: flex; align-items: center; gap: 8px; }
-.qual-input-wrap input { width: 60px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 6px; color: white; text-align: center; font-size: 14px; }
+.qual-input-wrap input { width: 60px; background: var(--bg-light); border: 1px solid var(--border-color); border-radius: 6px; padding: 6px; color: var(--text-main); text-align: center; font-size: 14px; }
 .qual-input-wrap span { font-size: 11px; color: var(--text-muted); }
 
 .general-qual-row {
@@ -338,13 +339,13 @@
     justify-content: space-between;
     align-items: center;
     padding: 12px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .general-qual-row:last-child { border-bottom: none; }
-.qual-label { font-size: 14px; color: white; }
+.qual-label { font-size: 14px; color: var(--text-main); }
 
-.input-small { width: 80px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 8px; color: white; text-align: center; }
+.input-small { width: 80px; background: var(--bg-light); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px; color: var(--text-main); text-align: center; }
 
 .sticky-actions {
     position: sticky;

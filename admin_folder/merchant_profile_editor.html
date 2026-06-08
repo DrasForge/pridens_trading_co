@@ -60,13 +60,13 @@
         
         @keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation"><div class="orb orb-1"></div></div>
     
     <div class="dashboard-layout">
         <aside class="sidebar" id="sidebar"></aside>
-
         <main class="main-content">
             <header class="top-header">
                 <div>
@@ -78,7 +78,6 @@
                     <button class="btn-primary" form="profile-form" style="padding:0 30px;">Save Configuration</button>
                 </div>
             </header>
-
             <form id="profile-form" onsubmit="saveProfile(event)">
                 <div class="profile-layout">
                     <!-- Left Column: Media & Highlights -->
@@ -102,7 +101,6 @@
                                 <input type="file" id="logo-file" name="store_logo" style="display:none;" accept="image/*" onchange="previewMedia(this, 'preview-logo')">
                             </div>
                         </div>
-
                         <div class="glass-card">
                             <div class="form-section-title" style="font-size:0.9rem; margin-bottom:15px;"><ion-icon name="shield-checkmark" style="font-size:1.1rem;"></ion-icon> Account Status</div>
                             <div id="status-badge-container" style="margin-bottom:15px;"></div>
@@ -121,7 +119,6 @@
                             </button>
                         </div>
                     </div>
-
                     <!-- Right Column: Details -->
                     <div>
                         <!-- Business identity -->
@@ -142,7 +139,58 @@
                                 <textarea class="input-box" name="store_description" id="store_description" rows="3"></textarea>
                             </div>
                         </div>
+                        <!-- Store Photos -->
+                        <div class="form-section glass-card">
+                            <div class="form-section-title"><ion-icon name="images"></ion-icon> Store Photos</div>
+                            
+                            <label class="input-label" style="margin-bottom: 10px; display: block;">Interior Pictures (Max 4)</label>
+                            <div class="doc-uploader" style="margin-bottom: 20px;">
+                                <div class="doc-card" id="card-interior-1" onclick="document.getElementById('interior-1').click()">
+                                    <ion-icon name="cloud-upload-outline"></ion-icon>
+                                    <p>Interior 1</p>
+                                    <input type="file" id="interior-1" name="doc_interior_1" style="display:none;" accept="image/*" onchange="previewGridMedia(this, 'card-interior-1')">
+                                </div>
+                                <div class="doc-card" id="card-interior-2" onclick="document.getElementById('interior-2').click()">
+                                    <ion-icon name="cloud-upload-outline"></ion-icon>
+                                    <p>Interior 2</p>
+                                    <input type="file" id="interior-2" name="doc_interior_2" style="display:none;" accept="image/*" onchange="previewGridMedia(this, 'card-interior-2')">
+                                </div>
+                                <div class="doc-card" id="card-interior-3" onclick="document.getElementById('interior-3').click()">
+                                    <ion-icon name="cloud-upload-outline"></ion-icon>
+                                    <p>Interior 3</p>
+                                    <input type="file" id="interior-3" name="doc_interior_3" style="display:none;" accept="image/*" onchange="previewGridMedia(this, 'card-interior-3')">
+                                </div>
+                                <div class="doc-card" id="card-interior-4" onclick="document.getElementById('interior-4').click()">
+                                    <ion-icon name="cloud-upload-outline"></ion-icon>
+                                    <p>Interior 4</p>
+                                    <input type="file" id="interior-4" name="doc_interior_4" style="display:none;" accept="image/*" onchange="previewGridMedia(this, 'card-interior-4')">
+                                </div>
+                            </div>
 
+                            <label class="input-label" style="margin-bottom: 10px; display: block;">Exterior Pictures (Max 4)</label>
+                            <div class="doc-uploader">
+                                <div class="doc-card" id="card-exterior-1" onclick="document.getElementById('exterior-1').click()">
+                                    <ion-icon name="cloud-upload-outline"></ion-icon>
+                                    <p>Exterior 1</p>
+                                    <input type="file" id="exterior-1" name="doc_exterior_1" style="display:none;" accept="image/*" onchange="previewGridMedia(this, 'card-exterior-1')">
+                                </div>
+                                <div class="doc-card" id="card-exterior-2" onclick="document.getElementById('exterior-2').click()">
+                                    <ion-icon name="cloud-upload-outline"></ion-icon>
+                                    <p>Exterior 2</p>
+                                    <input type="file" id="exterior-2" name="doc_exterior_2" style="display:none;" accept="image/*" onchange="previewGridMedia(this, 'card-exterior-2')">
+                                </div>
+                                <div class="doc-card" id="card-exterior-3" onclick="document.getElementById('exterior-3').click()">
+                                    <ion-icon name="cloud-upload-outline"></ion-icon>
+                                    <p>Exterior 3</p>
+                                    <input type="file" id="exterior-3" name="doc_exterior_3" style="display:none;" accept="image/*" onchange="previewGridMedia(this, 'card-exterior-3')">
+                                </div>
+                                <div class="doc-card" id="card-exterior-4" onclick="document.getElementById('exterior-4').click()">
+                                    <ion-icon name="cloud-upload-outline"></ion-icon>
+                                    <p>Exterior 4</p>
+                                    <input type="file" id="exterior-4" name="doc_exterior_4" style="display:none;" accept="image/*" onchange="previewGridMedia(this, 'card-exterior-4')">
+                                </div>
+                            </div>
+                        </div>
                         <!-- Contact Center -->
                         <div class="form-section glass-card">
                             <div class="form-section-title"><ion-icon name="call"></ion-icon> Communication Hub</div>
@@ -161,7 +209,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <!-- Dynamics -->
                         <div class="form-section glass-card">
                             <div class="form-section-title"><ion-icon name="time"></ion-icon> Operational Dynamics</div>
@@ -169,7 +216,6 @@
                                 <!-- JS Populated -->
                             </div>
                         </div>
-
                         <!-- Location -->
                         <div class="form-section glass-card">
                             <div class="form-section-title"><ion-icon name="navigate"></ion-icon> Precision Geolocation</div>
@@ -186,7 +232,6 @@
                             <div id="map"></div>
                             <p style="font-size:0.75rem; color:var(--text-dim); margin-top:10px;">Drag the pin to your business's precise GPS entrance. This is <b>REQUIRED</b> for customer navigation.</p>
                         </div>
-
                         <!-- Compliance -->
                         <div class="form-section glass-card">
                             <div class="form-section-title"><ion-icon name="document-lock"></ion-icon> Legal Compliance Documents</div>
@@ -194,7 +239,6 @@
                                 <!-- JS Populated based on categories -->
                             </div>
                         </div>
-
                         <button type="submit" class="btn-launch" id="btn-submit">
                             <ion-icon name="shield-checkmark"></ion-icon> Finalize Master Profile
                         </button>
@@ -203,27 +247,23 @@
             </form>
         </main>
     </div>
-
     <script src="js/marketplace-sidebar.js"></script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         const urlParams = new URLSearchParams(window.location.search);
         const merchantId = urlParams.get('id') || urlParams.get('merchant_id');
         let map, marker;
-
         const CORE_DOCS = [
             { type: 'DTI Registration', label: 'DTI / SEC', isCore: true },
             { type: 'BIR 2303', label: 'BIR Certificate', isCore: true },
             { type: 'Business Permit', label: 'Mayor\'s Permit', isCore: true }
         ];
-
         const SUPPORTING_DOCS = [
             { type: 'Health Permit', label: 'Health Permit' },
             { type: 'Food Permit', label: 'Food Safety' },
             { type: 'Fire Safety', label: 'FSIC' },
             { type: 'Other Supporting', label: 'Supporting Docs' }
         ];
-
         document.addEventListener('DOMContentLoaded', async () => {
             if(!merchantId) { window.location.href = 'merchants.html'; return; }
             
@@ -233,7 +273,6 @@
             
             await loadMerchantData();
         });
-
         function initMap() {
             map = L.map('map').setView([7.1907, 125.4553], 13);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
@@ -244,7 +283,6 @@
                 document.getElementById('lat').value = pos.lat.toFixed(7);
                 document.getElementById('lng').value = pos.lng.toFixed(7);
             };
-
             marker.on('dragend', () => updateFields(marker.getLatLng()));
             
             map.on('click', (e) => {
@@ -252,7 +290,6 @@
                 updateFields(e.latlng);
             });
         }
-
         function generateHours() {
             const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
             document.getElementById('hours-grid').innerHTML = days.map(d => `
@@ -264,10 +301,12 @@
                     <label style="display:flex; align-items:center; gap:5px; margin-left:15px; font-size:0.75rem; cursor:pointer;">
                         <input type="checkbox" id="closed_${d}"> Closed
                     </label>
+                    <label style="display:flex; align-items:center; gap:5px; margin-left:15px; font-size:0.75rem; cursor:pointer;">
+                        <input type="checkbox" id="247_${d}"> 24/7
+                    </label>
                 </div>
             `).join('');
         }
-
         function generateDocSlots() {
             const grid = document.getElementById('doc-grid');
             let html = '';
@@ -281,7 +320,6 @@
                     <input type="file" id="file-${doc.type.replace(/\s/g, '-')}" name="doc_${doc.type.replace(/\s/g, '-')}" style="display:none;" onchange="markUploaded('${doc.type.replace(/\s/g, '-')}', true)">
                 </div>
             `).join('');
-
             // Render Supporting Docs
             html += SUPPORTING_DOCS.map(doc => `
                 <div class="doc-card" id="card-${doc.type.replace(/\s/g, '-')}" onclick="document.getElementById('file-${doc.type.replace(/\s/g, '-')}').click()">
@@ -291,10 +329,26 @@
                     <input type="file" id="file-${doc.type.replace(/\s/g, '-')}" name="doc_${doc.type.replace(/\s/g, '-')}" style="display:none;" onchange="markUploaded('${doc.type.replace(/\s/g, '-')}', false)">
                 </div>
             `).join('');
-
             grid.innerHTML = html;
         }
-
+        function previewGridMedia(input, cardId) {
+            if(input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const card = document.getElementById(cardId);
+                    card.classList.add('uploaded');
+                    card.querySelector('ion-icon').name = 'image';
+                    
+                    // Show Thumbnail
+                    card.style.backgroundImage = `url(${e.target.result})`;
+                    card.style.backgroundSize = 'cover';
+                    card.style.backgroundPosition = 'center';
+                    card.querySelector('ion-icon').style.opacity = '0.3';
+                    card.querySelector('p').style.opacity = '0.3';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
         function markUploaded(type, isCore) {
             const card = document.getElementById(`card-${type}`);
             card.classList.add('uploaded');
@@ -304,7 +358,6 @@
                 card.querySelector('span').style.color = "#fbbf24";
             }
         }
-
         async function loadMerchantData() {
             try {
                 const res = await fetch(`../admin_API/get_merchant_detail.php?id=${merchantId}`);
@@ -323,10 +376,8 @@
                     document.getElementById('contact1').value = d.business_contact;
                     document.getElementById('contact2').value = d.business_contact_2 || '';
                     document.getElementById('contact3').value = d.business_contact_3 || '';
-
                     if(d.store_logo) document.getElementById('preview-logo').src = `../${d.store_logo}`;
                     if(d.store_banner) document.getElementById('preview-banner').src = `../${d.store_banner}`;
-
                     if(d.latitude && d.longitude) {
                         const pos = [parseFloat(d.latitude), parseFloat(d.longitude)];
                         map.setView(pos, 16);
@@ -334,18 +385,18 @@
                         document.getElementById('lat').value = pos[0];
                         document.getElementById('lng').value = pos[1];
                     }
-
                     // Status
                     const badgeContainer = document.getElementById('status-badge-container');
                     let color = d.status === 'Active' ? '#4ade80' : (d.status === 'Pending' ? '#fbbf24' : '#f87171');
                     badgeContainer.innerHTML = `<span style="background:${color}20; color:${color}; padding:6px 15px; border-radius:20px; font-weight:700; font-size:0.8rem; border:1px solid ${color}40;">${d.status.toUpperCase()}</span>`;
-
                     // Hours
                     if(d.opening_hours) {
                         const h = JSON.parse(d.opening_hours);
                         Object.entries(h).forEach(([day, val]) => {
                             if(val === "Closed") {
                                 if(document.getElementById(`closed_${day}`)) document.getElementById(`closed_${day}`).checked = true;
+                            } else if (val === "Open 24/7") {
+                                if(document.getElementById(`247_${day}`)) document.getElementById(`247_${day}`).checked = true;
                             } else {
                                 const parts = val.split(' - ');
                                 if(document.getElementById(`open_${day}`)) document.getElementById(`open_${day}`).value = parts[0];
@@ -363,13 +414,23 @@
                                 card.classList.add('uploaded');
                                 card.querySelector('ion-icon').name = 'document';
                                 card.querySelector('p').innerHTML += ' <ion-icon name="checkmark-circle" style="color:#4ade80; font-size:1rem; vertical-align:middle;"></ion-icon>';
+                                
+                                // Show Thumbnail if it's an interior or exterior photo
+                                if(doc.doc_type.startsWith('interior') || doc.doc_type.startsWith('exterior')) {
+                                    card.style.backgroundImage = `url(../${doc.file_path})`;
+                                    card.style.backgroundSize = 'cover';
+                                    card.style.backgroundPosition = 'center';
+                                    card.querySelector('ion-icon').style.opacity = '0.3';
+                                    card.querySelector('p').style.opacity = '0.3';
+                                }
                             }
                         });
                     }
+                    
+
                 }
             } catch(e) { console.error(e); }
         }
-
         function previewMedia(input, previewId) {
             if(input.files && input.files[0]) {
                 const reader = new FileReader();
@@ -377,27 +438,25 @@
                 reader.readAsDataURL(input.files[0]);
             }
         }
-
         async function saveProfile(e) {
             e.preventDefault();
             const btn = document.getElementById('btn-submit');
             btn.disabled = true;
             btn.innerHTML = '<ion-icon name="sync-outline" style="animation:spin 1s linear infinite;"></ion-icon> Synchronizing Master Records...';
-
             const fd = new FormData(document.getElementById('profile-form'));
             fd.append('merchant_id', merchantId);
-
             // Hours
             const hours = {};
             ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].forEach(d => {
                 if(document.getElementById(`closed_${d}`).checked) {
                     hours[d] = "Closed";
+                } else if (document.getElementById(`247_${d}`).checked) {
+                    hours[d] = "Open 24/7";
                 } else {
                     hours[d] = `${document.getElementById(`open_${d}`).value} - ${document.getElementById(`close_${d}`).value}`;
                 }
             });
             fd.append('opening_hours', JSON.stringify(hours));
-
             try {
                 const res = await fetch('../admin_API/save_merchant_profile.php', { method: 'POST', body: fd });
                 const json = await res.json();
@@ -414,7 +473,6 @@
                 btn.innerHTML = '<ion-icon name="shield-checkmark"></ion-icon> Finalize Master Profile';
             }
         }
-
         async function confirmNoUpdates() {
             const warning = `LEGAL ACKNOWLEDGEMENT:\n\nIt is in the service agreement that if a merchant profile provides wrong, incorrect, or misleading information, the account will be immediately FLAGGED and PENALIZED.\n\nDo you solemnly swear that all information currently displayed is accurate and true?`;
             

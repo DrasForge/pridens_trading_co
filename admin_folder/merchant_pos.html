@@ -252,6 +252,7 @@
         .tag-food { background: rgba(234, 179, 8, 0.2); color: #fbbf24; }
         .tag-service { background: rgba(16, 185, 129, 0.2); color: #34d399; }
     </style>
+<link rel="stylesheet" href="css/lightmode.css">
 </head>
 <body class="dashboard-body">
     <div class="background-animation">
@@ -331,19 +332,19 @@
 
                             <div class="summary-row">
                                 <span>Gross Total</span>
-                                <span id="gross-val">₱0.00</span>
+                                <span id="gross-val">â‚±0.00</span>
                             </div>
                             <div class="summary-row" style="color: var(--pos-accent);">
                                 <span>Exclusivity Discount</span>
-                                <span id="exclusivity-val">- ₱0.00</span>
+                                <span id="exclusivity-val">- â‚±0.00</span>
                             </div>
                             <div class="summary-row" style="color: var(--pos-success);">
                                 <span>Voucher Discount</span>
-                                <span id="voucher-val">- ₱0.00</span>
+                                <span id="voucher-val">- â‚±0.00</span>
                             </div>
                             <div class="total-row">
                                 <span>Total</span>
-                                <span id="total-val">₱0.00</span>
+                                <span id="total-val">â‚±0.00</span>
                             </div>
                             <div style="background:rgba(99, 102, 241, 0.1); border:1px dashed var(--pos-accent); padding:10px; border-radius:12px; margin-bottom:20px; text-align:center;">
                                 <div style="font-size:0.75rem; color:var(--text-dim);">Estimated Points</div>
@@ -366,7 +367,7 @@
             
             <div style="background:rgba(255,255,255,0.03); padding:20px; border-radius:16px; text-align:center; margin-bottom:24px;">
                 <div style="font-size:0.9rem; color:var(--text-dim); margin-bottom:8px;">Total Payable</div>
-                <div id="modal-total" style="font-size:2.5rem; font-weight:800; color:var(--pos-success);">₱0.00</div>
+                <div id="modal-total" style="font-size:2.5rem; font-weight:800; color:var(--pos-success);">â‚±0.00</div>
             </div>
 
             <label style="display:block; margin-bottom:8px; font-size:0.8rem; color:var(--text-dim);">Payment Method</label>
@@ -459,7 +460,7 @@
                     </div>
                     <div class="item-info">
                         <div class="item-name">${item.name}</div>
-                        <div class="item-price">₱${parseFloat(item.price).toLocaleString()}</div>
+                        <div class="item-price">â‚±${parseFloat(item.price).toLocaleString()}</div>
                         <div style="font-size:0.7rem; color:var(--text-dim);">${item.item_type === 'Product' ? 'Stock: '+item.stock_quantity : 'Unlimited'}</div>
                     </div>
                 </div>
@@ -521,10 +522,10 @@
                         <div style="font-size:0.85rem; font-weight:600; color:#fff;">
                             <span class="type-tag tag-${item.item_type.toLowerCase()}">${item.item_type}</span> ${item.name}
                         </div>
-                        <div style="color:var(--text-dim); font-size:0.75rem; margin-top:2px;">₱${parseFloat(item.price).toFixed(2)} x ${item.qty}</div>
-                        ${itemExDiscount > 0 ? `<div style="font-size:0.7rem; color:var(--pos-accent); margin-top:2px;">- ₱${itemExDiscount.toFixed(2)} (Exclusive)</div>` : ''}
-                        ${itemVDiscount > 0 ? `<div style="font-size:0.7rem; color:var(--pos-success); margin-top:2px;">- ₱${itemVDiscount.toFixed(2)} (Voucher)</div>` : ''}
-                        <div style="color:var(--pos-accent); font-weight:700; font-size:0.9rem; margin-top:4px;">₱${itemNet.toFixed(2)}</div>
+                        <div style="color:var(--text-dim); font-size:0.75rem; margin-top:2px;">â‚±${parseFloat(item.price).toFixed(2)} x ${item.qty}</div>
+                        ${itemExDiscount > 0 ? `<div style="font-size:0.7rem; color:var(--pos-accent); margin-top:2px;">- â‚±${itemExDiscount.toFixed(2)} (Exclusive)</div>` : ''}
+                        ${itemVDiscount > 0 ? `<div style="font-size:0.7rem; color:var(--pos-success); margin-top:2px;">- â‚±${itemVDiscount.toFixed(2)} (Voucher)</div>` : ''}
+                        <div style="color:var(--pos-accent); font-weight:700; font-size:0.9rem; margin-top:4px;">â‚±${itemNet.toFixed(2)}</div>
                     </div>
                     <div class="cart-item-qty">
                         <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>

@@ -47,7 +47,22 @@ document.addEventListener('DOMContentLoaded', function () {
                     setVal('address_line', data.address_line);
                     setVal('email', data.email);
                     setVal('contact', data.contact);
+                    setVal('occupation', data.occupation);
+                    setVal('source_of_income', data.source_of_income);
                     setVal('referral_code', data.referral_code);
+
+                    // Make referral code editable if empty
+                    const refInput = document.getElementById('referral_code');
+                    if (refInput) {
+                        if (!data.referral_code) {
+                            refInput.readOnly = false;
+                            refInput.style.background = '#fff';
+                            refInput.placeholder = 'Enter Referral Code (e.g. AG-0000001)';
+                        } else {
+                            refInput.readOnly = true;
+                            refInput.style.background = '#f8f9fa';
+                        }
+                    }
                 } else {
                     msg.textContent = result.message;
                     msg.style.color = 'red';

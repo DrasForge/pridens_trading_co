@@ -22,7 +22,7 @@ try {
     $policyNumber = $input['policy_number'];
 
     // Check if document exists and subscriber is active
-    $stmtCheck = $pdo->prepare("SELECT insurance_document_path, insurance_ready_for_approval, subscription_status FROM subscribers WHERE account_id = ?");
+    $stmtCheck = $pdo->prepare("SELECT insurance_document_path, insurance_ready_for_approval, subscription_status, plan_id, referral_code FROM subscribers WHERE account_id = ?");
     $stmtCheck->execute([$accountId]);
     $subscriber = $stmtCheck->fetch(PDO::FETCH_ASSOC);
 
@@ -39,7 +39,15 @@ try {
     $pdo->prepare("UPDATE subscribers SET insurance_status = 'Active', insurance_policy_number = ?, insurance_ready_for_approval = 0, insurance_approved_by = ?, insurance_approved_at = NOW() WHERE account_id = ?")
         ->execute([$policyNumber, $_SESSION['admin_id'], $accountId]);
 
-    echo json_encode(['status' => 'success', 'message' => 'Insurance policy approved successfully']);
+    // Trigger Initial Monthly Commissions and Rewards (P-Vouchers, Points, Level & Position Residuals)
+    require_once 'commission_engine.php';
+    $engine = new CommissionEngine($pdo);
+    if ($subscriber['plan_id'] && $subscriber['referral_code']) {
+        // We pass null for transaction_id for the initial insurance activation
+        $engine->distributeMonthly($accountId, null, $subscriber['plan_id'], true, $subscriber['referral_code']);
+    }
+
+    echo json_encode(['status' => 'success', 'message' => 'Insurance policy approved successfully, and monthly commissions/rewards have been activated']);
 
 } catch (PDOException $e) {
     echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
